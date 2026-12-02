@@ -35,6 +35,9 @@ for path in glob.glob(os.path.join(ROOT, '**', 'index.html'), recursive=True):
     icons = (f'<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">\n'
              f'<link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">\n'
              f'<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">\n')
+    if rel.startswith('new/'):   # the personal site has its own design: icons only, no training shell
+        open(path, 'w', encoding='utf-8', newline='\n').write(s.replace('</head>', icons + '</head>', 1))
+        continue
     s = s.replace('</head>', icons + f'<link rel="stylesheet" href="{up}assets/site.css?v={V}">\n</head>', 1)
     i = s.rindex('</body>')
     s = s[:i] + f'<script src="{up}assets/site.js?v={V}"{attrs}></script>\n' + s[i:]
