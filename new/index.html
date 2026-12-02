@@ -121,12 +121,14 @@ body{counter-reset:sh}
 .data .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
 .data .steps>div{min-height:44svh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
 .data .steps>div.on{opacity:1}
+html{scroll-snap-type:y proximity}
+.data .steps>div{scroll-snap-align:center;scroll-snap-stop:always}
 .data .steps .n{font-family:Rubik,sans-serif;font-weight:900;font-size:17px;color:var(--gold);margin-bottom:10px}
 .data .steps h2{font-size:clamp(24px,2.8vw,36px)}
 .data .steps p{color:#cfc3b3;margin-top:14px;max-width:20em}
 .viz{position:sticky;top:12svh;height:76svh;display:flex;align-items:center;justify-content:center}
 #dots{width:min(100%,420px);height:auto;max-height:62svh;overflow:visible}
-#dots circle{transition:cx 1.1s cubic-bezier(.6,0,.2,1),cy 1.1s cubic-bezier(.6,0,.2,1),fill .8s,r .8s;transition-delay:var(--d)}
+#dots circle{transition:cx .55s cubic-bezier(.5,0,.2,1),cy .55s cubic-bezier(.5,0,.2,1),fill .4s,r .4s;transition-delay:var(--d)}
 #dots text{fill:#cfc3b3;font-family:Alef,sans-serif;font-size:11px;opacity:0;transition:opacity .5s}
 #dots.s1 .l1{opacity:1;transition-delay:.7s}
 
@@ -351,12 +353,14 @@ footer a{font-weight:700}
 @media(max-width:1000px){.plots{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.plots{grid-template-columns:1fr;gap:10px}}
 /* places I worked with */
-.places{padding:30px 0 6px}
+@media(max-width:700px){#city .blk{display:none}}
+.places{padding:56px 0 50px}
 .pl-h{font-family:Alef,sans-serif;font-weight:700;font-size:15px;color:var(--mut);text-align:center;margin-bottom:18px}
 .pl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 30px}
 .pl li{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
 .pl img{height:44px;width:auto;filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s}
 .pl li:hover img{filter:none;opacity:1}
+.pl .logo img{height:22px}
 .pl .org{font-family:Rubik,sans-serif;font-weight:800;font-size:15px;border:1.5px solid var(--ink);border-radius:4px;padding:6px 12px;opacity:.8}
 @media(max-width:560px){.pl{gap:12px 18px}.pl li{font-size:14.5px;gap:7px}.pl img{height:34px}.pl .org{font-size:13.5px;padding:4px 9px}}
 /* appearances and publications */
@@ -429,20 +433,6 @@ footer a{font-weight:700}
 </header>
 
 <main id="main" tabindex="-1"><div class="route" id="route" aria-hidden="true"><i></i><b></b></div>
-<section class="places" aria-labelledby="pl-h"><div class="wrap">
-  <h2 id="pl-h" class="pl-h rv">רשויות וגופים שעבדתי איתם</h2>
-  <ul class="pl rv">
-    <li><img src="../assets/places/rehovot.svg" alt="" height="44" loading="lazy">רחובות</li>
-    <li><img src="../assets/places/modiin.svg" alt="" height="44" loading="lazy">מודיעין-מכבים-רעות</li>
-    <li><img src="../assets/places/yavne.svg" alt="" height="44" loading="lazy">יבנה</li>
-    <li><img src="../assets/places/migdal-haemek.svg" alt="" height="44" loading="lazy">מגדל העמק</li>
-    <li><img src="../assets/places/gush-etzion.png" alt="" height="44" loading="lazy">גוש עציון</li>
-    <li><img src="../assets/places/emek-yizrael.png" alt="" height="44" loading="lazy">עמק יזרעאל</li>
-    <li class="org">מערך הדיגיטל הלאומי</li>
-    <li class="org">Civix</li>
-  </ul>
-</div></section>
-
 <section id="train"><div class="wrap">
   <div class="kick kt rv">הכשרות</div>
   <h2 class="big rv">לא הרצאה על AI.<br>יום עבודה עם AI.</h2>
@@ -505,6 +495,22 @@ footer a{font-weight:700}
     <div data-s="2"><span class="n">03</span><h2>ומקבלים החלטה.</h2><p>רואים איפה זה קורה, ויודעים מה לעשות מחר בבוקר.</p></div>
   </div>
   <div class="viz"><svg id="dots" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+</div></section>
+
+<section class="places" aria-labelledby="pl-h"><div class="wrap">
+  <h2 id="pl-h" class="pl-h rv">רשויות וגופים שעבדתי איתם</h2>
+  <ul class="pl rv">
+    <li><img src="../assets/places/rehovot.svg" alt="" height="44" loading="lazy">רחובות</li>
+    <li><img src="../assets/places/modiin.svg" alt="" height="44" loading="lazy">מודיעין-מכבים-רעות</li>
+    <li><img src="../assets/places/yavne.svg" alt="" height="44" loading="lazy">יבנה</li>
+    <li><img src="../assets/places/migdal-haemek.svg" alt="" height="44" loading="lazy">מגדל העמק</li>
+    <li><img src="../assets/places/ashdod.svg" alt="" height="44" loading="lazy">אשדוד</li>
+    <li><img src="../assets/places/sderot.svg" alt="" height="44" loading="lazy">שדרות</li>
+    <li><img src="../assets/places/gush-etzion.png" alt="" height="44" loading="lazy">גוש עציון</li>
+    <li><img src="../assets/places/emek-yizrael.png" alt="" height="44" loading="lazy">עמק יזרעאל</li>
+    <li class="org">מערך הדיגיטל הלאומי</li>
+    <li class="logo"><img src="../assets/places/civix.svg" alt="Civix" height="30" loading="lazy"></li>
+  </ul>
 </div></section>
 
 <section id="about" class="about"><div class="wrap">
@@ -589,7 +595,7 @@ footer a{font-weight:700}
   </form>
 </div></section>
 <footer>
-  <div>RomanAI · רומן גרינשטיין · עוסק פטור · פעילות בכל הארץ · © 2026</div>
+  <div>RomanAI · רומן גרינשטיין · פעילות בכל הארץ · © 2026</div>
   <nav aria-label="קישורים משפטיים ורשתות">
     <a href="../nagishut/">הצהרת נגישות</a><a href="../pratiyut/">מדיניות פרטיות</a><a href="../tnaim/">תנאי שימוש</a>
     <a href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer">לינקדאין (נפתח בחלון חדש)</a>
@@ -679,14 +685,14 @@ footer a{font-weight:700}
   var cand=[],row=0;for(y=18;y<312;y+=13,row++)for(x=112;x<212;x+=13){var px=x+(row%2?6:0);if(inside(px,y))cand.push([px,y])}
   for(i=0;i<N;i++)S[2].push(cand[Math.floor(i*cand.length/N)]);
   var hot={8:1,21:1,22:1,37:1,38:1,51:1},cs=[],BC=['#f0b95a','#d99a2b','#b5502e','#f0b95a','#b5502e','#d99a2b'];
-  for(i=0;i<N;i++){var c=el('circle',{cx:S[0][i][0],cy:S[0][i][1],r:6,fill:'#8a7a6c'},svg);c.style.setProperty('--d',(i*.008).toFixed(3)+'s');cs.push(c)}
+  for(i=0;i<N;i++){var c=el('circle',{cx:S[0][i][0],cy:S[0][i][1],r:6,fill:'#8a7a6c'},svg);c.style.setProperty('--d',(i*.004).toFixed(3)+'s');cs.push(c)}
   ['חינוך','רווחה','תברואה','תאורה','חניה','גינון'].forEach(function(t,c){el('text',{x:270-c*44,y:306,'text-anchor':'middle','class':'l1'},svg).textContent=t});
   var cur=-1;function setS(s){if(s===cur)return;cur=s;svg.setAttribute('class','s'+s);
     cs.forEach(function(c,i){c.setAttribute('cx',S[s][i][0]);c.setAttribute('cy',S[s][i][1]);
       c.setAttribute('fill',s==0?'#8a7a6c':s==1?BC[CO[i]]:(hot[i]?'#e2673f':'#f0b95a'));
       c.setAttribute('r',s==2?(hot[i]?9:4.5):6)})}
   var steps=document.querySelectorAll('.data .steps>div');
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.toggle('on',s===e.target)});setS(+e.target.dataset.s)}})},{rootMargin:'-45% 0px -45% 0px'});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.toggle('on',s===e.target)});setS(+e.target.dataset.s)}})},{rootMargin:'-30% 0px -50% 0px'});
   steps.forEach(function(s){io2.observe(s)});steps[0].classList.add('on');setS(0);
 
 })();
