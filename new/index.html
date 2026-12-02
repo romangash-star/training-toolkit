@@ -329,7 +329,7 @@ footer a{font-weight:700}
 .press .pod p{color:#d5e3df;margin-top:12px;max-width:36em}
 .press .pod .mt{font-size:15px;color:#a9c6c0;margin-top:10px}
 .press .pod .bt{display:flex;gap:10px;flex-wrap:wrap}
-.press .pod .b-on{background:var(--gold);color:var(--ink)}
+.press .pod .player{grid-column:1/-1;display:block;width:100%;height:180px;border:0;border-radius:16px;background:#fff}
 .press .pod .b-off{border-color:#a9c6c0;color:#f4efe4}
 .press .refs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .press .ref{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:8px}
@@ -341,18 +341,16 @@ footer a{font-weight:700}
 .press .ref a:hover{text-decoration:underline}
 .press h3.sub{font-size:22px;margin-top:44px}
 .press .roles{list-style:none;padding:0;margin:16px 0 0;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.press .roles li{display:grid;grid-template-columns:130px 1fr;gap:4px 18px;padding:18px 24px;border-bottom:1px solid var(--line)}
+.press .roles li{display:grid;gap:4px;padding:18px 24px;border-bottom:1px solid var(--line)}
 .press .roles li:last-child{border-bottom:0}
-.press .roles .y{font-family:Rubik,sans-serif;font-weight:800;color:var(--teal);font-size:15px;padding-top:3px}
 .press .roles b{font-family:Rubik,sans-serif;font-weight:800;font-size:18px}
-.press .roles p{grid-column:2;color:var(--mut);font-size:16px}
+.press .roles p{color:var(--mut);font-size:16px}
 .press .roles a{color:var(--teal);font-weight:700}
 @media(max-width:900px){
   .press .pod{grid-template-columns:1fr;padding:24px 22px;border-radius:22px;margin-top:26px}
   .press .refs{grid-template-columns:1fr;gap:12px}
   .press .ref{padding:20px}
-  .press .roles li{grid-template-columns:1fr;padding:16px 18px}
-  .press .roles p{grid-column:1}
+  .press .roles li{padding:16px 18px}
   .press h3.sub{margin-top:32px}
 }
 </style>
@@ -562,9 +560,9 @@ footer a{font-weight:700}
       <p class="mt">״נקודת השראה״ · המיזם הלאומי 265 · ינואר 2025</p>
     </div>
     <div class="bt">
-      <a class="btn b-on" href="https://share.transistor.fm/s/1425fd02" target="_blank" rel="noopener noreferrer">▶ להאזנה לפרק<span class="sr"> (נפתח בחלון חדש)</span></a>
-      <a class="btn b-off" href="https://open.spotify.com/show/3KyZArOsVbSH07nszE7BpK" target="_blank" rel="noopener noreferrer">Spotify<span class="sr"> (נפתח בחלון חדש)</span></a>
+      <a class="btn b-off" href="https://open.spotify.com/show/3KyZArOsVbSH07nszE7BpK" target="_blank" rel="noopener noreferrer">גם ב-Spotify<span class="sr"> (נפתח בחלון חדש)</span></a>
     </div>
+    <iframe class="player" src="https://share.transistor.fm/e/1425fd02" title="נגן הפרק: נתון לשינוי, להפוך דאטה לקבלת החלטות ברשויות המקומיות" width="100%" height="180" loading="lazy" scrolling="no"></iframe>
   </article>
   <div class="refs">
     <article class="ref rv">
@@ -577,15 +575,15 @@ footer a{font-weight:700}
     <article class="ref rv" style="--t:.1s">
       <div class="tg">מדריך מקצועי</div>
       <h3>מדריך להכנת דו״ח חברתי במיזמי התחדשות עירונית, גרסה 2.0</h3>
-      <p>מוזכר בתודות, בין עובדי המנהלות להתחדשות עירונית שתרמו למדריך.</p>
+      <p>עזרתי בכתיבת המדריך. שמי מופיע בתודות, בין עובדי המנהלות להתחדשות עירונית.</p>
       <div class="src">הרשות הממשלתית להתחדשות עירונית · פברואר 2021</div>
       <a href="https://www.gov.il/BlobFolder/reports/doch_chevrati_hitchadshut_ironit/he/hithadshut_ironit_documents_madrich_doch_chevrati_v2_final.pdf" target="_blank" rel="noopener noreferrer">למדריך (PDF) ←<span class="sr"> (נפתח בחלון חדש)</span></a>
     </article>
   </div>
   <h3 class="sub rv">איפה עבדתי</h3>
   <ul class="roles rv">
-    <li><span class="y">2022 עד היום</span><b>מומחה נתונים · תוכנית הזירה, Civix</b><p>ליווי צוותי חדשנות ברשויות מקומיות בעבודה מבוססת נתונים. <a href="https://il.linkedin.com/company/civixil" target="_blank" rel="noopener noreferrer">Civix בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a></p></li>
-    <li><span class="y">2019–2022</span><b>מנהל תחום היבטים חברתיים · המנהלת להתחדשות עירונית בת ים</b><p>קשר עם תושבים וליווי חברתי של תהליכי התחדשות. <a href="https://b-yam.co.il/" target="_blank" rel="noopener noreferrer">אתר המנהלת<span class="sr"> (נפתח בחלון חדש)</span></a></p></li>
+    <li><b>מומחה נתונים · תוכנית הזירה, Civix</b><p>ליווי צוותי חדשנות ברשויות מקומיות בעבודה מבוססת נתונים. <a href="https://il.linkedin.com/company/civixil" target="_blank" rel="noopener noreferrer">Civix בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a></p></li>
+    <li><b>מנהל תחום היבטים חברתיים · המנהלת להתחדשות עירונית בת ים</b><p>קשר עם תושבים וליווי חברתי של תהליכי התחדשות. <a href="https://b-yam.co.il/" target="_blank" rel="noopener noreferrer">אתר המנהלת<span class="sr"> (נפתח בחלון חדש)</span></a></p></li>
   </ul>
 </div></section>
 
