@@ -38,9 +38,6 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 section{padding:72px 0;position:relative}
 .kick{font-family:Rubik,sans-serif;font-weight:800;font-size:15px;color:#a5482a;margin-bottom:14px;display:flex;align-items:center;gap:10px}
-body{counter-reset:sh}
-.kick{counter-increment:sh}
-.kick::before{content:"גיליון " counter(sh,decimal-leading-zero);flex:none;font-family:"IBM Plex Mono",Alef,monospace;font-weight:500;font-size:12px;color:var(--teal);border:1.5px solid var(--teal);border-radius:2px;padding:1px 8px}
 .big{font-size:clamp(30px,4.1vw,54px)}
 .mid{font-size:clamp(24px,3vw,38px)}
 .lead{font-size:clamp(16px,1.35vw,19px);color:var(--mut);max-width:34em;margin-top:20px}
@@ -111,13 +108,12 @@ body{counter-reset:sh}
 .data .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px}
 .data .steps>div{min-height:44svh;display:flex;flex-direction:column;justify-content:center;opacity:.7;transition:opacity .5s}
 .data .steps>div.on{opacity:1}
-html{scroll-snap-type:y proximity}
 .data .steps>div{scroll-snap-align:center;scroll-snap-stop:always}
 .data .steps .n{font-family:Rubik,sans-serif;font-weight:900;font-size:17px;color:var(--gold);margin-bottom:10px}
 .data .steps h2{font-size:clamp(24px,2.8vw,36px)}
 .data .steps p{color:#cfc3b3;margin-top:14px;max-width:20em}
 .viz{position:sticky;top:12svh;height:76svh;display:flex;align-items:center;justify-content:center}
-#dots{width:min(100%,420px);height:auto;max-height:62svh;overflow:visible}
+#dots{width:100%;height:auto;max-height:280px;overflow:visible}
 #dots circle{transition:cx .55s cubic-bezier(.5,0,.2,1),cy .55s cubic-bezier(.5,0,.2,1),fill .4s,r .4s;transition-delay:var(--d)}
 #dots text{fill:#cfc3b3;font-family:Alef,sans-serif;font-size:11px;opacity:0;transition:opacity .5s}
 #dots.s1 .l1{opacity:1;transition-delay:.7s}
@@ -164,13 +160,13 @@ html{scroll-snap-type:y proximity}
 .me .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .about .lead{max-width:30em}
 
-.cta{background:var(--brand);color:#fff;text-align:center;padding:72px 0;display:flex;align-items:center;overflow:hidden}
+.cta{background:var(--brand);color:#fff;text-align:center;padding:40px 0;display:flex;align-items:center;overflow:hidden}
 .cta .wrap{width:100%}
-@media(min-width:901px){.cta .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;text-align:start}.cta .ctl p{margin-inline:0}.cta .form{margin:0}}
-.cta h2{font-size:clamp(32px,4.8vw,62px)}
-.cta p{font-size:18px;opacity:.94;margin:18px auto 34px;max-width:26em}
+@media(min-width:901px){.cta .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;text-align:start}.cta .ctl p{margin-inline:0}.cta .form{margin:0}}
+.cta h2{font-size:clamp(22px,2.4vw,30px)}
+.cta p{font-size:16px;opacity:.94;margin:8px auto 8px;max-width:26em}
 .cta .btn{background:#fff;color:#14694a;font-size:18px;padding:14px 26px;position:relative}
-.cta small{display:block;margin-top:6px;font-size:16px}
+.cta small{display:block;margin-top:6px;font-size:15px}
 .cta small a{color:#fff}
 footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
 .fab{position:fixed;inset:auto auto 18px 18px;z-index:60;width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--wa);border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(30,42,63,.6);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
@@ -214,7 +210,7 @@ footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
   
   .strip figure{width:62vw}
   .strip{margin-top:24px}
-  .cta{min-height:0;padding:56px 0}
+  .cta{min-height:0;padding:32px 0}
   .data .wrap{grid-template-columns:1fr;gap:0}
   .viz{height:34svh;top:60px;z-index:2;background:var(--ink);order:-1;padding:8px 0}
   #dots{height:100%;width:auto;max-width:100%}
@@ -272,15 +268,15 @@ html.nomotion .strip{overflow-x:auto}
 
 .chips{list-style:none;padding:0;margin:16px 0 0;display:flex;gap:8px;flex-wrap:wrap}
 .chips li{border:1.5px solid var(--mut);border-radius:999px;padding:4px 13px;font-size:15px;font-weight:700}
-.form{background:var(--card);color:var(--ink);border-radius:22px;padding:22px;max-width:560px;margin:30px auto 0;text-align:start;display:grid;gap:12px}
-.form label{font-weight:700;font-size:15px;display:grid;gap:5px}
-.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:10px 12px;border:1.5px solid #9c8d7a;border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%}
-.form .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form{background:var(--card);color:var(--ink);border-radius:8px;padding:16px;max-width:560px;margin:20px auto 0;text-align:start;display:grid;gap:8px}
+.form label{font-weight:700;font-size:14px;display:grid;gap:3px}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:8px 10px;border:1.5px solid #9c8d7a;border-radius:10px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+.form .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .form .acts2{display:flex;gap:10px;flex-wrap:wrap}
 .form .b-wa2{background:var(--ink);color:var(--bg)}
 .form .b-wa2 .wa-i{color:#7fe0b3}
 .form .err{color:#a3271a;font-weight:700;font-size:15px}
-.form .note{font-size:14px;color:var(--mut);font-weight:400}
+.form .note{font-size:13px;color:var(--mut);font-weight:400}
 .cta .form .btn{font-size:16px;padding:12px 20px}
 .cta .form .b-line{background:transparent;color:var(--ink)}
 footer{padding:30px 22px 90px;text-align:center;color:var(--mut);font-size:15px}
@@ -326,28 +322,29 @@ footer a{font-weight:700}
 .pl .logo img.nda{height:36px}
 .pl .org{font-family:Rubik,sans-serif;font-weight:800;font-size:16px}
 @media(max-width:560px){.pl{gap:12px 18px}.pl li{font-size:14.5px;gap:7px}.pl img{height:34px}.pl .org{font-size:14.5px}}
-/* appearances and publications */
-.press .pod{margin-top:40px;background:var(--navy);color:#f4efe4;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr auto;gap:22px 34px;align-items:end}
-.press .pod .tg{font-family:Rubik,sans-serif;font-weight:800;font-size:15px;color:var(--gold)}
-.press .pod h3{font-size:clamp(22px,2.6vw,34px);margin-top:8px}
-.press .pod p{color:#d5e3df;margin-top:12px;max-width:36em}
-.press .pod .mt{font-size:15px;color:#a9c6c0;margin-top:10px}
-.press .pod .bt{display:flex;gap:10px;flex-wrap:wrap}
-.press .pod .player{grid-column:1/-1;display:block;width:100%;height:180px;border:0;border-radius:16px;background:#fff}
-.press .pod .b-off{border-color:#a9c6c0;color:#f4efe4}
-.press .refs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.press .ref{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;display:flex;flex-direction:column;gap:8px}
-.press .ref .tg{font-family:Rubik,sans-serif;font-weight:800;font-size:14px;color:var(--brand)}
-.press .ref h3{font-size:21px;line-height:1.25}
-.press .ref p{color:var(--mut);font-size:16px}
-.press .ref .src{font-size:14.5px;color:var(--mut)}
-.press .ref a{margin-top:auto;padding-top:8px;font-family:Rubik,sans-serif;font-weight:800;color:var(--teal);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.press .ref a:hover{text-decoration:underline}
+/* appearances: one quiet card */
+.press{padding:44px 0}
+.press .pod{margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center;max-width:900px}
+.press .pod .tg{font-family:Rubik,sans-serif;font-weight:800;font-size:13px;color:var(--teal)}
+.press .pod h2{font-size:18px;line-height:1.35;margin-top:6px;font-weight:800}
+.press .pod .sp{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;font-weight:700;font-size:14px;color:var(--teal)}
+.press .pod .player{display:block;width:100%;height:180px;border:0;border-radius:6px;background:#fff}
+@media(max-width:760px){.press .pod{grid-template-columns:1fr;gap:10px;padding:14px}}
+/* data story + about */
+.about .wrap.duo2{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.dcard{background:var(--ink);color:var(--bg);border-radius:6px;padding:20px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:14px;align-items:center}
+.dsteps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dsteps button{all:unset;cursor:pointer;display:block;font-family:Rubik,sans-serif;font-weight:800;font-size:18px;line-height:1.25;padding:8px 0;opacity:.6;transition:opacity .3s}
+.dsteps button span{display:block;font-size:12.5px;color:var(--gold);margin-bottom:2px}
+.dsteps button[aria-pressed="true"]{opacity:1}
+.dsteps button:focus-visible{outline:3px dashed #fff;outline-offset:3px}
+.metop{display:flex;align-items:center;gap:16px}
+.mecol .me .ph{width:96px;height:96px;border-width:4px}
+.mecol .lead{margin-top:14px}
+@media(max-width:900px){.about .wrap.duo2{grid-template-columns:1fr;gap:24px}}
+@media(max-width:560px){.dcard{grid-template-columns:1fr}.dsteps{grid-template-columns:repeat(3,1fr);gap:8px}.dsteps button{font-size:14.5px}#dots{max-height:220px}.mecol .me .ph{width:76px;height:76px}}
 
 @media(max-width:900px){
-  .press .pod{grid-template-columns:1fr;padding:24px 22px;border-radius:22px;margin-top:26px}
-  .press .refs{grid-template-columns:1fr;gap:12px}
-  .press .ref{padding:20px}
   
   
 }
@@ -419,7 +416,6 @@ footer a{font-weight:700}
 </div></section>
 
 <section class="field" style="padding-top:0"><div class="wrap">
-  <div class="kick kt rv">הכשרות · מהשטח</div>
   <h2 class="big rv">מה אמרו המשתתפים.</h2>
   <ul class="quotes rv" aria-label="מתוך הודעות של משתתפים">
     <li>"הכשרה מוצלחת ביותר!"</li><li>"קורס מעשיר, יעיל, פרקטי ומהנה"</li><li>"ההכשרה הייתה מעניינת ומקצועית"</li><li>"השתלמות מצוינת ומועילה מאוד"</li>
@@ -447,13 +443,23 @@ footer a{font-weight:700}
 </div></div>
 </section>
 
-<section class="data" aria-label="מנתונים להחלטה"><div class="wrap">
-  <div class="steps">
-    <div data-s="0"><span class="n">01</span><h2>יש לכם המון נתונים.</h2><p>הם מפוזרים בין קבצים, מערכות ומחלקות.</p></div>
-    <div data-s="1"><span class="n">02</span><h2>מסדרים אותם לתמונה.</h2><p>שאלה אחת ברורה, והנתונים מתחילים לדבר.</p></div>
-    <div data-s="2"><span class="n">03</span><h2>ומקבלים החלטה.</h2><p>רואים איפה זה קורה, ויודעים מה לעשות מחר בבוקר.</p></div>
+<section id="about" class="about"><div class="wrap duo2">
+  <div class="dcard rv" role="group" aria-label="מנתונים להחלטה">
+    <ol class="dsteps">
+      <li><button type="button" data-s="0" aria-pressed="true"><span>01</span>יש לכם המון נתונים.</button></li>
+      <li><button type="button" data-s="1" aria-pressed="false"><span>02</span>מסדרים אותם לתמונה.</button></li>
+      <li><button type="button" data-s="2" aria-pressed="false"><span>03</span>ומקבלים החלטה.</button></li>
+    </ol>
+    <svg id="dots" viewBox="0 0 320 320" aria-hidden="true"></svg>
   </div>
-  <div class="viz"><svg id="dots" viewBox="0 0 320 320" aria-hidden="true"></svg></div>
+  <div class="mecol rv">
+    <div class="metop"><div class="me"><div class="ph"><img src="../assets/roman.jpg" alt="רומן גרינשטיין" width="180" height="180" loading="lazy"></div></div>
+    <div><div class="kick">עליי · רומן גרינשטיין</div>
+    <h2 class="mid">מומחה נתונים שמכיר רשויות מבפנים.</h2></div></div>
+    <p class="lead">מתכנן ערים בהשכלתו. ניהלתי את תחום ההיבטים החברתיים במנהלת להתחדשות עירונית בת ים, ועבדתי מול עיריות ומועצות אזוריות בסיביקס מטעם קרן בלומברג. היום אני עובד עם מערך הדיגיטל הלאומי ומעביר הכשרות ברשויות ברחבי הארץ.</p>
+    <ul class="chips"><li>תואר שני בתכנון ערים ואזורים, אוניברסיטת תל אביב</li><li>הסמכת Power BI</li><li>עברית · אנגלית · רוסית</li></ul>
+    <a class="btn b-line b-sm dl" href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer">הפרופיל בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a>
+  </div>
 </div></section>
 
 <section class="places" aria-labelledby="pl-h"><div class="wrap">
@@ -472,53 +478,21 @@ footer a{font-weight:700}
   </ul>
 </div></section>
 
-<section id="about" class="about"><div class="wrap">
-  <div class="me rv"><div class="ph"><img src="../assets/roman.jpg" alt="רומן גרינשטיין" width="180" height="180"></div></div>
-  <div class="rv">
-    <div class="kick">עליי · רומן גרינשטיין</div>
-    <h2 class="mid">מומחה נתונים שמכיר רשויות מבפנים.</h2>
-    <p class="lead">מתכנן ערים בהשכלתו. ניהלתי את תחום ההיבטים החברתיים במנהלת להתחדשות עירונית בת ים, ועבדתי מול עיריות ומועצות אזוריות בסיביקס מטעם קרן בלומברג. היום אני עובד עם מערך הדיגיטל הלאומי ומעביר הכשרות ברשויות ברחבי הארץ.</p>
-    <ul class="chips"><li>תואר שני בתכנון ערים ואזורים, אוניברסיטת תל אביב</li><li>הסמכת Power BI</li><li>עברית · אנגלית · רוסית</li></ul>
-    <a class="btn b-line b-sm dl" href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer">הפרופיל בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a>
-  </div>
-</div></section>
-
 <section id="press" class="press"><div class="wrap">
   <div class="kick kt rv">על המפה</div>
-  <h2 class="big rv">איפה עוד אפשר למצוא אותי.</h2>
   <article class="pod rv">
-    <div>
-      <div class="tg">פודקאסט · מערך הדיגיטל הלאומי</div>
-      <h3>נתון לשינוי: להפוך דאטה לקבלת החלטות ברשויות המקומיות</h3>
-      <p>שיחה עם ד״ר אפרת אהרונוב מאג׳ר, מנהלת תחום דאטה במערך הדיגיטל הלאומי: מהו ניהול מבוסס נתונים, ואיך רשות מתחילה.</p>
-      <p class="mt">״נקודת השראה״ · המיזם הלאומי 265 · ינואר 2025</p>
-    </div>
-    <div class="bt">
-      <a class="btn b-off" href="https://open.spotify.com/show/3KyZArOsVbSH07nszE7BpK" target="_blank" rel="noopener noreferrer">גם ב-Spotify<span class="sr"> (נפתח בחלון חדש)</span></a>
+    <div class="pt">
+      <div class="tg">פודקאסט · מערך הדיגיטל הלאומי · ינואר 2025</div>
+      <h2>נתון לשינוי: להפוך דאטה לקבלת החלטות ברשויות המקומיות</h2>
+      <a class="sp" href="https://open.spotify.com/show/3KyZArOsVbSH07nszE7BpK" target="_blank" rel="noopener noreferrer">גם ב-Spotify<span class="sr"> (נפתח בחלון חדש)</span></a>
     </div>
     <iframe class="player" src="https://share.transistor.fm/e/1425fd02" title="נגן הפרק: נתון לשינוי, להפוך דאטה לקבלת החלטות ברשויות המקומיות" height="180" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write; autoplay"></iframe>
   </article>
-  <div class="refs">
-    <article class="ref rv">
-      <div class="tg">אתר ממשלתי</div>
-      <h3>מרכז הידע ״ניהול מבוסס נתונים״</h3>
-      <p>הפרק מופיע במרכז הידע של המיזם הלאומי 265 לרשויות המקומיות.</p>
-      <div class="src">מערך הדיגיטל הלאומי ומשרד הפנים</div>
-      <a href="https://govextra.gov.il/265/265/home/data-driven-management-knowledge-area/" target="_blank" rel="noopener noreferrer">לעמוד <span aria-hidden="true">←</span><span class="sr"> (נפתח בחלון חדש)</span></a>
-    </article>
-    <article class="ref rv" style="--t:.1s">
-      <div class="tg">מדריך מקצועי</div>
-      <h3>מדריך להכנת דו״ח חברתי במיזמי התחדשות עירונית, גרסה 2.0</h3>
-      <p>עזרתי בכתיבת המדריך. שמי מופיע בתודות, בין עובדי המנהלות להתחדשות עירונית.</p>
-      <div class="src">הרשות הממשלתית להתחדשות עירונית · פברואר 2021</div>
-      <a href="https://www.gov.il/BlobFolder/reports/doch_chevrati_hitchadshut_ironit/he/hithadshut_ironit_documents_madrich_doch_chevrati_v2_final.pdf" target="_blank" rel="noopener noreferrer">למדריך (PDF) <span aria-hidden="true">←</span><span class="sr"> (נפתח בחלון חדש)</span></a>
-    </article>
-  </div>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap">
   <div class="ctl">
-  <h2 class="rv">הכשרה או אתר?<br>בואו נדבר.</h2>
+  <h2 class="rv">הכשרה או אתר? בואו נדבר.</h2>
   <p class="rv">הודעה אחת ומתחילים.</p>
   <small class="rv">או ישירות במייל: <a href="mailto:romangash@gmail.com" dir="ltr">romangash@gmail.com</a></small>
   </div>
@@ -526,9 +500,9 @@ footer a{font-weight:700}
     <div class="row2">
       <label>שם (חובה)<input id="f-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="ferr"></label>
       <label>רשות או ארגון<input id="f-org" name="org" autocomplete="organization" maxlength="80"></label>
+  <label>במה מדובר?<select id="f-kind" name="kind"><option>הכשרה</option><option>אתר או מערכת</option><option>דשבורד</option><option>משהו אחר</option></select></label>
     </div>
-    <label>במה מדובר?<select id="f-kind" name="kind"><option>הכשרה</option><option>אתר או מערכת</option><option>דשבורד</option><option>משהו אחר</option></select></label>
-    <label>כמה מילים על הצורך<textarea id="f-msg" name="msg" rows="3" maxlength="1000"></textarea></label>
+    <label>כמה מילים על הצורך<textarea id="f-msg" name="msg" rows="2" maxlength="1000"></textarea></label>
     <p class="err" id="ferr" role="alert" hidden>כתבו שם, כדי שאדע למי לחזור.</p>
     <div class="acts2">
       <button class="btn b-wa2" type="submit" data-go="wa"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>שליחה בוואטסאפ</button>
@@ -633,9 +607,11 @@ footer a{font-weight:700}
     cs.forEach(function(c,i){c.setAttribute('cx',S[s][i][0]);c.setAttribute('cy',S[s][i][1]);
       c.setAttribute('fill',s==0?'#8a7a6c':s==1?BC[CO[i]]:(hot[i]?'#e2673f':'#f0b95a'));
       c.setAttribute('r',s==2?(hot[i]?9:4.5):6)})}
-  var steps=document.querySelectorAll('.data .steps>div');
-  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){steps.forEach(function(s){s.classList.toggle('on',s===e.target)});setS(+e.target.dataset.s)}})},{rootMargin:'-30% 0px -50% 0px'});
-  steps.forEach(function(s){io2.observe(s)});steps[0].classList.add('on');setS(0);
+  var btns=document.querySelectorAll('.dsteps button'),auto=null,card=document.querySelector('.dcard');
+  function go(k){setS(k);btns.forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.s===k)})}
+  btns.forEach(function(b){b.addEventListener('click',function(){clearInterval(auto);auto=null;go(+b.dataset.s)})});
+  if(RM)go(2);else{go(0);new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!auto){auto=setInterval(function(){go((cur+1)%3)},2200)}else if(!e.isIntersecting&&auto){clearInterval(auto);auto=null}})},{threshold:.4}).observe(card)}
 
 })();
 </script>
