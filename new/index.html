@@ -369,6 +369,23 @@ footer a{font-weight:700}
 .tools a,footer a{display:inline-block;padding-block:4px}
 .li-i{width:18px;height:18px;color:#0a66c2;flex:none}
 .exl{font-family:Rubik,sans-serif;font-weight:800;font-size:15px;color:var(--mut);margin:22px 0 -4px}
+
+/* hero photo */
+.hfig{position:relative;margin:0;opacity:0;animation:fade .9s .5s forwards}
+.hfig img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 26px 50px -30px rgba(30,42,63,.6)}
+.hfig::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:2px solid var(--teal);border-radius:4px;z-index:0}
+.hfig .m1{position:absolute;z-index:2;top:-9px;inset-inline-start:-9px;width:18px;height:18px;background:var(--gold)}
+.hfig .m2{position:absolute;z-index:2;bottom:-27px;inset-inline-end:46px;width:12px;height:12px;background:#b5502e}
+@media(min-width:901px){.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}.hero h1{font-size:clamp(36px,4.6vw,66px)}.hfig{width:min(100%,440px);justify-self:start}}
+@media(max-width:900px){.hfig{margin:34px 18px 18px 0}.hfig img{aspect-ratio:16/11;object-fit:cover;object-position:30% 40%}.hfig::before{inset:12px -12px -12px 12px}.hfig .m2{bottom:-18px}}
+@media(prefers-reduced-motion:reduce){.hfig{opacity:1;animation:none}}
+html.nomotion .hfig{opacity:1;animation:none}
+/* about: photos */
+.shots{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:12px}
+.shots li{overflow:hidden;border-radius:4px}
+.shots img{display:block;width:100%;height:210px;object-fit:cover;transition:transform .6s ease}
+.shots li:hover img{transform:scale(1.04)}
+@media(max-width:700px){.shots{grid-template-columns:1fr 1fr;gap:8px;margin-top:28px}.shots img{height:140px}}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -397,6 +414,7 @@ footer a{font-weight:700}
 <header class="hero" id="top">
   <svg id="city" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
   <div class="wrap">
+    <div class="htxt">
     <p class="who-l"><img src="../assets/roman.jpg" alt="" width="40" height="40">רומן גרינשטיין · מומחה נתונים ומתכנן ערים</p>
     <h1><span class="l"><span>מלמד רשויות לעבוד</span></span><span class="l"><span>עם נתונים ו-AI.</span></span></h1>
     <p class="lead">מעביר הכשרות לרשויות מקומיות בכל הארץ, וגם למשרדי ממשלה, לעמותות ולעסקים. בונה אתרים, מערכות ודשבורדים בעזרת בינה מלאכותית.</p>
@@ -404,6 +422,8 @@ footer a{font-weight:700}
       <a class="btn b-main" data-wa href="https://wa.me/972546738651"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>דברו איתי בוואטסאפ</a>
       <a class="btn b-line" href="#train">מה אני עושה</a>
     </div>
+    </div>
+    <figure class="hfig"><img src="../assets/me/hero-map.webp" srcset="../assets/me/hero-map-560.webp 560w, ../assets/me/hero-map.webp 900w" sizes="(max-width:900px) 92vw, 460px" alt="רומן מסביר מול מסך גדול שמציג מפה של שכונות לפי נתוני אוכלוסייה" width="900" height="873" fetchpriority="high"><i class="m1"></i><i class="m2"></i></figure>
   </div>
   <div class="down" aria-hidden="true">↓</div>
 </header>
@@ -479,7 +499,13 @@ footer a{font-weight:700}
     <ul class="chips"><li>תואר ראשון בגאוגרפיה ולימודי אפריקה, אוניברסיטת תל אביב</li><li>תואר שני בתכנון ערים ואזורים, אוניברסיטת תל אביב</li><li>הסמכת Power BI</li><li>עברית, אנגלית ורוסית</li></ul>
     <a class="btn b-line b-sm dl" href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer"><svg class="li-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>הפרופיל בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a>
   </div>
-</div></section>
+</div>
+<div class="wrap"><ul class="shots rv" aria-label="תמונות מהכשרות ומהרצאות">
+  <li><img src="../assets/me/bat-yam.webp" alt="רומן מציג מפה של בת ים על מסך" width="640" height="507" loading="lazy" decoding="async"></li>
+  <li><img src="../assets/me/civix.webp" alt="רומן מרצה, מאחוריו שקף של Civix" width="640" height="491" loading="lazy" decoding="async"></li>
+  <li><img src="../assets/me/ashkelon.webp" alt="רומן מציג דוגמה מאשקלון על מסך" width="640" height="482" loading="lazy" decoding="async"></li>
+  <li><img src="../assets/me/panel.webp" alt="רומן יושב ומדבר בשיחה מול קהל" width="400" height="300" loading="lazy" decoding="async"></li>
+</ul></div></section>
 
 <section class="places" aria-labelledby="pl-h"><div class="wrap">
   <h2 id="pl-h" class="pl-h rv">רשויות וגופים שעבדתי איתם</h2>
