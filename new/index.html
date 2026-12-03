@@ -52,7 +52,12 @@ section{padding:72px 0;position:relative}
 
 .b-main{background:var(--brand);color:#fff}
 .b-main:hover{background:var(--deep)}
-.plink{font-weight:700;font-size:15px;white-space:nowrap;text-underline-offset:4px}
+.plink{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;white-space:nowrap;text-decoration:none;color:var(--brand);border:1.5px dashed var(--brand);border-radius:4px;padding:6px 11px;background:rgba(47,93,168,.06);transition:background .2s,border-style .2s}
+.plink:hover{background:rgba(47,93,168,.13);border-style:solid}
+.plink b{display:inline-block;animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.plink b{animation:none}}
+html.nomotion .plink b{animation:none}
 .b-line{border-color:var(--ink);color:var(--ink)}
 .b-sm{padding:9px 16px;font-size:15px}
 .wa-i{width:20px;height:20px;flex:none}
@@ -162,16 +167,16 @@ section{padding:72px 0;position:relative}
 .me .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .about .lead{max-width:30em}
 
-.cta{background:var(--brand);color:#fff;text-align:center;padding:40px 0;display:flex;align-items:center;overflow:hidden}
+.cta{background:var(--brand);color:#fff;text-align:center;padding:26px 0;display:flex;align-items:center;overflow:hidden}
 .cta .wrap{width:100%}
-@media(min-width:901px){.cta .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;text-align:start}.cta .ctl p{margin-inline:0}.cta .form{margin:0}}
-.cta h2{font-size:clamp(22px,2.4vw,30px)}
-.cta p{font-size:16px;opacity:.94;margin:8px auto 8px;max-width:26em}
+@media(min-width:901px){.cta .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;max-width:1000px;align-items:center;text-align:start}.cta .ctl p{margin-inline:0}.cta .form{margin:0}}
+.cta h2{font-size:clamp(19px,1.8vw,23px)}
+.cta p{font-size:15px;opacity:.94;margin:4px auto;max-width:26em}
 .cta .btn{background:#fff;color:#14694a;font-size:18px;padding:14px 26px;position:relative}
-.cta small{display:block;margin-top:6px;font-size:15px}
+.cta small{display:block;margin-top:4px;font-size:14px}
 .cta small a{color:#fff}
 footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
-.fab{position:fixed;inset:auto auto 18px 18px;z-index:60;width:50px;height:50px;border-radius:6px;background:var(--card);color:var(--wa);border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(30,42,63,.6);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.fab{position:fixed;inset:auto 18px 18px auto;z-index:60;width:50px;height:50px;border-radius:6px;background:var(--card);color:var(--wa);border:1.5px solid var(--line);display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(30,42,63,.6);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
 .fab.on{transform:none}
 .fab:not(.on){visibility:hidden}
 #a11y{box-shadow:0 0 0 2px var(--bg),0 10px 22px -14px rgba(30,42,63,.8)}
@@ -212,7 +217,7 @@ footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
   
   .strip figure{width:62vw}
   .strip{margin-top:24px}
-  .cta{min-height:0;padding:32px 0}
+  .cta{min-height:0;padding:22px 0}
   .data .wrap{grid-template-columns:1fr;gap:0}
   .viz{height:34svh;top:60px;z-index:2;background:var(--ink);order:-1;padding:8px 0}
   #dots{height:100%;width:auto;max-width:100%}
@@ -244,9 +249,9 @@ footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
 button{font:inherit;color:inherit}
 .menu{display:none;width:44px;height:44px;border-radius:4px;border:2px solid var(--ink);background:var(--bg);cursor:pointer;place-items:center}
 .menu svg{width:22px;height:22px}
-#a11y{position:fixed;inset:auto 18px 18px auto;z-index:60;width:50px;height:50px;border-radius:6px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(30,42,63,.8)}
+#a11y{position:fixed;inset:auto auto 18px 18px;z-index:60;width:50px;height:50px;border-radius:6px;background:var(--ink);color:var(--bg);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 22px -14px rgba(30,42,63,.8)}
 #a11y svg{width:28px;height:28px}
-#a11yp{position:fixed;inset:auto 18px 78px auto;z-index:61;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:14px;display:grid;gap:8px;width:230px;box-shadow:0 20px 40px -20px rgba(30,42,63,.7)}
+#a11yp{position:fixed;inset:auto auto 78px 18px;z-index:61;background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:14px;display:grid;gap:8px;width:230px;box-shadow:0 20px 40px -20px rgba(30,42,63,.7)}
 #a11yp[hidden]{display:none}
 #a11yp button{min-height:44px;border-radius:4px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer;text-align:start;padding:8px 12px}
 #a11yp button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -272,16 +277,16 @@ html.nomotion .strip{overflow-x:auto}
 .chips{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:3px}
 .chips li{font-size:15px;font-weight:700;color:var(--mut)}
 .chips li{padding-inline-start:12px;border-inline-start:2px solid var(--line)}
-.form{background:var(--card);color:var(--ink);border-radius:8px;padding:16px;max-width:560px;margin:20px auto 0;text-align:start;display:grid;gap:8px}
-.form label{font-weight:700;font-size:14px;display:grid;gap:3px}
-.form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;padding:8px 10px;border:1.5px solid #9c8d7a;border-radius:4px;background:#fff;color:var(--ink);min-height:44px;width:100%}
+.form{background:var(--card);color:var(--ink);border-radius:6px;padding:12px;max-width:520px;margin:14px auto 0;text-align:start;display:grid;gap:6px}
+.form label{font-weight:700;font-size:13px;display:grid;gap:2px}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;font-weight:400;padding:6px 9px;border:1.5px solid #9c8d7a;border-radius:4px;background:#fff;color:var(--ink);min-height:40px;width:100%}
 .form .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .form .acts2{display:flex;gap:10px;flex-wrap:wrap}
 .form .b-wa2{background:var(--ink);color:var(--bg)}
 .form .b-wa2 .wa-i{color:#7fe0b3}
 .form .err{color:#a3271a;font-weight:700;font-size:15px}
-.form .note{font-size:13px;color:var(--mut);font-weight:400}
-.cta .form .btn{font-size:16px;padding:12px 20px}
+.form .note{font-size:12.5px;color:var(--mut);font-weight:400}
+.cta .form .btn{font-size:15px;padding:9px 16px}
 .cta .form .b-line{background:transparent;color:var(--ink)}
 footer{padding:30px 22px 90px;text-align:center;color:var(--mut);font-size:15px}
 footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -362,6 +367,7 @@ footer a{font-weight:700}
 .tools li{color:var(--mut);font-size:16px;line-height:1.5}
 .tools a{font-family:Rubik,sans-serif;font-weight:800;color:var(--teal);margin-inline-end:8px}
 .tools a,footer a{display:inline-block;padding-block:4px}
+.li-i{width:18px;height:18px;color:#0a66c2;flex:none}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -378,11 +384,11 @@ footer a{font-weight:700}
     <li><a href="#build">פיתוח ובנייה</a></li>
     <li><a href="#about">עליי</a></li>
     <li><a href="#contact">יצירת קשר</a></li>
-    <li class="only-m"><a href="../">כניסה למשתתפים בהכשרה</a></li>
+    <li class="only-m"><a href="../">כניסה למשתתפי ההכשרה</a></li>
     <li class="only-m"><a data-wa href="https://wa.me/972546738651">וואטסאפ</a></li>
   </ul>
   <span class="sp"></span>
-  <a class="plink hide-s" href="../">כניסה למשתתפים</a>
+  <a class="plink hide-s" href="../"><span>כניסה למשתתפי ההכשרה</span><b aria-hidden="true">←</b></a>
   <a class="btn b-wa b-sm hide-m" data-wa href="https://wa.me/972546738651"><svg class="wa-i" aria-hidden="true"><use href="#wa"/></svg>וואטסאפ</a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="navlist" aria-label="תפריט"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
@@ -467,9 +473,9 @@ footer a{font-weight:700}
     <div class="metop"><div class="me"><div class="ph"><img src="../assets/roman.jpg" alt="רומן גרינשטיין" width="180" height="180" loading="lazy"></div></div>
     <div><div class="kick">עליי · רומן גרינשטיין</div>
     <h2 class="mid">מומחה נתונים שמכיר רשויות מבפנים.</h2></div></div>
-    <p class="lead">אני מומחה לנתונים, לקבלת החלטות מבוססת נתונים ולבינה מלאכותית. עבדתי ב-Civix מול עיריות ומועצות אזוריות, מטעם קרן בלומברג. בהשכלתי אני מתכנן ערים, וניהלתי את תחום ההיבטים החברתיים במנהלת להתחדשות עירונית בת ים. היום אני מעביר הכשרות ברשויות ברחבי הארץ, גם עם מערך הדיגיטל הלאומי.</p>
+    <p class="lead">אני מומחה לנתונים, לקבלת החלטות מבוססת נתונים ולבינה מלאכותית. עבדתי ב-Civix יחד עם עיריות ומועצות אזוריות, מטעם קרן בלומברג. בהשכלתי אני מתכנן ערים, וניהלתי את תחום ההיבטים החברתיים במנהלת להתחדשות עירונית בת ים. היום אני מעביר הכשרות ברשויות מקומיות ברחבי הארץ.</p>
     <ul class="chips"><li>תואר ראשון בגאוגרפיה ולימודי אפריקה, אוניברסיטת תל אביב</li><li>תואר שני בתכנון ערים ואזורים, אוניברסיטת תל אביב</li><li>הסמכת Power BI</li><li>עברית, אנגלית ורוסית</li></ul>
-    <a class="btn b-line b-sm dl" href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer">הפרופיל בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a>
+    <a class="btn b-line b-sm dl" href="https://www.linkedin.com/in/romangrinshtein" target="_blank" rel="noopener noreferrer"><svg class="li-i" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>הפרופיל בלינקדאין<span class="sr"> (נפתח בחלון חדש)</span></a>
   </div>
 </div></section>
 
