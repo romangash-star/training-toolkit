@@ -246,7 +246,7 @@ const App=(()=>{
         <div class="mat"><div class="h">תמונה / ויזואל</div>${ta('story.image',s.image,'מה הוויזואל שממחיש',false)}</div>
       </div>
       <div class="sub-h">פעולות להמשך <span style="font-weight:400;color:var(--ink-soft);font-size:12.5px">(שקף הסיום)</span></div>
-      ${ta('pitch.ask',data.pitch.ask,'הצעד הבא הקונקרטי — מה, מי, ומתי. לדוגמה: פיילוט ב${T('unit1')} לשלושה חודשים.',true)}
+      ${ta('pitch.ask',data.pitch.ask,'הצעד הבא הקונקרטי — מה, מי, ומתי. לדוגמה: פיילוט ב'+T('unit1')+' לשלושה חודשים.',true)}
       <div class="hero-note">★ <b>הגיבור הוא ${hero} — לא הרשות.</b></div>
       <button class="gotoprompt" onclick="App.tab('prompt')">המשיכו לפרומפט למצגת ←</button>
     </div>`;
@@ -261,7 +261,7 @@ const App=(()=>{
       <div class="step s1"><div class="lab"><span class="num">½</span><div><h3>וו פתיחה</h3><span class="sub">0:30 — משפט או שאלה שתופסת</span></div></div>${ta('pitch.hook',p.hook,'משפט פתיחה שתופס — הגיבור והמצב.',true)}</div>
       <div class="step s2"><div class="lab"><span class="num">1</span><div><h3>הבעיה</h3><span class="sub">1:00 — כאן שמים את הנתון שנתקע בראש</span></div></div>${ta('pitch.problem',p.problem,'הכאב והמספר שלא שוכחים.',true)}</div>
       <div class="step s3"><div class="lab"><span class="num">1</span><div><h3>הפתרון</h3><span class="sub">1:00 — ההתערבות והעתיד, קצר וקונקרטי</span></div></div>${ta('pitch.solution',p.solution,'מה מציעים — ואיך ייראה אחרי.',true)}</div>
-      <div class="step s4"><div class="lab"><span class="num">½</span><div><h3>הבקשה</h3><span class="sub">0:30 — צעד אחד ברור מהקהל</span></div></div>${ta('pitch.ask',p.ask,'מה בדיוק אתם מבקשים — למשל: פיילוט ב${T('unit1')}.',true)}</div>
+      <div class="step s4"><div class="lab"><span class="num">½</span><div><h3>הבקשה</h3><span class="sub">0:30 — צעד אחד ברור מהקהל</span></div></div>${ta('pitch.ask',p.ask,'מה בדיוק אתם מבקשים — למשל: פיילוט ב'+T('unit1')+'.',true)}</div>
       <div class="sub-h">בדיקת הבקשה</div>
       <div class="check">
         <label><input type="checkbox" data-c="c1" ${p.c1?'checked':''}> ספציפית — "פיילוט ב${T('unit1')}", לא "לשפר את השירות".</label>
