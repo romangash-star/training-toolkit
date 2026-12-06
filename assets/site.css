@@ -5,13 +5,15 @@
   --surface-100:#faf5ec; --surface-200:#f2eadc; --surface-card:#fffdf8;
   --ink:#2a211b; --ink-muted:#6b5d52; --line:#e3d8c6;
   --brand:#b4502f; --on-brand:#fffdf8; --brand-tint:#f4ded3;
-  --teal:#1f5f5b; --on-teal:#fffdf8; --teal-tint:#dcedea;
+  /* brand blue (the old turquoise names are kept so the older tool pages follow along) */
+  --blue:#2f5da8; --navy:#1e3f78; --blue-mid:#4a74bd; --blue-tint:#e4ebf7; --blue-line:#c5d3ec; --on-dark-soft:#c9d7f0;
+  --teal:var(--blue); --on-teal:#fffdf8; --teal-tint:var(--blue-tint); --teal-deep:var(--navy);
   --amber:#d99a2b; --success:#2e7d4f; --warning:#9a6514; --danger:#a8362d;
   --data-muted:#d6cbbb;
   --shadow-card:0 1px 2px rgba(42,33,27,.06),0 8px 24px rgba(42,33,27,.06);
   --font-sans:"Alef","Arial Hebrew",Arial,sans-serif;
   --space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;
-  --radius-sm:6px;--radius-md:12px;--radius-lg:24px;--radius-pill:999px;
+  --radius-sm:4px;--radius-md:8px;--radius-lg:8px;--radius-btn:4px;
 
   /* names used by the older tool pages, mapped onto the tokens */
   --canvas:var(--surface-100); --paper:var(--surface-200); --card:var(--surface-card);
@@ -24,24 +26,24 @@ body{background:var(--surface-100)!important;background-image:none!important;col
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
 /* "copy and open Copilot" sits next to Gemini on every tool */
-.btn.btn-cop{background:var(--teal);color:var(--on-teal);border:none}.btn.btn-cop:hover{background:#174a47}
+.btn.btn-cop{background:var(--teal);color:var(--on-teal);border:none}.btn.btn-cop:hover{background:var(--navy)}
 
 /* "(מבוסס נתונים)" after the challenge name: present but quiet */
 .dbn{font-size:.58em;font-weight:400;color:var(--ink-muted);white-space:nowrap;letter-spacing:0}
 
 /* ---------- top strip: wordmark + way back ---------- */
-.topbar{display:flex;align-items:center;gap:14px;padding:9px 24px;background:var(--teal);color:var(--on-teal);font-family:var(--font-sans);direction:rtl}
-.topbar .mark{font-size:22px;font-weight:700;color:var(--on-teal);text-decoration:none;letter-spacing:-.3px;direction:ltr;line-height:1}
+.topbar{display:flex;align-items:center;gap:14px;padding:6px 24px;background:var(--navy);color:var(--on-teal);font-family:var(--font-sans);direction:rtl}
+.topbar .mark{font-size:22px;font-weight:700;color:var(--on-teal);text-decoration:none;letter-spacing:-.3px;direction:ltr;line-height:1;display:inline-block;padding:11px 2px}
 .topbar .mark span{color:#f0b95a}
-.topbar .home{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;color:#d4e8e4;font-size:14.5px;font-weight:700;text-decoration:none;padding:5px 10px;border-radius:var(--radius-sm)}
+.topbar .home{margin-inline-start:auto;display:inline-flex;align-items:center;gap:7px;color:var(--on-dark-soft);font-size:14.5px;font-weight:700;text-decoration:none;padding:8px 10px;min-height:40px;min-width:40px;justify-content:center;border-radius:var(--radius-sm)}
 .topbar .home svg{width:18px;height:18px}
 .topbar .home:hover{color:#fff;background:rgba(255,255,255,.1)}
 /* way-finding row: stays in view while scrolling, so "back" is always one tap away */
 .wayfind{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:10px 24px;background:var(--surface-card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(42,33,27,.07);font-family:var(--font-sans);direction:rtl}
 .wayfind .back{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;background:var(--teal);color:var(--on-teal);text-decoration:none;border-radius:var(--radius-md);padding:7px 16px 7px 18px;font-weight:700;font-size:15.5px;line-height:1.15;transition:background .15s ease-out,transform .15s ease-out}
 .wayfind .back svg{width:20px;height:20px;flex:0 0 auto;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.wayfind .back small{display:block;font-size:11.5px;font-weight:400;color:#bfe0da}
-.wayfind .back:hover{background:#174a47}
+.wayfind .back small{display:block;font-size:12.5px;font-weight:400;color:#dde6f6}
+.wayfind .back:hover{background:var(--navy)}
 .wayfind .back:hover svg{transform:translateX(3px)}
 .wayfind .back:active{transform:scale(.98)}
 .wayfind .trail{display:flex;align-items:center;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0;font-size:14.5px;min-width:0}
@@ -57,7 +59,7 @@ body.has-topbar header.bar{position:static;background:var(--surface-200);backdro
 @media (max-width:640px){.topbar{padding:8px 16px}.topbar .mark{font-size:19px}.topbar .home span{display:none}.wayfind{padding:8px 16px;gap:12px}.wayfind .back{font-size:14.5px;padding:6px 12px 6px 14px}.wayfind .trail li:not(.here){display:none}.wayfind .trail .here{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}.wayfind .trail{flex-wrap:nowrap}}
 
 /* ---------- hero (hub covers) ---------- */
-.cover{background:var(--teal)!important;color:var(--on-teal)!important;padding-bottom:0!important}
+.cover{background:var(--navy)!important;color:var(--on-teal)!important;padding-bottom:0!important}
 .cover::before,.cover::after{display:none!important}
 .cover-art,.cover .back,.cover>a{display:none!important}
 .cover{padding-top:18px!important}
@@ -67,9 +69,9 @@ body.has-topbar header.bar{position:static;background:var(--surface-200);backdro
 .cover-text p{font-size:16px!important;margin-top:4px!important}
 .cover .sym{height:52px;max-width:520px}
 .cover .sym svg{width:28px;height:28px}
-.cover-text .eyebrow{color:#c9e2de!important}
+.cover-text .eyebrow{color:var(--on-dark-soft)!important;font-size:14px!important;letter-spacing:.5px!important}
 .cover-text .sub{color:#fffdf8!important}
-.cover-text p{color:#c9e2de!important}
+.cover-text p{color:var(--on-dark-soft)!important}
 
 /* ---------- the seven floating data symbols ---------- */
 .sym{display:flex;justify-content:space-evenly;align-items:center;height:84px;max-width:720px;margin:0 auto;pointer-events:none}
@@ -96,8 +98,9 @@ footer.credit{display:none!important}
 .brandfoot .logos img{height:38px;width:auto;display:block}
 .brandfoot .sym{flex:1;min-width:220px;height:60px}
 .brandfoot .sym svg{width:34px;height:34px}
-.brandfoot .by{font-size:14px;color:var(--ink-muted)}
-.brandfoot .by a{color:var(--teal);font-weight:700;text-decoration:none}
+.brandfoot .by{font-size:14.5px;color:var(--ink-muted)}
+.brandfoot .by a{color:var(--blue);font-weight:700;text-decoration:none;display:inline-block;padding:10px 2px}
+.brandfoot .by a:hover{text-decoration:underline}
 @media (max-width:760px){.brandfoot .in{justify-content:center;text-align:center}.brandfoot .sym{flex-basis:100%;order:3}}
 
 /* ---------- small "?" help ---------- */
@@ -110,12 +113,12 @@ footer.credit{display:none!important}
 
 /* ---------- gentle re-skin of shared pieces in the older tools ---------- */
 .panel,.tool,.track,.idcard,.card{border-radius:var(--radius-md)!important;box-shadow:var(--shadow-card)!important}
-.btn,.go,.idcard .save{border-radius:var(--radius-md)!important}
+.btn,.go,.idcard .save{border-radius:var(--radius-btn)!important}
 .btn-brand,.idcard .save{background:var(--brand)!important;box-shadow:none!important;color:var(--on-brand)!important}
 .btn-brand:hover,.idcard .save:hover{background:#8f3d22!important}
 .btn-dark{background:var(--teal)!important}
-.daytag,.day-badge{background:var(--teal)!important;color:var(--on-teal)!important}
-.head .eyebrow{background:var(--teal-tint)!important;color:var(--teal)!important}
+.daytag,.day-badge{background:var(--navy)!important;color:var(--on-teal)!important;border-radius:4px!important}
+.head .eyebrow{background:var(--blue-tint)!important;color:var(--navy)!important;border-radius:4px!important;font-size:14px!important}
 .head{margin-bottom:14px!important}
 .head h1{font-size:clamp(24px,3vw,32px)!important;letter-spacing:-.5px!important;margin-top:6px!important}
 .head p{margin-top:6px!important;font-size:15px!important;max-width:720px!important}
@@ -132,9 +135,39 @@ footer.credit{display:none!important}
 /* "what's next" guide: the same soft ring, on whichever button is the next step */
 .nudge{outline:4px solid rgba(217,154,43,0);outline-offset:3px;animation:softRing 2.2s ease-in-out infinite}
 .wayfind .back.nudge{outline-offset:2px}
-.nexttag,.donetag{position:absolute;bottom:24px;left:24px;font:700 13.5px var(--font-sans);border-radius:var(--radius-pill);padding:3px 14px}
+.nexttag,.donetag{position:absolute;bottom:24px;left:24px;font:700 13.5px var(--font-sans);border-radius:4px;padding:3px 12px}
 .nexttag{background:var(--amber);color:var(--ink)}
 .donetag{background:#e7f4ec;color:var(--success)}
 @media (prefers-reduced-motion:reduce){.sym svg,.blink,.nudge{animation:none!important}.nudge{outline-color:rgba(217,154,43,.85)}}
 .wayfind ::selection,.topbar ::selection{background:var(--amber);color:var(--ink)}
 @media print{.wayfind,.topbar,.brandfoot,.help,.help-pop{display:none!important}}
+/* ---------- design pass: blue family, one tool card, one primary and one secondary button, no pills ---------- */
+/* buttons: square-ish corners everywhere */
+.btn,.go,.copy,.btn-dl,.btn-drive,.next,.save,.send,.bk-copy,.exbar button,.skipbar .nx,.pn a,.pn span.nx,.subs a,.stagenext a,.shift button,.pg{border-radius:4px!important}
+/* primary: rust. secondary: blue outline. "open in the AI tool": blue */
+.btn-brand,.btn.b-main{background:var(--brand)!important;color:var(--on-brand)!important;box-shadow:none!important}
+.btn-ghost{background:var(--surface-card);color:var(--navy);border:1.5px solid var(--blue-line);box-shadow:none}
+.btn-ghost:hover{color:var(--navy);border-color:var(--blue);background:var(--blue-tint)}
+.btn-dark,.btn-teal,.btn-gem,.btn.btn-cop,.btn-drive{background:var(--blue)!important;color:#fffdf8!important;box-shadow:none!important;filter:none!important}
+.btn-dark:hover,.btn-teal:hover,.btn-gem:hover,.btn.btn-cop:hover,.btn-drive:hover{background:var(--navy)!important}
+/* tap targets on phones and in the shared pieces */
+button.mic{min-width:40px;min-height:40px}
+button.copy,a.btn-dl,.ex{min-height:40px}
+a.btn-dl{display:inline-flex;align-items:center}
+
+/* the tool card on the older hubs (מאיצים, בינה מלאכותית): same as the cards on the other hubs */
+.hub .tool{border-radius:8px!important;padding:22px!important;box-shadow:0 1px 2px rgba(42,33,27,.05)!important;transition:transform .15s,border-color .15s,box-shadow .15s!important}
+.hub .tool:hover{transform:translateY(-2px)!important;border-color:var(--blue)!important;box-shadow:0 8px 22px rgba(30,63,120,.10)!important}
+.hub .tool .ico{width:52px!important;height:52px!important;border-radius:8px!important;background:var(--blue-tint)!important;margin-bottom:12px!important}
+.hub .tool h2{font-size:21px!important;letter-spacing:-.2px!important}
+.hub .tool .desc{font-size:15.5px!important}
+.hub .tool .go{background:var(--brand)!important;color:var(--on-brand)!important;padding:10px 20px!important;font-size:15.5px!important}
+.hub .tool:hover .go{background:var(--brand-deep)!important}
+.hub .day-h{gap:12px}
+.hub .day-h .t{font-size:21px}
+
+/* tags and chips: small rectangles, never pills */
+.tag,.tags span,.chip,.chips button,.pill,.badge,.lvtag,.rmeta span,.opt,.rules li{border-radius:4px!important}
+/* small print stays readable on phones */
+.eyebrow,.goal .g1{font-size:14px!important}
+@media (max-width:640px){.wayfind .back small{font-size:13px}}

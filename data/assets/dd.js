@@ -32,7 +32,7 @@ window.DD = (function(){
   /* Word-openable document from simple HTML */
   function downloadDoc(name, title, bodyHtml){
     var html='<html dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title>'+
-      '<style>body{font-family:Arial,sans-serif;direction:rtl;line-height:1.6}h1{color:#8F3D22}h2{color:#1F5F5B;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:22px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:5px 7px;text-align:right}</style>'+
+      '<style>body{font-family:Arial,sans-serif;direction:rtl;line-height:1.6}h1{color:#8F3D22}h2{color:#2F5DA8;border-bottom:1px solid #ccc;padding-bottom:3px;margin-top:22px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:5px 7px;text-align:right}</style>'+
       '</head><body>'+bodyHtml+'<p style="color:#888;font-size:11px;margin-top:30px">נבנה באתר המלווה · קבלת החלטות מבוססת נתונים · רומן גרינשטיין</p></body></html>';
     download(safeName(name,'מסמך')+'.doc', '﻿'+html, 'application/msword');
   }

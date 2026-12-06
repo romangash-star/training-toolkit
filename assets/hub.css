@@ -8,11 +8,11 @@ a{color:inherit;text-decoration:none}
 .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
 
 /* compact hero: the tools below are what people came for */
-.hero{background:var(--teal);color:var(--on-teal);padding:18px 0 0;text-align:center}
-.hero .eyebrow{font-size:13px;font-weight:700;letter-spacing:1px;color:#c9e2de}
+.hero{background:var(--navy);color:var(--on-teal);padding:18px 0 0;text-align:center}
+.hero .eyebrow{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--on-dark-soft)}
 .hero h1{font-size:clamp(26px,3.4vw,36px);line-height:1.15;font-weight:700;letter-spacing:-.5px;margin-top:2px}
 .hero h1 em{font-style:normal;color:#f0b95a}
-.hero .lead{font-size:16px;line-height:24px;color:#c9e2de;max-width:560px;margin:4px auto 0}
+.hero .lead{font-size:16px;line-height:24px;color:var(--on-dark-soft);max-width:560px;margin:4px auto 0}
 .hero .sym{height:52px;max-width:520px}
 .hero .sym svg{width:28px;height:28px}
 
@@ -21,24 +21,24 @@ main{flex:1;padding:var(--space-4) 0 var(--space-6)}
 .cards.c3{grid-template-columns:repeat(3,1fr)}
 .cards.c2{grid-template-columns:repeat(2,1fr)}
 .cards.c4{grid-template-columns:repeat(4,1fr)}
-.cardlink{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--surface-card);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:var(--space-4);transition:transform .15s,border-color .15s}
-.cardlink:hover{transform:translateY(-3px);border-color:var(--teal)}
+.cardlink{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--surface-card);border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(42,33,27,.05);padding:var(--space-4);transition:transform .15s,border-color .15s,box-shadow .15s}
+.cardlink:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 22px rgba(30,63,120,.10)}
 .cardlink h2{font-size:21px;line-height:28px;font-weight:700}
 .cardlink p{font-size:16px;line-height:25px;color:var(--ink-muted);flex:1}
-.cardlink .go{align-self:flex-start;margin-top:6px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:16px;padding:10px 22px;border-radius:var(--radius-md)}
+.cardlink .go{align-self:flex-start;margin-top:6px;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:16px;padding:10px 20px;border-radius:4px;border:2px solid var(--brand)}
 .cardlink:hover .go{background:#8f3d22}
-.cardlink.quiet .go{background:transparent;color:var(--brand);border:2px solid var(--brand);padding:8px 20px}
-.cardlink.quiet:hover .go{background:var(--brand);color:var(--on-brand)}
+.cardlink.quiet .go{background:transparent;color:var(--blue);border-color:var(--blue)}
+.cardlink.quiet:hover .go{background:var(--blue);color:var(--on-teal)}
 /* step number: large, first thing the eye meets (top right in RTL); the icon moves to the far side */
-.cardlink .n{position:absolute;top:var(--space-4);right:var(--space-4);width:56px;height:56px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:30px;line-height:1;display:grid;place-items:center}
+.cardlink .n{position:absolute;top:var(--space-4);right:var(--space-4);width:56px;height:56px;border-radius:50%;background:var(--blue);color:var(--on-brand);font-weight:700;font-size:30px;line-height:1;display:grid;place-items:center}
 .cardlink .n+.ico{align-self:flex-end}
 .cardlink .n~h2{margin-top:6px}
-.cardlink .tag{position:absolute;top:var(--space-4);left:var(--space-4);background:var(--amber);color:var(--ink);font-weight:700;font-size:14px;border-radius:var(--radius-pill);padding:3px 14px}
+.cardlink .tag{position:absolute;top:var(--space-4);left:var(--space-4);background:var(--amber);color:var(--ink);font-weight:700;font-size:14px;border-radius:4px;padding:3px 12px}
 
 .day{margin-top:var(--space-5)}
 .day:first-of-type{margin-top:0}
 .day-h{display:flex;align-items:baseline;gap:12px;margin-bottom:var(--space-3);flex-wrap:wrap}
-.day-h .d{background:var(--teal);color:var(--on-teal);font-weight:700;font-size:15px;border-radius:var(--radius-pill);padding:4px 16px}
+.day-h .d{background:var(--navy);color:var(--on-teal);font-weight:700;font-size:15px;border-radius:4px;padding:4px 12px}
 .day-h h2{font-size:28px;line-height:36px;font-weight:700}
 
 /* "who are you" card */
@@ -46,12 +46,12 @@ main{flex:1;padding:var(--space-4) 0 var(--space-6)}
 .idcard h3{font-size:21px;font-weight:700;display:flex;align-items:center}
 .idcard .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .idcard input{width:100%;border:1.5px solid var(--line);border-radius:var(--radius-md);padding:11px 13px;font:400 16px var(--font-sans);color:var(--ink);background:#fff}
-.idcard input:focus{outline:none;border-color:var(--teal)}
+.idcard input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
 .idcard input.full{grid-column:1 / -1}
 .idcard .save{margin-top:12px;width:100%;padding:12px;border:none;cursor:pointer;font:700 16px var(--font-sans)}
-.idbar{max-width:560px;margin:0 auto var(--space-5);display:flex;align-items:center;gap:10px;justify-content:center;background:var(--teal-tint);border-radius:var(--radius-pill);padding:9px 18px;font-size:16px}
+.idbar{max-width:560px;margin:0 auto var(--space-5);display:flex;align-items:center;gap:10px;justify-content:center;background:var(--blue-tint);border-radius:8px;padding:9px 18px;font-size:16px}
 .idbar .who{font-weight:700}
-.idbar button{background:none;border:none;cursor:pointer;font:700 14px var(--font-sans);color:var(--teal);text-decoration:underline}
+.idbar button{background:none;border:none;cursor:pointer;font:700 14px var(--font-sans);color:var(--navy);text-decoration:underline;min-height:40px;padding:0 6px}
 
 @media (max-width:1040px){.cards.c4{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.cards.c3{grid-template-columns:1fr 1fr}}
@@ -61,3 +61,35 @@ main{flex:1;padding:var(--space-4) 0 var(--space-6)}
 .wipe{margin-top:var(--space-5);text-align:center}
 .wipe #wipeAll{background:none;border:none;cursor:pointer;font:400 14px var(--font-sans);color:var(--ink-muted);text-decoration:underline}
 .wipe #wipeAll:hover{color:var(--danger)}
+/* ---------- home: the four trainings ---------- */
+body.home{min-height:0}
+html:has(body.home){background:var(--surface-200)}
+body.home .hero{position:relative;overflow:hidden;padding:36px 0 0;text-align:start;
+  background-image:linear-gradient(rgba(201,215,240,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(201,215,240,.07) 1px,transparent 1px);background-size:40px 40px}
+body.home .hero .wrap{max-width:1040px}
+body.home .hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-1px;margin-top:6px}
+body.home .hero .lead{font-size:18px;line-height:1.55;margin:10px 0 0;max-width:600px}
+body.home .hero .sym{max-width:1040px;height:76px;margin-top:14px;justify-content:space-between;padding:0 24px}
+body.home .hero .sym svg{width:32px;height:32px}
+body.home main{flex:none;padding:32px 0 48px}
+body.home .wrap{max-width:1040px}
+body.home .cards{grid-template-columns:repeat(2,1fr);gap:18px}
+body.home .cardlink{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "i p" "i g";column-gap:20px;row-gap:6px;align-items:start;padding:24px 26px}
+body.home .cardlink .ico{grid-area:i}
+body.home .cardlink h2{grid-area:t;font-size:22px;line-height:1.3;padding-inline-end:84px}
+body.home .cardlink p{grid-area:p;font-size:16.5px}
+body.home .cardlink .go{grid-area:g;justify-self:start;margin-top:8px}
+body.home .cardlink .tag{top:22px;left:22px}
+body.home .cardlink.blink{border-color:var(--amber)}
+body.home .brandfoot{margin-top:0}
+@media (max-width:760px){
+  body.home .hero{padding:28px 0 0}
+  body.home .hero .lead{font-size:16.5px}
+  body.home .hero .sym{height:58px;padding:0 8px}
+  body.home .hero .sym svg{width:26px;height:26px}
+  body.home main{padding:20px 0 32px}
+  body.home .cards{grid-template-columns:1fr;gap:12px}
+  body.home .cardlink{grid-template-columns:1fr;grid-template-areas:"i" "t" "p" "g";padding:20px}
+  body.home .cardlink h2{font-size:20px;padding-inline-end:0}
+  body.home .cardlink.blink h2{padding-inline-end:0}
+}

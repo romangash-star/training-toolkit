@@ -14,7 +14,7 @@
 
   /* ---------- data symbols ---------- */
   function symbols(dark){
-    var a=dark?'#FFFDF8':'#1F5F5B', b=dark?'#C9E2DE':'#B4502F', c=dark?'#F0B95A':'#D99A2B';
+    var a=dark?'#FFFDF8':'#2F5DA8', b=dark?'#C9D7F0':'#B4502F', c=dark?'#F0B95A':'#D99A2B';
     var S={
       bars:'<path d="M8 40V26M18 40V14M28 40V22M38 40V8" stroke="'+a+'" stroke-width="5" stroke-linecap="round"/><path d="M4 42h40" stroke="'+b+'" stroke-width="2.5" stroke-linecap="round"/>',
       table:'<rect x="6" y="8" width="36" height="32" rx="5" stroke="'+b+'" stroke-width="3" fill="none"/><path d="M6 18h36M6 29h36M19 8v32" stroke="'+b+'" stroke-width="2.5"/><rect x="6" y="8" width="36" height="10" rx="5" fill="'+a+'" opacity=".55"/>',
@@ -208,7 +208,7 @@
   }
   function profile(){
     if(window.RP || !me.dataset.crumbs || /^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page)) return;
-    var s=document.createElement('script'); s.src=base+'profile.js?v=44'; document.head.appendChild(s);
+    var s=document.createElement('script'); s.src=base+'profile.js?v=45'; document.head.appendChild(s);
   }
   function init(){
     var seg=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);

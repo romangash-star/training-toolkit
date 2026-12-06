@@ -35,18 +35,18 @@ toolTitles();
 /* the deck's slide "rules" */
 var RULES=['מתממים לפני שמעלים','נוסחה, ולא תשובה','בודקים מול המקור','מתעקשים: התשובה הראשונה היא טיוטה','כלי מתאים לכל משימה'];
 var AGG={sum:'סכום',avg:'ממוצע',count:'ספירה'};
-/* The day's stages, numbered, coloured and shaped like the deck's section slides
+/* The day's stages, numbered like the deck's section slides (on the site all in the brand blue; the shapes are no longer drawn)
    (div-work = 01, div-a = 02, div-b = 03, div-c = 04, div-d = 05, div-e = 06).
    The deck shows the same number, colour and shape: change both together. Moving on is the trainer's call, from the deck,
    so the pages have no "next" buttons; the bar at the top lets anyone go to any stage. */
 var STAGES=[
-  {n:'00',t:'לפני שמתחילים',c:'#5A4636',sh:'triangle',k:'id',h:''},
-  {n:'01',t:'עכשיו עובדים',c:'#1F5F5B',sh:'circle',h:'file/',subs:[{k:'file',t:'הקובץ',h:'file/'},{k:'anon',t:'התממה',h:'anonymize/',opt:1}]},
-  {n:'02',t:ROUNDS[1].t,c:'#B4472A',sh:'square',k:'r1',h:'r1/'},
-  {n:'03',t:ROUNDS[2].t,c:'#2B579A',sh:'diamond',k:'r2',h:'r2/'},
-  {n:'04',t:ROUNDS[3].t,c:'#6B4594',sh:'hexagon',k:'r3',h:'r3/'},
-  {n:'05',t:ROUNDS[4].t,c:'#8A6500',sh:'pentagon',k:'r4',h:'r4/'},
-  {n:'06',t:'מקורות מידע פתוחים',c:'#2E6B2C',sh:'leaf',k:'open',h:'open/'}];
+  {n:'00',t:'לפני שמתחילים',c:'#2F5DA8',sh:'triangle',k:'id',h:''},
+  {n:'01',t:'עכשיו עובדים',c:'#2F5DA8',sh:'circle',h:'file/',subs:[{k:'file',t:'הקובץ',h:'file/'},{k:'anon',t:'התממה',h:'anonymize/',opt:1}]},
+  {n:'02',t:ROUNDS[1].t,c:'#2F5DA8',sh:'square',k:'r1',h:'r1/'},
+  {n:'03',t:ROUNDS[2].t,c:'#2F5DA8',sh:'diamond',k:'r2',h:'r2/'},
+  {n:'04',t:ROUNDS[3].t,c:'#2F5DA8',sh:'hexagon',k:'r3',h:'r3/'},
+  {n:'05',t:ROUNDS[4].t,c:'#2F5DA8',sh:'pentagon',k:'r4',h:'r4/'},
+  {n:'06',t:'מקורות מידע פתוחים',c:'#2F5DA8',sh:'leaf',k:'open',h:'open/'}];
 /* the deck's slide "start" */
 var LVTXT={b:'שאלות בשפה חופשית, פרומפטים מוכנים, צעד אחר צעד',
            m:'עמודות חדשות, טבלאות ציר, בדיקה מדגמית',
@@ -141,7 +141,7 @@ function home(){
       d.parts.map(function(p){ return '<h2>'+p[0]+'</h2>'+(p[1].length?'<ul>'+p[1].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>':'<p>-</p>'); }).join('')+
       '<p style="color:#777;font-size:10pt">עבודה עם נתונים בעזרת בינה מלאכותית · '+today()+'</p>';
     var doc='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>התפקיד שלי</title>'+
-      '<style>body{font-family:Arial,sans-serif;direction:rtl;text-align:right;font-size:12pt}h1{font-size:18pt;color:#1F5F5B}h2{font-size:14pt;margin-top:14pt}</style></head><body dir="rtl" lang="he">'+body+'</body></html>';
+      '<style>body{font-family:Arial,sans-serif;direction:rtl;text-align:right;font-size:12pt}h1{font-size:18pt;color:#2F5DA8}h2{font-size:14pt;margin-top:14pt}</style></head><body dir="rtl" lang="he">'+body+'</body></html>';
     save(new Blob(['﻿',doc],{type:'application/msword'}),fname(d,'doc')); dirty=false; msg('הקובץ ירד ✓');
   };
 
@@ -158,10 +158,10 @@ function home(){
         out.forEach(function(l){ if(!measureOnly) ctx.fillText(l,W-P-(indent||0),y); y+=size*1.35; });
         y+=gap||0;
       }
-      if(!measureOnly){ ctx.fillStyle='#1F5F5B'; ctx.fillRect(0,0,W,14); }
+      if(!measureOnly){ ctx.fillStyle='#2F5DA8'; ctx.fillRect(0,0,W,14); }
       y+=10;
       wrap('מה אני עושה ברשות?',44,'700','#2a211b',14);
-      if(d.name) wrap(d.name,30,'700','#1F5F5B',2);
+      if(d.name) wrap(d.name,30,'700','#2F5DA8',2);
       if(d.role) wrap(d.role,28,'400','#5c4f45',10);
       d.parts.forEach(function(p){
         y+=18; wrap(p[0],32,'700','#B4472A',8);
