@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מפתחים את הפתרון — מאיצים דיגיטליים</title>
+<meta name="description" content="דף עבודה לפיתוח הפתרון, גם כשעדיין אין פתרון: הכלי בונה פרומפט שפותח דיון עם ה-AI על כיווני פתרון.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -116,19 +117,20 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=43">
+<script src="../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
     <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="2" stroke="#B4502F" stroke-width="2"/><path d="M8 20h8" stroke="#B4502F" stroke-width="2" stroke-linecap="round"/><path d="M7 9l2.5 2.5L7 14" stroke="#D99A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 14H17" stroke="#D99A2B" stroke-width="1.8" stroke-linecap="round"/></svg>מפתחים את הפתרון</div>
-    <span class="daytag">יום 3 · בלוק A</span>
+    <span class="daytag">יום 3</span>
     <a class='hublink' href='../maazim/'>‹ כל הכלים</a>
   </header>
 
   <main class="wrap">
     <div class="goal">
       <div class="g1">★ מטרת העמוד</div>
-      <h1>ליצור פרומפט מפורט שימשיך לפתח איתכם את החשיבה על הפתרון</h1>
-      <p>ממלאים כאן מה שיש לכם — גם אם עדיין אין פתרון. הכלי בונה פרומפט שיפתח דיון עם Gemini או Copilot ויעזור לכם להגיע לכיווני פתרון.</p>
+      <h1>מפתחים את הפתרון</h1>
+      <p>ממלאים כאן מה שיש לכם, גם אם עדיין אין פתרון. הכלי בונה פרומפט מפורט שיפתח דיון עם <span data-p="tool">Copilot Chat</span> ויעזור לכם להגיע לכיווני פתרון.</p>
       <div class="tags"><span>עבודה אישית או בצוות</span><span>שאלות פתוחות</span><span>הפלט: פרומפט</span></div>
     </div>
 
@@ -153,6 +155,9 @@
 <script>
 const App=(()=>{
   'use strict';
+  /* the AI tool chosen in the site profile (assets/profile.js) */
+  const TN=()=>window.RP?RP.term('tool'):'Copilot Chat';
+  const TURL=()=>window.RP?RP.tool().url:'https://m365copilot.com';
   const LS='solution_tool_v4';
   const PRESETS=[60,45,30];
   let data=fresh();
@@ -163,7 +168,7 @@ const App=(()=>{
   function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function attr(s){return esc(s).replace(/"/g,'&quot;');}
 
-  function init(){ try{const s=JSON.parse(localStorage.getItem(LS)); if(s&&typeof s.problem==='string')data=Object.assign(fresh(),s);}catch(e){} paintPresets(); paintModes(); render(); }
+  function init(){ try{const s=JSON.parse(localStorage.getItem(LS)); if(s&&typeof s.problem==='string')data=Object.assign(fresh(),s);}catch(e){} paintPresets(); paintModes(); render(); if(window.RP) RP.onChange(render); }
   function ta(id,val,ph){return `<div class="in-wrap"><textarea data-f="${id}" placeholder="${attr(ph)}">${esc(val)}</textarea><button class="mic" data-t="${id}"></button></div>`;}
   const hasIdea=()=>data.stage==='יש לנו כיוון';
 
@@ -182,7 +187,7 @@ const App=(()=>{
 
       <div class="sub-h">${n()}. הבעיה שאימתנו <span class="opt">(מימים 1–2)</span></div>
       <div class="q">מה כואב, למי, וכמה זה רחב?</div>
-      ${ta('problem',data.problem,'לדוגמה: 40% מבקשות הרישוי ננטשות באמצע התהליך.')}
+      ${ta('problem',data.problem,'לדוגמה: [מספר] מבקשות הרישוי ננטשות באמצע התהליך.')}
 
       <div class="sub-h">${n()}. מי מרגיש את הכאב הזה?</div>
       <div class="q">מי הדמות המרכזית — ומה היא מנסה להשיג?</div>
@@ -190,7 +195,7 @@ const App=(()=>{
 
       <div class="sub-h">${n()}. אילו נתונים יש לכם?</div>
       <div class="q">מה אספתם ומה מצאתם: קבצים, מספרים, ממצאים מהשטח.</div>
-      ${ta('dataHave',data.dataHave,'לדוגמה: קובץ ארנונה של 3 שנים; 40% מהעסקים שנסגרו היו בני פחות משנתיים; 12 ראיונות עם בעלי עסקים.')}
+      ${ta('dataHave',data.dataHave,'לדוגמה: קובץ ארנונה של 3 שנים; [מספר] מהעסקים שנסגרו היו בני פחות משנתיים; [מספר] ראיונות עם בעלי עסקים.')}
       <div class="q" style="margin-top:12px">איך הנתונים האלה עוזרים לנו לקבל את ההחלטה? מה הם מראים, ומה עוד חסר?</div>
       ${ta('dataHelp',data.dataHelp,'לדוגמה: הם מראים שהסגירות מרוכזות בעסקים חדשים, אז כדאי לתמוך בשנה הראשונה. חסר לנו מידע על הסיבות לסגירה.')}
 
@@ -284,12 +289,11 @@ const App=(()=>{
       <div class="why">נבנה אוטומטית ממה שמילאתם למעלה, ומתעדכן בזמן שאתם כותבים. <b>זה לא פרומפט למצגת</b> — זה שותף חשיבה שיפתח איתכם דיון ויעזור להגיע לכיווני פתרון.</div>
       <div class="prompt-box" id="promptBox">${esc(buildPrompt())}</div>
       <div class="pv-actions">
-        <button class="btn btn-gem" onclick="App.toGemini()">העתק ופתח את Gemini</button>
-        <button class="btn btn-cop" onclick="App.toCopilot()">העתק ופתח Copilot</button>
+        <button class="btn btn-gem" onclick="App.toTool()">העתקה ופתיחה ב-${TN()}</button>
         <button class="btn btn-ghost" onclick="App.copyPrompt()">העתקה בלבד</button>
       </div>
       <div class="flow3">
-        <div><b>1. מדביקים</b>ב-Gemini או ב-Copilot ושולחים</div>
+        <div><b>1. מדביקים</b>ב-${TN()} ושולחים</div>
         <div><b>2. עונים לשאלות</b>ומתדיינים איתו</div>
         <div><b>3. חוזרים</b>ומעדכנים כאן</div>
       </div>
@@ -308,7 +312,8 @@ const App=(()=>{
   function paintModes(){const el=document.getElementById('modes');if(el)el.innerHTML=['אישי','צוות'].map(m=>`<button class="${data.mode===m?'on':''}" onclick="App.setMode('${m}')">${m==='אישי'?'אישי':'צוות'}</button>`).join('');}
   function copyPrompt(){const t=buildPrompt();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('הפרומפט הועתק ✓')).catch(()=>prompt('העתיקו:',t));}
   function toGemini(){copyPrompt();window.open('https://gemini.google.com/app','_blank','noopener');}
-  function toCopilot(){copyPrompt();window.open('https://m365.cloud.microsoft/chat','_blank','noopener');}
+  function toCopilot(){copyPrompt();window.open('https://m365copilot.com','_blank','noopener');}
+  function toTool(){copyPrompt();window.open(TURL(),'_blank','noopener');}
 
   function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
   function paintPresets(){const el=document.getElementById('presets');if(el)el.innerHTML=PRESETS.map(m=>`<button class="${timer.total===m*60?'on':''}" onclick="App.preset(${m})">${m}</button>`).join('');}
@@ -325,7 +330,7 @@ const App=(()=>{
   function dictate(el,btn){if(!el)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('הכתבה קולית נתמכת ב-Chrome / Edge');return;}if(recog){recog.stop();return;}recog=new SR();recog.lang='he-IL';recog.interimResults=true;recog.continuous=false;const base=(el.value||'').trim();btn.classList.add('rec');recog.onresult=(e)=>{let f='',i='';for(let k=0;k<e.results.length;k++){const r=e.results[k];if(r.isFinal)f+=r[0].transcript;else i+=r[0].transcript;}el.value=(base?base+' ':'')+(f+i).trim();el.dispatchEvent(new Event('input',{bubbles:true}));};recog.onend=()=>{btn.classList.remove('rec');recog=null;el.focus();};recog.onerror=()=>{btn.classList.remove('rec');recog=null;};try{recog.start();toast('מקשיב…');}catch(e){btn.classList.remove('rec');recog=null;}}
 
   let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2400);}
-  return {init,setStage,setMode,copyPrompt,toGemini,toCopilot,preset,toggleTimer,resetTimer};
+  return {init,setStage,setMode,copyPrompt,toGemini,toCopilot,toTool,preset,toggleTimer,resetTimer};
 })();
 window.App=App; App.init();
 </script>

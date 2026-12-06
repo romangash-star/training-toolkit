@@ -1,7 +1,8 @@
 /* RomanAI site shell, loaded by every page:
    1. Top strip: RomanAI wordmark + a clear way back. Configure on the script tag:
         data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'   (label|href pairs, outermost first)
-      The last pair is where the "חזרה" button goes. href "auto" resolves from ?from=maazim|ai.
+      The last pair is where the "חזרה" button goes. href "auto" resolves from ?from=maazim|ai|data|data-ai,
+      else from the page the visitor came from; if neither says, that pair is left out.
    2. The seven floating data symbols (brand signature): in every hero (.cover / [data-sym]) and in the footer.
    3. Footer: symbols strip and credit.
    4. Small "?" help: <button class="help" data-help="הסבר קצר">?</button> (or SiteHelp.html('...') in templates).
@@ -33,14 +34,24 @@
     (root||document).querySelectorAll('[data-sym]').forEach(function(el){ if(!el.firstChild) el.innerHTML=strip(el.dataset.sym==='dark'); });
   }
 
+  /* which course a shared page was opened from: ?from=..., else the address it was reached from (same site) */
+  function course(){
+    var ok=/^(maazim|ai|data|data-ai)$/, f=new URLSearchParams(location.search).get('from');
+    if(ok.test(f||'')) return f;
+    try{ var r=new URL(document.referrer); if(r.host===location.host){ var s=r.pathname.split('/').filter(Boolean)[0]; if(ok.test(s||'')) return s; } }catch(e){}
+    return '';
+  }
+  window.SiteCourse=function(){ return course(); };
+
   /* ---------- top strip ---------- */
   function topbar(){
     var conf=me.dataset.crumbs, home=me.dataset.home||'./';
     var pairs=conf?conf.split(';').map(function(p){ var a=p.split('|'); return {t:a[0],h:a[1]}; }):[];
-    pairs.forEach(function(p){
-      if(p.h!=='auto') return;
-      var from=new URLSearchParams(location.search).get('from');
-      if(from==='maazim'){ p.t='מאיצים דיגיטליים'; p.h='../maazim/'; } else { p.t='הכשרת בינה מלאכותית'; p.h='../ai/'; }
+    var COURSE={maazim:'מאיצים דיגיטליים',ai:'הכשרת בינה מלאכותית',data:'קבלת החלטות מבוססת נתונים','data-ai':'עבודה עם נתונים בעזרת בינה מלאכותית'};
+    pairs=pairs.filter(function(p){
+      if(p.h!=='auto') return true;
+      var c=course(); if(!c) return false;
+      p.t=COURSE[c]; p.h='../'+c+'/'; return true;
     });
     if(pairs.length) home=pairs[0].h;
     /* two layers: the brand band, then a sticky way-finding row with one big "back" and the path */

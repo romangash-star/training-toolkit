@@ -223,7 +223,7 @@ const App=(()=>{
     x.fillStyle='#FAF5EC';x.fillRect(0,0,W,Ht);x.fillStyle='#123047';x.fillRect(0,0,W,headerH);
     x.direction='rtl';x.textBaseline='middle';x.fillStyle='#FFFDF8';x.textAlign='right';x.font=`700 24px ${F}`;x.fillText('מה אני עושה ברשות?',W-PAD,32);
     x.font=`400 14px ${F}`;x.fillStyle='rgba(255,255,255,.8)';var __s=[identity(),data.meta.author].filter(Boolean).join(' · ');if(__s)x.fillText(__s,W-PAD,58);
-    x.textAlign='left';x.font=`700 12px ${F}`;x.fillStyle='rgba(255,255,255,.7)';x.fillText('דף עבודה אישי · הכשרת AI',PAD,40);
+    x.textAlign='left';x.font=`700 12px ${F}`;x.fillStyle='rgba(255,255,255,.7)';x.fillText('דף עבודה אישי · קבלת החלטות מבוססת נתונים',PAD,40);
     y=headerH+22;
     blk.forEach(b=>{if(b.t==='h'){x.textAlign='right';x.fillStyle=b.c;x.font=`700 17px ${F}`;x.beginPath();x.arc(W-PAD-5,y,5,0,7);x.fill();x.fillText('   '+b.x,W-PAD,y);y+=32;}else{x.textAlign='right';x.fillStyle='#2A211B';x.font=`400 15px ${F}`;x.fillText(b.x,W-PAD,y);y+=22;}});
     x.textAlign='center';x.fillStyle='#6B5D52';x.font=`400 12px ${F}`;x.fillText('נבנה ע"י רומן גרינשטיין · romangash@gmail.com',W/2,Ht-footerH/2);

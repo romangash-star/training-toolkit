@@ -75,7 +75,7 @@
         <h2>חמשת המשפטים<button type="button" class="help" aria-label="הסבר" data-help="חמישה משפטים שהם כל ההצגה שלכם. מתחילים בהמלצה, כי למנהל יש חמש דקות. מהם נבנה אוטומטית הפרומפט למצגת בלשונית הבאה.">?</button></h2>
         <p class="lead">מתחילים מהסוף: ההמלצה ראשונה. בשלטון המקומי מקבל ההחלטה נותן לכם חמש דקות ותשומת לב חלקית. כותבים את החמישה בטקסט, לפני כל כלי עיצוב.</p>
         <div class="field-label">למי אני מציג? <span class="t">זה משנה את כל אופן ההצגה</span></div>
-        <input class="txt" id="aud" placeholder='מנכ"ל העירייה'>
+        <input class="txt" id="aud" placeholder='מנכ"ל הרשות'>
         <div id="five" style="margin-top:6px"></div>
         <div id="fiveStatus"></div>
       </div>
@@ -88,15 +88,14 @@
         <div class="callout info">שקופית 7 היא מגן: כשישאלו "ומה לגבי...", פותחים אותה. ואין שקופית "תודה". מחקו כל שקופית שבלעדיה ההמלצה עדיין עומדת. בדרך כלל נשארות ארבע.</div>
       </div>
       <div class="panel">
-        <h2>הפרומפט ל-Gemini או ל-Copilot<button type="button" class="help" aria-label="הסבר" data-help="טקסט מוכן שמדביקים ב-Gemini (בוחרים שם Canvas) או ב-Copilot כדי לקבל טיוטת מצגת. הוא נבנה מחמשת המשפטים שמילאתם. את המספרים בודקים ומדביקים בעצמכם.">?</button></h2>
+        <h2>הפרומפט לטיוטת מצגת<button type="button" class="help" aria-label="הסבר" data-help="טקסט מוכן שמדביקים בכלי ה-AI שלכם (ב-Gemini בוחרים Canvas) כדי לקבל טיוטת מצגת. הוא נבנה מחמשת המשפטים שמילאתם. את המספרים בודקים ומדביקים בעצמכם.">?</button></h2>
         <p class="lead">נבנה מחמשת המשפטים. איכות הפלט = איכות השלד. אחרי שהטיוטה חוזרת: את המספרים מדביקים ידנית, כי הכלי עלול להמציא.</p>
         <div class="prompt-out" id="prompt"></div>
-        <div class="exportbar" style="grid-template-columns:1fr 1fr 1fr">
-          <button class="btn btn-brand" onclick="C.toGemini()">העתק ופתח Gemini</button>
-          <button class="btn btn-cop" onclick="C.toCopilot()">העתק ופתח Copilot</button>
+        <div class="exportbar" style="grid-template-columns:1fr 1fr">
+          <button class="btn btn-brand" data-tool-open="העתקה ופתיחה ב-{tool}" onclick="C.toTool()">העתקה ופתיחה ב-Copilot Chat</button>
           <button class="btn btn-ghost" onclick="C.copyAll()">העתקת הכול</button>
         </div>
-        <div class="callout warn">Gemini הוא כלי ציבורי (ב-Copilot: רק בחשבון הארגוני). אין נתון מזהה של תושב בשום שקופית: לא בגרף, לא בטבלה, לא בנספח.</div>
+        <div class="callout warn">Gemini ו-ChatGPT הם כלים ציבוריים (ב-Copilot: רק בחשבון הארגוני). אין נתון מזהה של תושב בשום שקופית: לא בגרף, לא בטבלה, לא בנספח.</div>
       </div>
       <div class="panel">
         <h2>לפני שמציגים למנכ"ל</h2>
@@ -221,9 +220,10 @@ ${title?`כותרת הגרף המרכזי: ${title}\n`:''}${data.scr.s||data.scr
   function pick(i){ data.pick=data.pick===i?-1:i; save(); renderChart(); paintDeck(); }
   function g(i){ data.g[i]=!data.g[i]; save(); renderChart(); }
   function fin(i){ data.final[i]=!data.final[i]; save(); paintDeck(); }
-  function copyPrompt(){ DD.copy(buildPrompt(),'הפרומפט הועתק ✓ הדביקו ב-Gemini (Canvas) או ב-Copilot'); }
+  function copyPrompt(){ DD.copy(buildPrompt(),'הפרומפט הועתק ✓ הדביקו בכלי ה-AI שלכם'); }
   function toGemini(){ DD.copy(buildPrompt(),'הועתק ✓ ב-Gemini: בחרו Canvas והדביקו עם Ctrl+V'); window.open('https://gemini.google.com/app','_blank','noopener'); }
-  function toCopilot(){ DD.copy(buildPrompt(),'הועתק ✓ ב-Copilot: הדביקו עם Ctrl+V'); window.open('https://m365.cloud.microsoft/chat','_blank','noopener'); }
+  function toCopilot(){ DD.copy(buildPrompt(),'הועתק ✓ ב-Copilot: הדביקו עם Ctrl+V'); window.open('https://m365copilot.com','_blank','noopener'); }
+  function toTool(){ const t=window.RP?RP.tool():{name:'Copilot Chat',url:'https://m365copilot.com'}; DD.copy(buildPrompt(),'הועתק ✓ ב-'+t.name+': הדביקו עם Ctrl+V'); window.open(t.url,'_blank','noopener'); }
   function copyAll(){
     const f=data.five, t=(data.pick>-1&&data.titles[data.pick])||'';
     DD.copy(['חמשת המשפטים'+(data.aud?' · מוצג ל'+data.aud:''),...FIVE.map((x,i)=>`${i+1}. ${x.l} ${f[x.k]||'—'}`),'',
@@ -236,7 +236,7 @@ ${title?`כותרת הגרף המרכזי: ${title}\n`:''}${data.scr.s||data.scr
   document.getElementById('aud').addEventListener('input',e=>{data.aud=e.target.value;save();paintDeck();});
   all();
   DD.tabs(document,'dd_chart_tab');
-  return {msg,pick,g,fin,copyPrompt,copyAll,saveJson,loadJson,reset,toGemini,toCopilot};
+  return {msg,pick,g,fin,copyPrompt,copyAll,saveJson,loadJson,reset,toGemini,toCopilot,toTool};
 })();
 </script>
 <script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>

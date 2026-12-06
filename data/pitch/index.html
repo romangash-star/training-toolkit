@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונים מצגת לפתרון — קבלת החלטות מבוססת נתונים</title>
+<meta name="description" content="פרומפט שבונה טיוטת מצגת בארבעה חלקים: הבעיה, ההוכחה בנתונים, הפתרון והבקשה, בכלי ה-AI שאתם עובדים איתו.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +49,7 @@
   .tools .btn.on{border-color:var(--brand);color:var(--brand-deep);background:#FBF1EA}
   .copyonly{width:100%;margin-bottom:10px}
   @media (max-width:420px){.tools{grid-template-columns:1fr}}
+  .moretools{margin:0 0 9px;font-size:14.5px}.moretools summary{cursor:pointer;font-weight:700;color:var(--ink-soft);padding:4px 0}.moretools .tools{margin-top:8px}
   .pastehint{font-size:14px;line-height:1.6;background:#dcedea;border-radius:10px;padding:9px 12px}
   .pastehint kbd{font:700 12.5px Arial;background:#fffdf8;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
   .prompt-box{background:#1C1512;color:#dce9e6;border-radius:14px;padding:18px;font-size:14.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;max-height:460px;overflow:auto;margin-top:12px}
@@ -84,6 +86,7 @@
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=43">
+<script src="../../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
@@ -142,17 +145,13 @@
         <div class="panel">
           <h3>הפרומפט</h3>
           <div class="filenudge" id="filenudge" hidden><b>תזכורת:</b> כדאי לצרף קובץ נתונים, או כל קובץ רלוונטי אחר, כדי להעשיר את המצגת. <button type="button" onclick="App.hasFile('yes')">יש לי קובץ</button></div>
-          <div class="tools">
-            <button class="btn btn-brand" data-tool="ppt" onclick="App.go('ppt')">העתק ופתח PowerPoint<small>למי שיש מנוי ל-Copilot</small></button>
-            <button class="btn btn-ghost" data-tool="gemini" onclick="App.go('gemini')">העתק ופתח Gemini<small>מצגת עם Canvas</small></button>
-            <button class="btn btn-ghost" data-tool="gamma" onclick="App.go('gamma')">העתק ופתח Gamma<small>מצגת מעוצבת מהפרומפט</small></button>
-            <button class="btn btn-ghost" data-tool="notebooklm" onclick="App.go('notebooklm')">העתק ופתח NotebookLM<small>מצגת מתוך קובץ הנתונים</small></button>
-          </div>
+          <div class="tools" id="toolMain"></div>
+          <details class="moretools"><summary>כלים אחרים</summary><div class="tools" id="toolMore"></div></details>
           <button class="btn btn-ghost copyonly" onclick="App.copy()">העתקה בלבד</button>
-          <div class="pastehint" id="pastehint">לוחצים על אחד הכלים: הפרומפט מועתק, והכלי נפתח בחלון חדש.</div>
+          <div class="pastehint" id="pastehint">לוחצים על הכלי: הפרומפט מועתק, והכלי נפתח בחלון חדש.</div>
           <div class="filenote" id="filenote" hidden><b>לפני השליחה: מצרפים את הקובץ</b> בכלי שנפתח (סימן + או אטב; ב-NotebookLM: הוספת מקור). יש בקובץ שמות, טלפונים או ת"ז? קודם <a href="../anonymize/">התממה</a>.</div>
           <div class="prompt-box" id="preview"></div>
-          <div class="tip"><b>עובדים ב-PowerPoint שמותקן במחשב?</b> לוחצים "העתקה בלבד", פותחים מצגת חדשה, לוחצים על Copilot בסרגל העליון ומדביקים.</div>
+          <div class="tip" data-tool-only="copilot-paid"><b>עובדים ב-PowerPoint שמותקן במחשב?</b> לוחצים "העתקה בלבד", פותחים מצגת חדשה, לוחצים על Copilot בסרגל העליון ומדביקים.</div>
         </div>
       </div>
     </div>
@@ -184,7 +183,8 @@ const App=(()=>{
     const fl=document.getElementById('files'); fl.value=data.files||''; fl.addEventListener('input',()=>{ data.files=fl.value; persist(); render(); });
     document.querySelectorAll('.mic').forEach(b=>b.addEventListener('click',()=>dictate(document.getElementById(b.dataset.t),b)));
     document.getElementById('pull').hidden=!Object.values(sol).some(Boolean);
-    render();
+    renderTools(); render();
+    if(window.RP) RP.onChange(()=>{ renderTools(); render(); });
   }
   /* explicit pull: copies the answers from "מפתחים את הפתרון", asking before replacing text written here */
   function pull(){
@@ -219,7 +219,7 @@ filesPart(mark),
 +'חלק 2 – ההוכחה שיש בעיה\n'
 +'- הנתונים שמראים שהבעיה אמיתית, גדולה ומשמעותית לרשות.\n'
 +'- מספר מפתח אחד בולט בכל שקף, וגרף פשוט שמבהיר אותו.\n'
-+'- השוואה שנותנת לנתון משמעות: לאורך זמן, בין שכונות, או מול רשויות דומות.\n'
++'- השוואה שנותנת לנתון משמעות: לאורך זמן, בין '+T('units')+', או מול רשויות דומות.\n'
 +'- אם מתאים: עדות קצרה של תושב או עובד, בלי שם ובלי פרטים מזהים.\n'
 +'- השתמש רק בנתונים שנתתי. במקום שחסר נתון, כתוב [נתון להשלמה].\n\n'
 +'חלק 3 – הפתרון המוצע\n'
@@ -236,12 +236,12 @@ filesPart(mark),
 +'1. מספר השקף, והחלק שהוא שייך אליו (בעיה / הוכחה / פתרון / בקשה).\n'
 +'2. כותרת: משפט מסר קצר, עד 6 מילים, שאומר את המסקנה ולא רק את הנושא. מתחתיה משפט משנה קצר אחד.\n'
 +'3. תוכן השקף: 2 עד 4 נקודות קצרות. מעט מילים, מסר אחד לשקף.\n'
-+'4. איור או הדמיה: תיאור מפורט של תמונה שמתאימה לרשות מקומית בישראל, וכמה שיותר קרובה לנושא השקף. למשל: רחוב ביישוב או בעיר, בניין העירייה או המועצה, מוקד 106, פקח או עובד רשות בשטח, עובד מול מחשב במשרד, תושבים בשכונה, גן ציבורי, תחנת אוטובוס, פחי מחזור, מרכז מסחרי, מפת שכונות. כתוב את התיאור כך שאפשר להדביק אותו כמו שהוא בכלי ליצירת תמונות.\n'
++'4. איור או הדמיה: תיאור מפורט של תמונה שמתאימה לרשות מקומית בישראל, וכמה שיותר קרובה לנושא השקף. למשל: רחוב ביישוב או בעיר, בניין '+T('auth-the')+', מוקד 106, פקח או עובד רשות בשטח, עובד מול מחשב במשרד, תושבים ב'+T('unit')+', גן ציבורי, תחנת אוטובוס, פחי מחזור, מרכז מסחרי, מפת '+T('units')+'. כתוב את התיאור כך שאפשר להדביק אותו כמו שהוא בכלי ליצירת תמונות.\n'
 +'5. גרף או תרשים, אם מתאים: איזה סוג גרף, מה בכל ציר, ומה צריך לבלוט בו.\n'
 +'6. מה אומר המציג: 2 עד 3 משפטים שהמציג אומר בעל פה בזמן השקף.\n'
 +'7. סדר החשיפה בלחיצות: מה מופיע בפתיחת השקף, ומה נוסף בכל לחיצת עכבר (לחיצה 1, לחיצה 2 וכן הלאה), ואיזו אנימציה להפעיל.',
 'התאמה לרשות: '+g('org')+'\n'
-+'- לפני שאתה בונה, חפש מידע ציבורי על הרשות: אופי היישוב (עיר, מועצה מקומית או מועצה אזורית), גודל האוכלוסייה, האזור בארץ, הנוף, השכונות והמקומות המוכרים בה.\n'
++'- לפני שאתה בונה, חפש מידע ציבורי על הרשות: אופי היישוב (עיר, מועצה מקומית או מועצה אזורית), גודל האוכלוסייה, האזור בארץ, הנוף, ה'+T('units')+' והמקומות המוכרים בה.\n'
 +'- השתמש במידע הזה כדי שהמצגת, הדוגמאות והאיורים ירגישו כמו הרשות הזו ולא כמו רשות כללית.\n'
 +'- אם לא מצאת מידע אמין על הרשות, אמור זאת ואל תמציא פרטים עליה.',
 'הנחיות לאיורים:\n'
@@ -296,12 +296,24 @@ filesPart(mark),
   function slides(n){ data.slides=n; persist(); render(); }
   function openWith(url,name){ copy('הועתק ✓ ב-'+name+': Ctrl+V ושליחה'); window.open(url,'_blank','noopener'); }
   const KBD='<kbd>Ctrl</kbd>+<kbd>V</kbd>';
+  /* terms that follow the kind of authority chosen in the profile (assets/profile.js) */
+  function T(k){ return window.RP?RP.term(k):({unit:'שכונה',units:'שכונות','auth-the':'העירייה או המועצה'})[k]; }
   const TOOLS={
-    ppt:{name:'PowerPoint',url:'https://ppt.new',hint:'ב-PowerPoint שנפתח: לוחצים על <b>Copilot</b> בסרגל העליון, מדביקים עם '+KBD+' ושולחים. דורש מנוי ל-Copilot.'},
-    gemini:{name:'Gemini',url:'https://gemini.google.com/app',hint:'ב-Gemini: בתיבת הכתיבה בוחרים <b>Canvas</b>, מדביקים עם '+KBD+' ושולחים. בסוף אפשר לייצא את המצגת ל-Google Slides.'},
-    gamma:{name:'Gamma',url:'https://gamma.app/create/generate',hint:'ב-Gamma: מתחברים (יש חשבון חינמי), מדביקים את הפרומפט בתיבה עם '+KBD+', בוחרים עברית ואת מספר השקפים, ולוחצים "יצירה".'},
-    notebooklm:{name:'NotebookLM',url:'https://notebooklm.google.com/',hint:'ב-NotebookLM: יוצרים מחברת חדשה ומוסיפים את קובץ הנתונים כמקור. אחר כך בחלונית <b>Studio</b> בוחרים "מצגת" ומדביקים את הפרומפט בהנחיות, או מדביקים אותו בצ\'אט.'}
+    copilot:{name:'Copilot Chat',sub:'Copilot כותב את השקפים, מדביקים ב-PowerPoint',url:'https://m365copilot.com',hint:'ב-Copilot Chat: מדביקים עם '+KBD+' ושולחים. Copilot כותב את תוכן השקפים, ומעתיקים כל שקף ל-PowerPoint. רוצים לראות מצגת? בקשו בסוף: "בנה מזה מצגת HTML בקובץ אחד". מופיעה תצוגה מקדימה? פותחים אותה.'},
+    chatgpt:{name:'ChatGPT',sub:'ChatGPT כותב את השקפים',url:'https://chatgpt.com/',hint:'ב-ChatGPT: מדביקים עם '+KBD+' ושולחים. ChatGPT כותב את תוכן השקפים, ומעתיקים כל שקף ל-PowerPoint. אפשר גם לבקש "צור מזה קובץ PowerPoint להורדה". לא עובד? מעתיקים את הטקסט.'},
+    ppt:{name:'PowerPoint',sub:'Copilot בתוך PowerPoint, בגרסה בתשלום',url:'https://ppt.new',hint:'ב-PowerPoint שנפתח: לוחצים על <b>Copilot</b> בסרגל העליון, מדביקים עם '+KBD+' ושולחים. דורש מנוי ל-Copilot.'},
+    gemini:{name:'Gemini',sub:'מצגת עם Canvas',url:'https://gemini.google.com/app',hint:'ב-Gemini: בתיבת הכתיבה בוחרים <b>Canvas</b>, מדביקים עם '+KBD+' ושולחים. בסוף אפשר לייצא את המצגת ל-Google Slides.'},
+    gamma:{name:'Gamma',sub:'מצגת מעוצבת מהפרומפט, צריך חשבון',url:'https://gamma.app/create/generate',hint:'ב-Gamma: מתחברים (יש חשבון חינמי), מדביקים את הפרומפט בתיבה עם '+KBD+', בוחרים עברית ואת מספר השקפים, ולוחצים "יצירה".'},
+    notebooklm:{name:'NotebookLM',sub:'מצגת מתוך קובץ הנתונים',url:'https://notebooklm.google.com/',hint:'ב-NotebookLM: יוצרים מחברת חדשה ומוסיפים את קובץ הנתונים כמקור. אחר כך בחלונית <b>Studio</b> בוחרים "מצגת" ומדביקים את הפרומפט בהנחיות, או מדביקים אותו בצ\'אט.'}
   };
+  /* the deck step offers the tool chosen in the profile first; the rest wait under "כלים אחרים" */
+  const MAIN={'copilot-free':['copilot'],'copilot-paid':['ppt','copilot'],'gemini':['gemini','notebooklm'],'chatgpt':['chatgpt']};
+  function renderTools(){
+    const main=MAIN[window.RP?RP.get().tool:'copilot-free']||MAIN['copilot-free'];
+    const btn=(k,i)=>`<button class="btn ${i===0?'btn-brand':'btn-ghost'}" data-tool="${k}" onclick="App.go('${k}')">העתקה ופתיחה ב-${TOOLS[k].name}<small>${TOOLS[k].sub}</small></button>`;
+    document.getElementById('toolMain').innerHTML=main.map(btn).join('');
+    document.getElementById('toolMore').innerHTML=Object.keys(TOOLS).filter(k=>!main.includes(k)).map(k=>btn(k,1)).join('');
+  }
   function showPrompt(){
     const g=document.querySelector('.grid'); g.classList.add('open');
     const pv=document.querySelector('.preview');

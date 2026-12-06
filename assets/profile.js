@@ -1,7 +1,7 @@
 /* One profile for every authority and every AI tool.
    Stored in localStorage "romanai_profile": {kind:'city'|'council', name:'', tool:'copilot-free'|'copilot-paid'|'gemini'|'chatgpt'}.
    Markup API (filled on load and on every change):
-     data-p="auth|auth-the|unit|units|name|tool"   text for the chosen authority / tool
+     data-p="auth|auth-the|unit|units|unit1|residents|name|tool"   text for the chosen authority / tool
      data-kind-only="city" | "council"             shown only for that kind
      data-tool-only="gemini copilot-paid ..."      shown only for those tools
      data-tool-open="העתקה ופתיחה ב-{tool}"        <a>: href = the tool's address; any element: label from the template
@@ -19,8 +19,8 @@
     'chatgpt':{id:'chatgpt',name:'ChatGPT',desc:'חינמי',url:'https://chatgpt.com/'}
   };
   var TERMS={
-    city:{auth:'עירייה','auth-the':'העירייה',unit:'שכונה',units:'שכונות',kind:'עירייה'},
-    council:{auth:'מועצה','auth-the':'המועצה',unit:'יישוב',units:'יישובים',kind:'מועצה אזורית'}
+    city:{auth:'עירייה','auth-the':'העירייה',unit:'שכונה',units:'שכונות',unit1:'שכונה אחת',residents:'תושבי העיר',kind:'עירייה'},
+    council:{auth:'מועצה','auth-the':'המועצה',unit:'יישוב',units:'יישובים',unit1:'יישוב אחד',residents:'תושבי המועצה',kind:'מועצה אזורית'}
   };
   var subs=[];
   function read(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מהנתון לפרומפט — בונים את המצגת</title>
+<meta name="description" content="ממלאים את סיפור המצגת ובוחרים עיצוב, ומקבלים פרומפט לטיוטת מצגת בכלי ה-AI שאתם עובדים איתו.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -138,20 +139,23 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media (max-width:720px){.mats,.flow3{grid-template-columns:1fr}.aud,.pals{grid-template-columns:1fr}.exportbar{grid-template-columns:1fr 1fr}.clock{font-size:58px}}
   @media (prefers-reduced-motion:reduce){.mic.rec{animation:none}.toast{transition:none}}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=43">
+<script src="../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
     <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 5v11a2 2 0 002 2h4l2 3 2-3h4a2 2 0 002-2V5" stroke="#B4502F" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.4" fill="#D99A2B"/></svg>מהנתון לפרומפט</div>
-    <span class="daytag">יום 3 · בלוק B</span>
+    <span class="daytag">יום 3</span>
     <a class='hublink' href='../maazim/'>‹ כל הכלים</a>
   </header>
 
   <main class="wrap">
+    <h1 class="vh">מהנתון לפרומפט: בונים את המצגת</h1>
     <div class="tabs">
       <button data-tab="story" class="on" onclick="App.tab('story')">תוכן המצגת</button>
       <button data-tab="design" onclick="App.tab('design')">עיצוב</button>
@@ -167,6 +171,9 @@
 <script>
 const App=(()=>{
   'use strict';
+  /* the authority and AI tool chosen in the site profile (assets/profile.js) */
+  const T=k=>window.RP?RP.term(k):({auth:'רשות','auth-the':'הרשות',unit1:'שכונה אחת',residents:'תושבי העיר',tool:'Copilot Chat'})[k];
+  const TOOLTXT=()=>(window.RP&&RP.get().tool==='gemini')?'Gemini Canvas':T('tool');
   const LS='pitch_story_v2';
   let cur='story';
   const PHASES=[{k:'hook',label:'וו פתיחה',sec:30},{k:'problem',label:'הבעיה',sec:60},{k:'solution',label:'הפתרון',sec:60},{k:'ask',label:'הבקשה',sec:30}];
@@ -183,7 +190,7 @@ const App=(()=>{
   function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
   function attr(s){return esc(s).replace(/"/g,'&quot;');}
 
-  function init(){ try{const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.story)data=Object.assign(fresh(),s);}catch(e){} document.getElementById('fileIn').addEventListener('change',onFile); render(); }
+  function init(){ try{const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.story)data=Object.assign(fresh(),s);}catch(e){} document.getElementById('fileIn').addEventListener('change',onFile); render(); if(window.RP) RP.onChange(render); }
   function onFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{data=Object.assign(fresh(),JSON.parse(r.result));render();toast('נטען');}catch(err){toast('קובץ לא תקין');}};r.readAsText(f);e.target.value='';}
   function tab(t){ cur=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); render(); }
   function ta(id,val,ph,mic,big){ return `<div class="in-wrap"><textarea data-f="${id}" class="${big?'big':''}" placeholder="${attr(ph)}">${esc(val)}</textarea>${mic?`<button class="mic" data-t="${id}"></button>`:''}</div>`; }
@@ -209,8 +216,8 @@ const App=(()=>{
     const s=data.story, inn=internal();
     const audBtns=`
       <div class="aud">
-        <button class="${s.audience==='external'?'on':''}" onclick="App.setAud('external')"><div class="t">מול תושבי העיר</div><div class="d">האתגר נוגע לתושבים / לקוחות של הרשות</div></button>
-        <button class="${s.audience==='internal'?'on':''}" onclick="App.setAud('internal')"><div class="t">פנים-ארגוני</div><div class="d">האתגר בתוך המחלקה / האגף / העירייה</div></button>
+        <button class="${s.audience==='external'?'on':''}" onclick="App.setAud('external')"><div class="t">מול ${T('residents')}</div><div class="d">האתגר נוגע לתושבים / לקוחות של הרשות</div></button>
+        <button class="${s.audience==='internal'?'on':''}" onclick="App.setAud('internal')"><div class="t">פנים-ארגוני</div><div class="d">האתגר בתוך המחלקה / האגף / ${T('auth-the')}</div></button>
       </div>`;
     const g1 = inn ? ['מי הדמות? (עובד/ת, צוות)','איך נראית שגרת העבודה היום?']
                    : ['מי הדמות? (תושב/ת ספציפי/ת)','איך נראה יום רגיל שלה?'];
@@ -223,12 +230,12 @@ const App=(()=>{
     return `<div class="panel">
       <div class="eyebrow">שלב 1 · תוכן</div>
       <h2 class="title">מה ייכנס למצגת</h2>
-      <div class="why">התוכן שתמלאו כאן יהפוך לפרומפט שיבנה טיוטת מצגת ב-Gemini או ב-Copilot. <b>אין חובה למלא הכול.</b></div>
+      <div class="why">התוכן שתמלאו כאן יהפוך לפרומפט שיבנה טיוטת מצגת ב-${TOOLTXT()}. <b>אין חובה למלא הכול.</b></div>
       <div class="metarow" style="margin-top:14px"><input class="txt" data-m="title" placeholder="שם האתגר / הפרויקט" value="${attr(data.meta.title)}"><input class="txt" data-m="team" placeholder="שם הצוות" value="${attr(data.meta.team)}"></div>
       <div class="sub-h">קודם כול — מול מי הסיפור?</div>
       ${audBtns}
       ${stepBlock('s1',1,'המצב','הרקע — העולם המוכר לפני שמשהו נשבר',g1,'situation',s.situation,inn?'לדוגמה: אגף הרישוי מקבל מאות בקשות בשנה, וכל בקשה עוברת בין ארבעה גורמים…':'לדוגמה: מרכז העיר שוקק ביום, ובעלי העסקים מכירים כל לקוח בשם…')}
-      ${stepBlock('s2',2,'הכאב · הגדרת הבעיה','הרגע שבו משהו נשבר — כאן נכנס המספר',g2,'pain',s.pain,inn?'לדוגמה: 40% מהבקשות תקועות כי אין מי שמרכז אותן — והעובדים שוחים בניירת…':'לדוגמה: בשעות הערב הרחוב מתרוקן, כל עסק שני סוגר מוקדם, והתחושה היא של נטישה…')}
+      ${stepBlock('s2',2,'הכאב · הגדרת הבעיה','הרגע שבו משהו נשבר — כאן נכנס המספר',g2,'pain',s.pain,inn?'לדוגמה: [מספר] מהבקשות תקועות כי אין מי שמרכז אותן — והעובדים שוחים בניירת…':'לדוגמה: בשעות הערב הרחוב מתרוקן, כל עסק שני סוגר מוקדם, והתחושה היא של נטישה…')}
       ${stepBlock('s3',3,'ההתערבות','מה מציעים לעשות אחרת',g3,'intervention',s.intervention,'לדוגמה: נקודת מגע אחת שמלווה את התהליך מקצה לקצה…')}
       ${stepBlock('s4',4,'העתיד','התמונה הטובה — איך ייראה אחרי',g4,'future',s.future,inn?'לדוגמה: בקשה נסגרת בשבועיים במקום בחודשיים, והעובדים חוזרים לעסוק במהות…':'לדוגמה: הרחוב חי גם בערב, נפתחים עסקים חדשים, והתושבים גאים במרכז…')}
 
@@ -239,7 +246,7 @@ const App=(()=>{
         <div class="mat"><div class="h">תמונה / ויזואל</div>${ta('story.image',s.image,'מה הוויזואל שממחיש',false)}</div>
       </div>
       <div class="sub-h">פעולות להמשך <span style="font-weight:400;color:var(--ink-soft);font-size:12.5px">(שקף הסיום)</span></div>
-      ${ta('pitch.ask',data.pitch.ask,'הצעד הבא הקונקרטי — מה, מי, ומתי. לדוגמה: פיילוט בשכונה אחת לשלושה חודשים.',true)}
+      ${ta('pitch.ask',data.pitch.ask,'הצעד הבא הקונקרטי — מה, מי, ומתי. לדוגמה: פיילוט ב${T('unit1')} לשלושה חודשים.',true)}
       <div class="hero-note">★ <b>הגיבור הוא ${hero} — לא הרשות.</b></div>
       <button class="gotoprompt" onclick="App.tab('prompt')">המשיכו לפרומפט למצגת ←</button>
     </div>`;
@@ -254,10 +261,10 @@ const App=(()=>{
       <div class="step s1"><div class="lab"><span class="num">½</span><div><h3>וו פתיחה</h3><span class="sub">0:30 — משפט או שאלה שתופסת</span></div></div>${ta('pitch.hook',p.hook,'משפט פתיחה שתופס — הגיבור והמצב.',true)}</div>
       <div class="step s2"><div class="lab"><span class="num">1</span><div><h3>הבעיה</h3><span class="sub">1:00 — כאן שמים את הנתון שנתקע בראש</span></div></div>${ta('pitch.problem',p.problem,'הכאב והמספר שלא שוכחים.',true)}</div>
       <div class="step s3"><div class="lab"><span class="num">1</span><div><h3>הפתרון</h3><span class="sub">1:00 — ההתערבות והעתיד, קצר וקונקרטי</span></div></div>${ta('pitch.solution',p.solution,'מה מציעים — ואיך ייראה אחרי.',true)}</div>
-      <div class="step s4"><div class="lab"><span class="num">½</span><div><h3>הבקשה</h3><span class="sub">0:30 — צעד אחד ברור מהקהל</span></div></div>${ta('pitch.ask',p.ask,'מה בדיוק אתם מבקשים — למשל: פיילוט בשכונה אחת.',true)}</div>
+      <div class="step s4"><div class="lab"><span class="num">½</span><div><h3>הבקשה</h3><span class="sub">0:30 — צעד אחד ברור מהקהל</span></div></div>${ta('pitch.ask',p.ask,'מה בדיוק אתם מבקשים — למשל: פיילוט ב${T('unit1')}.',true)}</div>
       <div class="sub-h">בדיקת הבקשה</div>
       <div class="check">
-        <label><input type="checkbox" data-c="c1" ${p.c1?'checked':''}> ספציפית — "פיילוט בשכונה אחת", לא "לשפר את השירות".</label>
+        <label><input type="checkbox" data-c="c1" ${p.c1?'checked':''}> ספציפית — "פיילוט ב${T('unit1')}", לא "לשפר את השירות".</label>
         <label><input type="checkbox" data-c="c2" ${p.c2?'checked':''}> ברת-אישור — קטנה מספיק שאפשר לומר עליה "כן" עכשיו.</label>
         <label><input type="checkbox" data-c="c3" ${p.c3?'checked':''}> ברור מי ומה — מי צריך לעשות מה, ועד מתי.</label>
       </div>
@@ -282,7 +289,7 @@ const App=(()=>{
 
   function buildPrompt(){
     const s=data.story,p=data.pitch,d=data.design;
-    const aud = internal()?'קהל פנים-ארגוני (עובדים / הנהלה במחלקה, באגף או בעירייה)':(s.audience==='external'?'תושבי העיר':'הקהל');
+    const aud = internal()?'קהל פנים-ארגוני (עובדים / הנהלה במחלקה, באגף או ב'+T('auth')+')':(s.audience==='external'?T('residents'):'הקהל');
     const hero = internal()?'העובד/ת או הצוות':'התושב/ת';
     let t='';
     t+=`אתה מעצב מצגות מקצועי ומספר סיפורים. בנה טיוטת מצגת בעברית (מיושרת לימין, RTL) בת כ-${d.slides||'8'} שקפים. זו טיוטה ראשונה שאמשיך ללטש — תן מבנה ברור ותוכן קונקרטי לכל שקף.\n\n`;
@@ -317,20 +324,19 @@ const App=(()=>{
     return `<div class="panel hero">
       <div class="eyebrow amber">★ הפלט של הכלי</div>
       <h2 class="title big">הפרומפט לטיוטת המצגת</h2>
-      <div class="why">נבנה אוטומטית ממה שמילאתם. מדביקים ב-<b>Gemini Canvas</b> או ב-<b>Copilot</b> ומקבלים <b>טיוטת מצגת</b> מוכנה לעריכה וללטש.</div>
+      <div class="why">נבנה אוטומטית ממה שמילאתם. מדביקים ב-<b>${TOOLTXT()}</b> ומקבלים <b>טיוטת מצגת</b> מוכנה לעריכה וללטוש.</div>
       ${miss}
       <div class="prompt-box" id="promptBox">${esc(buildPrompt())}</div>
       <div class="pv-actions">
-        <button class="btn btn-gem" onclick="App.toGemini()">העתק ופתח Gemini Canvas</button>
-        <button class="btn btn-cop" onclick="App.toCopilot()">העתק ופתח Copilot</button>
+        <button class="btn btn-gem" onclick="App.toTool()">העתקה ופתיחה ב-${TOOLTXT()}</button>
         <button class="btn btn-ghost" onclick="App.copyPrompt()">העתקה בלבד</button>
       </div>
-      <div class="flow3"><div><b>1. מדביקים</b>ב-Gemini Canvas או ב-Copilot</div><div><b>2. מקבלים</b>טיוטת מצגת חיה</div><div><b>3. מלטשים</b>בצ'אט עד שמרוצים</div></div>
+      <div class="flow3"><div><b>1. מדביקים</b>ב-${TOOLTXT()}</div><div><b>2. מקבלים</b>טיוטת מצגת חיה</div><div><b>3. מלטשים</b>בצ'אט עד שמרוצים</div></div>
       <div class="drive">
         <h3>סיימתם? העלו את המצגת</h3>
         <p>כשהמצגת מוכנה — מעלים אותה לתיקייה המשותפת בדרייב.</p>
         <ol class="steps">
-          <li>ב-Gemini Canvas או ב-Copilot: <b>ייצוא / הורדה</b> של המצגת (PDF או PowerPoint).</li>
+          <li>ב-${TOOLTXT()}: <b>ייצוא / הורדה</b> של המצגת (PDF או PowerPoint), או מעתיקים את השקפים ל-PowerPoint.</li>
           <li>לוחצים על הכפתור למטה — נפתחת התיקייה בדרייב.</li>
           <li><b>גוררים</b> את הקובץ לתוך התיקייה (או: חדש ← העלאת קובץ).</li>
           <li>שם הקובץ: <b>שם הצוות + שם האתגר</b>.</li>
@@ -363,10 +369,10 @@ const App=(()=>{
   function setAud(a){ data.story.audience=a; persist(); render(); }
   function setDesign(k,v){ data.design[k]=(data.design[k]===v?'':v); persist(); render(); }
   function importStory(){ const s=data.story,p=data.pitch; if(!p.hook)p.hook=s.situation; if(!p.problem)p.problem=(s.pain+(s.number?` (${s.number})`:'')).trim(); if(!p.solution)p.solution=[s.intervention,s.future].filter(Boolean).join(' '); persist(); render(); toast('יובא מהסיפור — ערכו וקצרו'); }
-  function copyPrompt(){ const t=buildPrompt(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('הפרומפט הועתק ✓ הדביקו ב-Gemini, ב-Copilot או ב-Base44')).catch(()=>prompt('העתיקו:',t)); }
+  function copyPrompt(){ const t=buildPrompt(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('הפרומפט הועתק ✓ הדביקו ב-'+TOOLTXT())).catch(()=>prompt('העתיקו:',t)); }
   function toGemini(){ copyPrompt(); window.open('https://gemini.google.com/app','_blank','noopener'); }
-  function toCopilot(){ copyPrompt(); window.open('https://m365.cloud.microsoft/chat','_blank','noopener'); }
-  function toBase44(){ copyPrompt(); window.open('https://base44.com','_blank','noopener'); }
+  function toCopilot(){ copyPrompt(); window.open('https://m365copilot.com','_blank','noopener'); }
+  function toTool(){ copyPrompt(); window.open(window.RP?RP.tool().url:'https://m365copilot.com','_blank','noopener'); }
 
   /* timer */
   function fmt(s){s=Math.max(0,s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
@@ -423,7 +429,7 @@ const App=(()=>{
   }
 
   let tt;function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600);}
-  return {init,tab,setAud,setDesign,importStory,copyPrompt,toGemini,toCopilot,toBase44,toggleTimer,resetTimer,exportPNG,copyText,saveFile};
+  return {init,tab,setAud,setDesign,importStory,copyPrompt,toGemini,toCopilot,toTool,toggleTimer,resetTimer,exportPNG,copyText,saveFile};
 })();
 window.App=App; App.init();
 </script>
