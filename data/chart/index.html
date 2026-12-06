@@ -5,20 +5,19 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בוחר הגרף וחמשת המשפטים — קבלת החלטות מבוססת נתונים</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/dd.css?v=44">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/dd.css?v=45">
 <style>
   .msgs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-  .msgs button{border:1.5px solid var(--line);background:#FFFDF8;border-radius:13px;padding:12px;text-align:right;font-weight:700;font-size:14.5px;transition:.15s}
+  .msgs button{border:1.5px solid var(--line);background:#FFFDF8;border-radius:8px;padding:12px;text-align:right;font-weight:700;font-size:14.5px;transition:.15s}
   .msgs button small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;margin-top:2px}
   .msgs button.on{border-color:var(--root);background:#F4DED3}
   .rec{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start;margin-top:14px}
-  .rec svg{width:100%;height:auto;background:#FFFDF8;border:1px solid var(--line);border-radius:12px}
+  .rec svg{width:100%;height:auto;background:#FFFDF8;border:1px solid var(--line);border-radius:8px}
   .rec dl{margin:0}.rec dt{font-weight:700;font-size:13px;color:var(--root);margin-top:9px}.rec dt:first-child{margin-top:0}.rec dd{margin:2px 0 0;font-size:14.5px}
   .rec .big{font-size:22px;font-weight:700;color:var(--ink)}
   .scr{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;margin-bottom:10px}
-  .scr .l{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:18px;color:#FFFDF8}
+  .scr .l{width:44px;height:44px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:18px;color:#FFFDF8}
   .slides{counter-reset:s}
   .slides div{display:grid;grid-template-columns:52px 1fr 70px;gap:10px;padding:8px 0;border-bottom:1px solid #EDE4D5;font-size:14px}
   .slides b{color:var(--brand-deep)}
@@ -27,7 +26,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=44">
+<link rel="stylesheet" href="../../assets/site.css?v=45">
 </head>
 <body>
   <header class="bar">
@@ -116,7 +115,7 @@
   <footer class="credit"><img class="credit-ava" src="../../assets/roman.jpg" alt="רומן גרינשטיין"><span>נבנה ע"י רומן גרינשטיין · <a href="mailto:romangash@gmail.com">romangash@gmail.com</a></span></footer>
   <div class="toast" id="toast"></div>
 
-<script src="../assets/dd.js?v=44"></script>
+<script src="../assets/dd.js?v=45"></script>
 <script>
 const C=(()=>{
   'use strict';
@@ -147,7 +146,7 @@ const C=(()=>{
     'מבחן היושרה: מי שמסתכל חמש שניות מגיע למסקנה נכונה.'
   ];
   const SCR=[
-    {k:'s',l:'S',c:'#1F5F5B',t:'מצב',q:'מה כולם כבר מסכימים עליו',ph:'היעד שלנו לפניית מים וביוב הוא 7 ימים'},
+    {k:'s',l:'S',c:'#2F5DA8',t:'מצב',q:'מה כולם כבר מסכימים עליו',ph:'היעד שלנו לפניית מים וביוב הוא 7 ימים'},
     {k:'c',l:'C',c:'#D99A2B',t:'סיבוך',q:'מה השתנה, או מה לא עובד',ph:'באזור ג׳ אנחנו ב-18 ימים, וזה החמיר מ-14'},
     {k:'r',l:'R',c:'#B4502F',t:'פתרון',q:'מה אני מבקש שיוחלט',ph:'מבקש אישור לחתימה על SLA מול התאגיד'}
   ];
@@ -240,6 +239,6 @@ ${title?`כותרת הגרף המרכזי: ${title}\n`:''}${data.scr.s||data.scr
   return {msg,pick,g,fin,copyPrompt,copyAll,saveJson,loadJson,reset,toGemini,toCopilot,toTool};
 })();
 </script>
-<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

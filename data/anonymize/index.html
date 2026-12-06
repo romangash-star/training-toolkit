@@ -7,9 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
 <title>התממת קובץ לפני AI</title>
 <meta name="description" content="כלי התממה: מסירים שמות, ת״ז, טלפונים וכתובות מקובץ אקסל לפני AI. הקובץ מעובד בדפדפן ולא יוצא מהמחשב.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/dd.css?v=44">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/dd.css?v=45">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" embed";</script>
 <style>
 html.embed header.bar,html.embed .head,html.embed .brandfoot,html.embed footer.credit,html.embed .topbar,html.embed nav.trail,html.embed nav.wayfind,html.embed .toast:empty{display:none!important}
@@ -20,10 +19,10 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .wrap{max-width:1080px}
   .head p{max-width:640px}
   /* trust strip: one calm line, details on demand */
-  .trust{background:var(--teal-tint,#dcedea);border-radius:14px;padding:12px 16px;margin-bottom:22px;color:#17504c}
+  .trust{background:var(--teal-tint,#e4ebf7);border-radius:8px;padding:12px 16px;margin-bottom:22px;color:#1e3f78}
   .trust .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
   .trust .row b{flex:1 1 200px;min-width:0;font-size:15.5px}
-  .trust summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--teal,#1f5f5b);text-decoration:underline;text-underline-offset:3px;list-style:none}
+  .trust summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--teal,#2f5da8);text-decoration:underline;text-underline-offset:3px;list-style:none}
   .trust summary::-webkit-details-marker{display:none}
   .trust ul{margin:10px 0 2px;padding-inline-start:20px;font-size:14.5px;line-height:1.7}
   .trust summary .btn{text-decoration:none}
@@ -36,20 +35,20 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .step>h2 .num{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fffdf8;display:grid;place-items:center;font-size:15px;flex:0 0 auto}
   .step>.lead{color:var(--ink-soft);font-size:15px;margin:2px 0 14px;padding-inline-start:40px}
   /* upload */
-  .drop{border:2px dashed #d9cbb3;border-radius:16px;padding:30px 20px;text-align:center;background:#fff;cursor:pointer;transition:.15s}
-  .drop.over,.drop:hover{border-color:var(--teal,#1f5f5b);background:var(--teal-tint,#dcedea)}
+  .drop{border:2px dashed #d9cbb3;border-radius:8px;padding:30px 20px;text-align:center;background:#fff;cursor:pointer;transition:.15s}
+  .drop.over,.drop:hover{border-color:var(--teal,#2f5da8);background:var(--teal-tint,#e4ebf7)}
   .drop{display:flex;flex-direction:column;align-items:center;gap:10px}
   .drop .btn{padding:13px 30px;font-size:17px}
   .drop>span:last-child{color:var(--ink-soft);font-size:14px}
   .or{text-align:center;margin-top:12px;font-size:14.5px;color:var(--ink-soft)}
-  .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--teal,#1f5f5b);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  .fileinfo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+  .linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--teal,#2f5da8);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .fileinfo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:15px}
   .fileinfo .ok{color:#2e7d4f;font-weight:700}
   .sheets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
   .sheets button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-weight:700;font-size:14px}
-  .sheets button.on{background:var(--teal,#1f5f5b);border-color:var(--teal,#1f5f5b);color:#fff}
+  .sheets button.on{background:var(--teal,#2f5da8);border-color:var(--teal,#2f5da8);color:#fff}
   /* tables: the column headings are what people need to read first */
-  .pv{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .pv{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
   .pv table{border-collapse:collapse;font-size:13.5px;min-width:100%}
   .pv th{background:#f3ebdd;text-align:right;padding:9px 11px;border-bottom:2px solid #e2d4bd;border-left:1px solid #e9dcc7;white-space:nowrap;vertical-align:bottom}
   .pv th .cn{display:block;font-size:14.5px;color:var(--ink)}
@@ -59,12 +58,12 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .pv td.gone,.pv th.gone{color:#a3473b}
   .pv td.gone{text-decoration:line-through;background:#fdf1ef}
   .pv th.gone{background:#f7dcd7}
-  .t-keep{background:#e7f4ec;color:#1e5e45}.t-generalize{background:#f8ecd2;color:#7a5b06}.t-token{background:#dcedea;color:#17504c}.t-drop{background:#fbe5e2;color:#8f2b22}
+  .t-keep{background:#e7f4ec;color:#1e5e45}.t-generalize{background:#f8ecd2;color:#7a5b06}.t-token{background:#e4ebf7;color:#1e3f78}.t-drop{background:#fbe5e2;color:#8f2b22}
   /* column decisions */
   .bulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;font-size:14px;color:var(--ink-soft)}
   .cols{display:flex;flex-direction:column;gap:8px}
-  .col{display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(160px,1.4fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-inline-start:5px solid #cfe3d7;border-radius:12px;padding:12px 14px}
-  .col.a-token{border-inline-start-color:var(--teal,#1f5f5b)}
+  .col{display:grid;grid-template-columns:minmax(170px,1.1fr) minmax(160px,1.4fr) auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-inline-start:5px solid #cfe3d7;border-radius:8px;padding:12px 14px}
+  .col.a-token{border-inline-start-color:var(--teal,#2f5da8)}
   .col.a-drop{border-inline-start-color:#c4533f;background:#fffaf8}
   .col .cname{font-size:16.5px;font-weight:700;word-break:break-word;line-height:1.3}
   .col .kind{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
@@ -72,28 +71,28 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .col .smp{font-size:13px;color:var(--ink-soft);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.5}
   .col .smp i{font-style:normal;background:#f6efe3;border-radius:6px;padding:0 6px;margin-inline-end:4px;color:var(--ink);white-space:nowrap}
   .col>*{min-width:0}
-  .col .note{grid-column:1/-1;font-size:12.5px;color:#17504c;margin-top:-6px}
-  .seg{display:inline-flex;background:#f3ebdd;border-radius:11px;padding:3px;gap:3px}
-  .seg button{border:0;background:transparent;border-radius:9px;padding:8px 13px;font:700 14px var(--font-sans,Arial);color:var(--ink-soft);white-space:nowrap;cursor:pointer}
+  .col .note{grid-column:1/-1;font-size:12.5px;color:#1e3f78;margin-top:-6px}
+  .seg{display:inline-flex;background:#f3ebdd;border-radius:8px;padding:3px;gap:3px}
+  .seg button{border:0;background:transparent;border-radius:8px;padding:8px 13px;font:700 14px var(--font-sans,Arial);color:var(--ink-soft);white-space:nowrap;cursor:pointer}
   .seg button:hover{color:var(--ink);background:#fbf6ee}
   .seg button[aria-pressed="true"].k-keep{background:#fff;color:#1e5e45;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-  .seg button[aria-pressed="true"].k-token{background:var(--teal,#1f5f5b);color:#fff}
+  .seg button[aria-pressed="true"].k-token{background:var(--teal,#2f5da8);color:#fff}
   .seg button[aria-pressed="true"].k-generalize{background:#d99a2b;color:#2a211b}
   .seg button[aria-pressed="true"].k-drop{background:#c4533f;color:#fff}
   .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink-soft);margin:0 0 12px;padding-inline-start:40px}
   .legend b{color:var(--ink)}
   /* result */
   .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1;min-width:150px}
-  .stat b{display:block;font-size:24px;color:var(--teal,#1f5f5b);line-height:1.15}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;flex:1;min-width:150px}
+  .stat b{display:block;font-size:24px;color:var(--teal,#2f5da8);line-height:1.15}
   .stat span{font-size:13px;color:var(--ink-soft)}
   .keyopt{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;margin:4px 0 14px;max-width:760px}
-  .keyopt input{width:19px;height:19px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal,#1f5f5b)}
+  .keyopt input{width:19px;height:19px;margin-top:3px;flex:0 0 auto;accent-color:var(--teal,#2f5da8)}
   .keyopt small{display:block;color:var(--ink-soft);font-size:13.5px;margin-top:2px}
   .dl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .dl .btn-brand{padding:14px 26px;font-size:17px}
   .sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin:0 4px 0 2px;border:1px solid #e5d9c5}.sw.chg{background:#fff4c4}.sw.gone{background:#f7dcd7;margin-inline-start:12px}
-  .warnline{font-size:14px;color:#7d2a20;background:#fdf1ef;border-radius:12px;padding:10px 14px;margin-top:16px}
+  .warnline{font-size:14px;color:#7d2a20;background:#fdf1ef;border-radius:8px;padding:10px 14px;margin-top:16px}
   .hidden{display:none!important}
   @media (max-width:760px){
     .col{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -105,7 +104,7 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=44">
+<link rel="stylesheet" href="../../assets/site.css?v=45">
 </head>
 <body>
   <header class="bar">
@@ -185,9 +184,9 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   <footer class="credit"><span>נבנה ע"י רומן גרינשטיין</span></footer>
   <div class="toast" id="toast"></div>
 
-<script src="../assets/dd.js?v=44"></script>
+<script src="../assets/dd.js?v=45"></script>
 <script src="../assets/xlsx.full.min.js"></script>
-<script src="../assets/anon-engine.js?v=44"></script>
+<script src="../assets/anon-engine.js?v=45"></script>
 <script>
 const AN=(()=>{
   'use strict';
@@ -373,6 +372,6 @@ const AN=(()=>{
   return {sheet:i=>{ cur=i; render(); }, clear:()=>{ book=null; render(); window.scrollTo({top:0,behavior:'smooth'}); }, set:(i,a)=>{ book.sheets[cur].cols[i].action=a; renderCols(); renderAfter(); }, exportFile, exportKey, demo, _book:()=>book};
 })();
 </script>
-<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

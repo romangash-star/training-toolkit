@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בדיקת חיבור — RomanAI</title>
 <meta name="description" content="בדיקת חיבור לפני ההכשרה: האם האתר, העלאת המצגות וכלי ה-AI פתוחים מהמחשב הזה.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
-  :root{--canvas:#FAF5EC;--paper:#F2EADC;--card:#FFFDF8;--ink:#2A211B;--ink-soft:#6B5D52;--line:#E3D8C6;--brand:#B4502F;--brand-deep:#8F3D22;--teal:#1F5F5B;--ok:#2E7D4F;--bad:#B3392B;--sans:'Alef','Segoe UI',Arial,sans-serif;--shadow-sm:0 3px 12px rgba(42,33,27,.08)}
+  :root{--canvas:#FAF5EC;--paper:#F2EADC;--card:#FFFDF8;--ink:#2A211B;--ink-soft:#6B5D52;--line:#E3D8C6;--brand:#B4502F;--brand-deep:#8F3D22;--teal:#2F5DA8;--ok:#2E7D4F;--bad:#B3392B;--sans:'Alef','Segoe UI',Arial,sans-serif;--shadow-sm:0 3px 12px rgba(42,33,27,.08)}
   *{box-sizing:border-box} html,body{margin:0;min-height:100%}
   body{font-family:var(--sans);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;background:var(--canvas);display:flex;flex-direction:column;min-height:100vh}
   button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -16,12 +15,12 @@
   .wrap{flex:1;width:100%;max-width:680px;margin:0 auto;padding:26px 20px 56px}
   h1{font-size:clamp(30px,5vw,40px);letter-spacing:-1px;text-align:center}
   .lead{text-align:center;color:var(--ink-soft);font-size:16px;margin:8px 0 18px}
-  .verdict{border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:16.5px;line-height:1.6;background:var(--paper);border:2px solid var(--line)}
+  .verdict{border-radius:8px;padding:16px 18px;margin-bottom:16px;font-size:16.5px;line-height:1.6;background:var(--paper);border:2px solid var(--line)}
   .verdict b{font-size:19px;display:block;margin-bottom:2px}
   .verdict.ok{background:#E5F2EA;border-color:var(--ok)}
   .verdict.warn{background:#FFF3D6;border-color:#D99A2B}
   .verdict.bad{background:#FDECEA;border-color:var(--bad)}
-  .group{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+  .group{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm)}
   .group h2{font-size:15px;color:var(--teal);padding:10px 0 4px}
   .row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #F0E8DA}
   .group h2+.row{border-top:none}
@@ -36,7 +35,7 @@
   .res{font-size:14px;font-weight:700;white-space:nowrap}
   .res.ok{color:var(--ok)} .res.bad{color:var(--bad)}
   .meta{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px}
-  .again{display:block;margin:14px auto 0;font-weight:700;font-size:15px;color:var(--teal);border:1.5px solid var(--teal);border-radius:11px;padding:9px 20px;background:#fff}
+  .again{display:block;margin:14px auto 0;font-weight:700;font-size:15px;color:var(--teal);border:1.5px solid var(--teal);border-radius:8px;padding:9px 20px;background:#fff}
   .how{font-size:14.5px;color:var(--ink-soft);text-align:center;margin-top:8px}
   footer.credit{display:flex;align-items:center;justify-content:center;gap:11px;padding:12px 22px;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line)}
   footer.credit .credit-ava{width:34px;height:34px;border-radius:50%;object-fit:cover}
@@ -46,7 +45,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=44">
+<link rel="stylesheet" href="../assets/site.css?v=45">
 </head>
 <body>
   <main class="wrap">
@@ -133,6 +132,6 @@
   run();
 })();
 </script>
-<script src="../assets/site.js?v=44" data-crumbs='כל ההכשרות|../;x|auto'></script>
+<script src="../assets/site.js?v=45" data-crumbs='כל ההכשרות|../;x|auto'></script>
 </body>
 </html>

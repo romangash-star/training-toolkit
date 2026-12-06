@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונה האתגר משולחן העבודה — קבלת החלטות מבוססת נתונים</title>
 <meta name="description" content="בונה האתגר משולחן העבודה: הכאב, ניסוח האתגר, חמש בדיקות, חמש פעמים &quot;למה&quot;, ואיך נדע שהצלחנו.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/dd.css?v=44">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/dd.css?v=45">
 <style>
   .wrap{max-width:1040px}
   .narrow{max-width:760px;margin-inline:auto}
@@ -20,34 +19,34 @@
   .sglabel{font-size:12.5px;font-weight:700;color:var(--ink-soft);padding-inline-start:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sgroup.on .sglabel{color:var(--brand)}
   .srow{display:flex;align-items:stretch;gap:4px;flex:1}
-  .stepper .arrow{display:grid;place-items:center;color:#c4b49a;font-size:18px;font-weight:700;flex:0 0 auto;padding:0 2px}
+  .stepper .arrow{display:grid;place-items:center;color:#76695e;font-size:18px;font-weight:700;flex:0 0 auto;padding:0 2px}
   .stepper .arrow.part{align-self:flex-end;height:44px}
   .stepper .arrow.done{color:var(--success,#2e7d4f)}
   .stepper .stepbtn{flex:1;width:auto;min-width:0}
   .gap{display:flex;align-items:stretch;gap:8px;margin:4px 0 6px;font-size:14px}
-  .gap div{flex:1;border-radius:10px;padding:9px 12px;background:var(--paper)}
-  .gap div:last-child{background:var(--teal-tint,#dcedea)}
+  .gap div{flex:1;border-radius:8px;padding:9px 12px;background:var(--paper)}
+  .gap div:last-child{background:var(--teal-tint,#e4ebf7)}
   .gap div span{display:block;font-weight:700;font-size:12.5px;color:var(--ink-soft)}
   .gap b{align-self:center;color:var(--brand);font-size:20px}
   .whyex{margin:6px 0 0;padding-inline-start:20px;font-size:14px;color:var(--ink-soft);line-height:1.7}
   .gapnote{font-size:14px;margin:0 0 6px;color:var(--ink)}
   .signs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .signs button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font:700 14px var(--font-sans,Arial);color:var(--ink-soft);text-align:right;cursor:pointer}
+  .signs button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;font:700 14px var(--font-sans,Arial);color:var(--ink-soft);text-align:right;cursor:pointer}
   .signs button.on{border-color:var(--success,#2e7d4f);background:#e7f4ec;color:#1e5e45}
   .ladder{display:flex;align-items:stretch;gap:6px;margin:4px 0 14px;font-size:13.5px}
-  .ladder div{flex:1;background:var(--paper);border-radius:10px;padding:8px 10px;color:var(--ink-soft)}
+  .ladder div{flex:1;background:var(--paper);border-radius:8px;padding:8px 10px;color:var(--ink-soft)}
   .ladder div span{display:block;font-weight:700;color:var(--ink);font-size:12.5px}
-  .ladder div.on{flex:2;background:var(--teal-tint,#dcedea);color:var(--ink)}
+  .ladder div.on{flex:2;background:var(--teal-tint,#e4ebf7);color:var(--ink)}
   .ladder i{font-style:normal;align-self:center;color:#c4b49a;font-weight:700}
-  .stepbtn{display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink-soft);text-align:right;transition:.15s;cursor:pointer}
-  .stepbtn:hover{border-color:var(--teal,#1f5f5b);color:var(--ink)}
+  .stepbtn{display:flex;align-items:center;gap:8px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;font-weight:700;font-size:14px;color:var(--ink-soft);text-align:right;transition:.15s;cursor:pointer}
+  .stepbtn:hover{border-color:var(--teal,#2f5da8);color:var(--ink)}
   .stepbtn .sn{width:24px;height:24px;border-radius:50%;background:var(--line);color:var(--ink);display:grid;place-items:center;font-size:13px;flex:0 0 auto}
   .stepbtn.done{color:var(--ink)}
   .stepbtn.done .sn{background:var(--success,#2e7d4f);color:#fff}
   .stepbtn.on{background:var(--brand);border-color:var(--brand);color:#fff}
   .stepbtn.on .sn{background:#fff;color:var(--brand)}
   .stephead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-  .stephead .num{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#FFFDF8;display:grid;place-items:center;font-size:18px;font-weight:700;flex:0 0 auto}
+  .stephead .num{width:38px;height:38px;border-radius:8px;background:var(--brand);color:#FFFDF8;display:grid;place-items:center;font-size:18px;font-weight:700;flex:0 0 auto}
   .stephead h2{font-size:24px;letter-spacing:-.5px}
   .stephead .of{margin-inline-start:auto;font-size:12.5px;font-weight:700;color:var(--ink-soft);white-space:nowrap}
   .navrow{display:flex;gap:10px;margin-top:6px}
@@ -60,7 +59,7 @@
   .chips button{border:1.5px solid var(--line);background:#FFFDF8;border-radius:8px;padding:8px 16px;font-weight:700;font-size:14px}
   .chips button.on{border-color:var(--brand);background:var(--brand);color:#FFFDF8}
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
-  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:13.5px}
+  .three div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--paper);font-size:13.5px}
   .three b{display:block;font-size:15px;color:var(--brand-deep)}
   .party{text-align:center;padding:14px 8px}
   .party .big{width:56px!important;height:56px!important;font-size:30px!important}
@@ -72,21 +71,21 @@
   .party p{color:var(--ink-soft);font-size:16px;margin:8px 0 18px}
   .party .out{text-align:right;font-size:17px}
   @keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
-  .srcsum{font-weight:700;text-align:center;border-radius:9px;padding:6px}
+  .srcsum{font-weight:700;text-align:center;border-radius:8px;padding:6px}
   .srcsum.g{background:#E7F4EC;color:#1e5e45}.srcsum.y{background:#FCF3E1;color:#7a5410}.srcsum.r{background:#FBE9E6;color:#7d2a20}
   @media (max-width:760px){.stepper{gap:3px}.stepper{justify-content:center}.sgroup{flex:0 0 auto!important}.sglabel{display:none}.stepper .stepbtn{flex:0 0 auto;padding:7px}.stepper .stepbtn .nm{display:none}.stepper .arrow{font-size:15px;padding:0}.stepper .arrow.part{height:auto;align-self:center}.ladder{flex-direction:column}.ladder i{display:none}.gap{flex-direction:column}.gap b{display:none}.signs{grid-template-columns:1fr}}
-  .idea{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff}
+  .idea{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:12px;background:#fff}
   .idea h3{font-size:18px;display:flex;align-items:center}
   .idea p{margin:2px 0 8px;font-size:14.5px;color:var(--ink-soft)}
   .idea .eg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-  .idea .eg button{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 13px;font-weight:700;font-size:13.5px;color:var(--teal,#1f5f5b)}
-  .idea .eg button:hover{border-color:var(--teal,#1f5f5b)}
+  .idea .eg button{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 13px;font-weight:700;font-size:13.5px;color:var(--teal,#2f5da8)}
+  .idea .eg button:hover{border-color:var(--teal,#2f5da8)}
   .idea textarea{min-height:64px}
   .srcT .delcell .lbl{display:none}
   @media (max-width:700px){
     .srcT thead{display:none}
     .srcT,.srcT tbody{display:block}
-    .srcT tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--paper)}
+    .srcT tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:var(--paper)}
     .srcT td{border:none;padding:0;display:block}
     .srcT td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:3px}
     .srcT td:nth-child(1),.srcT td.delcell{grid-column:1 / -1}
@@ -94,15 +93,15 @@
   }
   /* KPI step: metric, starting point, target and date; output, outcome, impact */
   .kpi3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 6px}
-  .kpi3 .k{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
+  .kpi3 .k{border:1px solid var(--line);border-radius:8px;padding:12px;background:#fff;display:flex;flex-direction:column;gap:6px}
   .kpi3 .k b{font-size:16px}
   .kpi3 .k span{font-size:13px;color:var(--ink-soft)}
   .kpi3 .mini{font-size:12.5px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
   .kpi3 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .levels{display:flex;align-items:stretch;gap:6px;margin:6px 0 4px}
-  .levels div{flex:1;border-radius:12px;padding:10px 12px;background:var(--paper);font-size:13.5px;color:var(--ink-soft)}
+  .levels div{flex:1;border-radius:8px;padding:10px 12px;background:var(--paper);font-size:13.5px;color:var(--ink-soft)}
   .levels div b{display:block;color:var(--ink);font-size:15px}
-  .levels div.main{background:var(--teal-tint,#dcedea);outline:2px solid var(--teal,#1f5f5b)}
+  .levels div.main{background:var(--teal-tint,#e4ebf7);outline:2px solid var(--teal,#2f5da8)}
   .levels i{font-style:normal;align-self:center;color:#c4b49a;font-weight:700}
   .sub{font-size:15px;font-weight:700;margin:14px 0 6px}
   @media (max-width:640px){.kpi3{grid-template-columns:1fr}.levels{flex-direction:column}.levels i{display:none}}
@@ -112,8 +111,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=44">
-<script src="../../assets/profile.js?v=44"></script>
+<link rel="stylesheet" href="../../assets/site.css?v=45">
+<script src="../../assets/profile.js?v=45"></script>
 </head>
 <body>
   <header class="bar">
@@ -127,7 +126,7 @@
   <footer class="credit"><img class="credit-ava" src="../../assets/roman.jpg" alt="רומן גרינשטיין"><span>נבנה ע"י רומן גרינשטיין · <a href="mailto:romangash@gmail.com">romangash@gmail.com</a></span></footer>
   <div class="toast" id="toast"></div>
 
-<script src="../assets/dd.js?v=44"></script>
+<script src="../assets/dd.js?v=45"></script>
 <script>
 const Q=(()=>{
   'use strict';
@@ -321,6 +320,6 @@ const Q=(()=>{
   return {go,sign,test,copyQuestion,docQuestion,copyAll,doc,saveJson,loadJson,reset};
 })();
 </script>
-<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>
