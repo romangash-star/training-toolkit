@@ -4,7 +4,9 @@
       The last pair is where the "חזרה" button goes. href "auto" resolves from ?from=maazim|ai.
    2. The seven floating data symbols (brand signature): in every hero (.cover / [data-sym]) and in the footer.
    3. Footer: symbols strip and credit.
-   4. Small "?" help: <button class="help" data-help="הסבר קצר">?</button> (or SiteHelp.html('...') in templates). */
+   4. Small "?" help: <button class="help" data-help="הסבר קצר">?</button> (or SiteHelp.html('...') in templates).
+   5. Accessibility: "דלג לתוכן" link, a visible focus ring on the teal strip, a name for every form field.
+   6. The authority/tool profile (assets/profile.js) on every training page. */
 (function(){
   'use strict';
   var me=document.currentScript, base=new URL('.', me.src).href;   // .../assets/
@@ -117,7 +119,7 @@
      finished ones get a small check. Nothing moves or pops up; it is only a soft ring.
      ?nudge=5 in the address shortens the wait to 5 seconds (for demos and tests). */
   var PROGRESS='site_progress';
-  var EXPORT_SEL=['exportPNG','exportFile','.doc(','docQuestion','mail(','copyAll(','saveJson(','saveFile(','copyText(','copyPrompt','toGemini','toCopilot','window.print']
+  var EXPORT_SEL=['exportPNG','exportFile','.doc(','docQuestion','mail(','copyAll(','saveJson(','saveFile(','copyText(','copyPrompt','toGemini','toCopilot','toTool','window.print']
         .map(function(k){ return 'button[onclick*="'+k+'"]'; }).concat('button[onclick="App.copy()"]').join(',');
   function norm(p){ p=p.replace(/index\.html$/,''); return p.charAt(p.length-1)==='/'?p:p+'/'; }
   function progress(){ try{ return JSON.parse(localStorage.getItem(PROGRESS)||'{}'); }catch(e){ return {}; } }
@@ -159,11 +161,49 @@
     if(!me.dataset.crumbs) return;                                            // the home page is a menu, not a sequence
     if(document.querySelector('a.cardlink, a.tool')) hubGuide(); else toolGuide();
   }
+  /* ---------- accessibility ---------- */
+  function skipLink(){
+    var st=document.createElement('style');
+    st.textContent='.skiplink{position:absolute;top:8px;right:8px;z-index:1000;background:var(--ink,#2a211b);color:#fffdf8;padding:10px 16px;border-radius:6px;font:700 15px var(--font-sans,Arial);text-decoration:none;transform:translateY(-200%)}'+
+      '.skiplink:focus{transform:none;outline:3px solid #f0b95a;outline-offset:2px}'+
+      '.topbar :focus-visible{outline:3px solid #f0b95a!important;outline-offset:2px}'+
+      '.wayfind .back:focus-visible{outline:3px solid var(--ink,#2a211b);outline-offset:2px}'+
+      '[tabindex="-1"]:focus{outline:none}';
+    document.head.appendChild(st);
+    if(document.querySelector('a.skip, a.skiplink')) return;
+    var target=document.querySelector('main')||document.querySelector('.hub, .wrap, .cover, h1');
+    if(!target) return;
+    if(!target.id) target.id='main';
+    if(!target.hasAttribute('tabindex')) target.setAttribute('tabindex','-1');
+    var a=document.createElement('a'); a.className='skiplink'; a.href='#'+target.id; a.textContent='דלג לתוכן';
+    document.body.insertBefore(a,document.body.firstChild);
+  }
+  /* fields that have no <label for>: name them from the label-like text next to them, or the placeholder */
+  function nameFields(){
+    document.querySelectorAll('input:not([type=hidden]):not([type=submit]):not([type=button]),textarea,select').forEach(function(el){
+      if(el.getAttribute('aria-label')||el.getAttribute('aria-labelledby')||el.closest('label')||el.getAttribute('aria-hidden')==='true'||el.type==='file') return;
+      if(el.id && document.querySelector('label[for="'+el.id.replace(/"/g,'')+'"]')) return;
+      var t='', p=el.parentElement;
+      /* only a label-like text in a box that holds this one field: in a box of several fields it would name them all alike */
+      for(var i=0;i<3 && p && !t;i++,p=p.parentElement){
+        if(p.querySelectorAll('input:not([type=hidden]),textarea,select').length>1) break;
+        var l=p.querySelector('.lab,.label,.lbl,label,legend,h3,h4');
+        if(l && !l.contains(el) && (l.compareDocumentPosition(el)&4)) t=l.textContent;
+      }
+      t=(t||el.getAttribute('placeholder')||el.getAttribute('title')||'').replace(/\s+/g,' ').replace(/[?؟]\s*$/,'').trim();
+      if(t) el.setAttribute('aria-label',t.slice(0,90));
+    });
+    document.querySelectorAll('button.mic:not([aria-label])').forEach(function(b){ b.setAttribute('aria-label','הכתבה קולית'); });
+  }
+  function profile(){
+    if(window.RP || !me.dataset.crumbs || /^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page)) return;
+    var s=document.createElement('script'); s.src=base+'profile.js?v=44'; document.head.appendChild(s);
+  }
   function init(){
     var seg=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);
     document.body.dataset.page=seg[seg.length-1]||'home';
-    topbar(); hero(); footer(); paintIcons(); autoHelp(); guide();
-    new MutationObserver(function(){ clearTimeout(autoTimer); autoTimer=setTimeout(autoHelp,120); }).observe(document.body,{childList:true,subtree:true});
+    topbar(); skipLink(); hero(); footer(); paintIcons(); autoHelp(); nameFields(); guide(); profile();
+    new MutationObserver(function(){ clearTimeout(autoTimer); autoTimer=setTimeout(function(){ autoHelp(); nameFields(); },120); }).observe(document.body,{childList:true,subtree:true});
   }
   if(document.body) init(); else document.addEventListener('DOMContentLoaded',init);
   window.SiteHelp={html:helpHtml};

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הנוסחה לפרומפט טוב — הכשרת AI</title>
+<meta name="description" content="בונים פרומפט טוב בארבעה חלקים: תפקיד, הקשר, משימה ופורמט, עם דוגמאות מוכנות מהרשות המקומית.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -98,22 +99,24 @@
   .chat .pastehint kbd{color:var(--ink)}
   @media (max-width:900px){.formula{grid-template-columns:1fr 1fr}}
   @media (max-width:560px){.formula{grid-template-columns:1fr}.fcard .lab{font-size:20px}}
+  .guard{background:#FFF6E9;border:1px solid #F0D9AE;color:#7A4A1E;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px}.guard b{color:#8a3f1e}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=43">
+<script src="../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
-    <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L18 8l-3.2 3 .9 4.4L12 13.6 8.3 15.4l.9-4.4L6 8l4.4-.8L12 3Z" fill="#B4502F"/><circle cx="18.5" cy="17.5" r="3" fill="#D99A2B"/></svg>בונה הפרומפט</div>
+    <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L18 8l-3.2 3 .9 4.4L12 13.6 8.3 15.4l.9-4.4L6 8l4.4-.8L12 3Z" fill="#B4502F"/><circle cx="18.5" cy="17.5" r="3" fill="#D99A2B"/></svg>הנוסחה לפרומפט טוב</div>
     <span class="daytag">הכשרת AI</span>
     <a class='hublink' href='../ai/'>‹ כל הכלים</a>
   </header>
 
   <main class="wrap">
     <div class="head">
-      <h1>איך כותבים פרומפט טוב — הנוסחה</h1>
+      <h1>הנוסחה לפרומפט טוב</h1>
     </div>
 
     <div class="examples" id="examples"></div>
@@ -145,12 +148,12 @@
       <div class="prompt-box" id="preview"></div>
       <div class="gohint" id="gohint">מילאתם את ארבעת החלקים ✓ הצעד הבא: הכפתור המסומן</div>
       <div class="pv-actions">
-        <button class="btn btn-brand btn-go" id="goGemini" onclick="App.toGemini()">העתק ופתח Gemini</button>
-        <button class="btn btn-ghost" onclick="App.toCopilot()">העתק ופתח Copilot</button>
-        <button class="btn btn-ghost" onclick="App.copy()">העתקה</button>
+        <button class="btn btn-brand btn-go" id="goTool" data-tool-open="העתקה ופתיחה ב-{tool}" onclick="App.toTool()">העתקה ופתיחה ב-Copilot Chat</button>
+        <button class="btn btn-ghost" onclick="App.copy()">העתקה בלבד</button>
         <button class="btn btn-ghost" onclick="App.clear()">ניקוי</button>
       </div>
       <div class="pastehint"><b>אחרי הלחיצה:</b> נפתח חלון חדש. לוחצים שם בתיבת הכתיבה ומדביקים עם <kbd>Ctrl</kbd>+<kbd>V</kbd> (בטלפון: לחיצה ארוכה ← הדבקה).</div>
+      <div class="guard"><b>שני כללי ברזל:</b> ה-AI יכול להמציא מספר או מקור, ולכן בודקים כל עובדה מול המקור. ולא מזינים מידע מזהה של תושבים (שמות, ת״ז, כתובות): מכלילים או מתממים קודם.</div>
     </div>
   </main>
 
@@ -163,7 +166,7 @@ const App=(()=>{
   const LS='ai_prompt_builder_v1';
   const F=['role','context','task','format'];
   const EX={
-    'הודעה לתושבים':{role:'התנהג כמו דובר עירייה.',context:'אני צריך להודיע לתושבים על שינוי בשעות פתיחת מוקד 106.',task:'נסח הודעה קצרה וברורה.',format:'באורך פסקה, בטון רשמי אך ידידותי.'},
+    'הודעה לתושבים':{role:'התנהג כמו דובר {auth-the}.',context:'אני צריך להודיע לתושבים על שינוי בשעות פתיחת מוקד 106.',task:'נסח הודעה קצרה וברורה.',format:'באורך פסקה, בטון רשמי אך ידידותי.'},
     'לאתר מקורות':{role:'אתה חוקר נתונים ברשות מקומית.',context:'הבעיה: רחוב המסחר המרכזי ריק בערב ועסקים נסגרים.',task:'אילו מקורות נתונים ציבוריים בישראל יעזרו לתקף את הבעיה, ומה כדאי לנתח בכל אחד?',format:'רשימה: מקור + כיוון ניתוח לכל אחד.'},
     'לנתח טבלה':{role:'אתה אנליסט נתונים ברשות מקומית.',context:'מצורפת טבלת פניות מוקד 106 בנושא רישוי.',task:'זהה את שלושת הנושאים החוזרים ביותר.',format:'טבלה קצרה + משפט מסקנה אחד.'},
     'להעריך מהימנות':{role:'אתה מומחה לנתונים ציבוריים.',context:'יש לי כמה מקורות נתונים על סגירת עסקים ברחוב.',task:'על מי אפשר להסתמך, ומה החולשות של כל מקור?',format:'טבלה: מקור · מהימנות · חולשות.'},
@@ -207,24 +210,28 @@ const App=(()=>{
   /* on screen: what they typed is highlighted in its card's colour; what the site adds is muted */
   function preview(){
     const ready=F.every(k=>(data[k]||'').trim());
-    document.getElementById('goGemini').classList.toggle('ready',ready);
+    document.getElementById('goTool').classList.toggle('ready',ready);
     document.getElementById('gohint').classList.toggle('show',ready);
     const ss=sections(); const el=document.getElementById('preview');
     el.innerHTML = ss.length ? ss.map(s=>`<div class="sec c-${s.k}"><span class="chip">${s.chip} ←</span>${s.user?`<mark class="u">${esc(s.user)}</mark>`:''}<span class="add">${esc(s.extra)}</span></div>`).join('')
       : '<span class="ph">מלאו את ארבעת החלקים, והפרומפט ייבנה כאן</span>';
   }
-  function fill(k){ const e=EX[k]; data={...e}; F.forEach(id=>document.getElementById(id).value=data[id]); persist(); preview(); toast('דוגמה נטענה — ערכו לפי האתגר שלכם'); }
+  function fill(k){ const e=EX[k]; data={}; F.forEach(f=>data[f]=tpl(e[f]||'')); F.forEach(id=>document.getElementById(id).value=data[id]); persist(); preview(); toast('דוגמה נטענה — ערכו לפי האתגר שלכם'); }
   function clear(){ data={role:'',context:'',task:'',format:''}; F.forEach(id=>document.getElementById(id).value=''); persist(); preview(); }
   function openWith(url,name){ if(!build()){ toast('אין עדיין פרומפט'); return; } copy('הועתק ✓ ב-'+name+': לחצו בתיבה והדביקו עם Ctrl+V'); window.open(url,'_blank','noopener'); }
   function toGemini(){ openWith('https://gemini.google.com/app','Gemini'); }
-  function toCopilot(){ openWith('https://m365.cloud.microsoft/chat','Copilot'); }
+  function toCopilot(){ openWith('https://m365copilot.com','Copilot'); }
+  /* the AI tool chosen in the site profile (assets/profile.js) */
+  function toTool(){ const t=window.RP?RP.tool():{name:'Copilot Chat',url:'https://m365copilot.com'}; openWith(t.url,t.name); }
+  /* {auth-the}, {unit}… in the examples follow the kind of authority chosen in the profile */
+  function tpl(s){ return String(s).replace(/\{(auth|auth-the|unit|units|name)\}/g,(m,k)=>window.RP?RP.term(k):({auth:'רשות','auth-the':'הרשות',unit:'שכונה',units:'שכונות',name:'הרשות'})[k]); }
   function copy(msg){ const t=build(); if(!t){toast('אין עדיין פרומפט'); return;} (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(typeof msg==='string'?msg:'הפרומפט הועתק ✓')).catch(()=>prompt('העתיקו ידנית:',t)); }
 
   let recog=null;
   function dictate(el,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){toast('הכתבה קולית נתמכת ב‑Chrome / Edge');return;} if(recog){recog.stop();return;} recog=new SR(); recog.lang='he-IL'; recog.interimResults=true; recog.continuous=false; const base=(el.value||'').trim(); btn.classList.add('rec'); recog.onresult=(e)=>{let f='',i='';for(let k=0;k<e.results.length;k++){const r=e.results[k]; if(r.isFinal)f+=r[0].transcript; else i+=r[0].transcript;} el.value=(base?base+' ':'')+(f+i).trim(); el.dispatchEvent(new Event('input',{bubbles:true}));}; recog.onend=()=>{btn.classList.remove('rec');recog=null;el.focus();}; recog.onerror=()=>{btn.classList.remove('rec');recog=null;}; try{recog.start();toast('מקשיב… דברו בעברית');}catch(e){btn.classList.remove('rec');recog=null;} }
 
   let tt; function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2400);}
-  return {init,fill,clear,copy,toGemini,toCopilot};
+  return {init,fill,clear,copy,toGemini,toCopilot,toTool};
 })();
 window.App=App; App.init();
 </script>

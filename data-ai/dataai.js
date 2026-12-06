@@ -6,15 +6,32 @@
 'use strict';
 var F=window.DATAAI_FILES, KC='dataai_choice', KI='toolkit_identity';
 var ROUND=+document.body.dataset.round||0, PAGE=document.body.dataset.page||(ROUND?'r'+ROUND:''), UP=PAGE&&PAGE!=='id'?'../':'';
-var KD='dataai_done', GEMINI='https://gemini.google.com/', OPEN='https://data.gov.il/he/organizations/beer-sheva';
+var KD='dataai_done', GEMINI='https://gemini.google.com/', OPEN='https://data.gov.il/he/organizations/beer-sheva', OPENALL='https://data.gov.il/he';
+/* the authority and AI tool chosen in the site profile (assets/profile.js); a plain default if it did not load */
+var RPX=window.RP||{get:function(){ return {kind:'city',name:'',tool:'copilot-free'}; },
+  term:function(k){ return {auth:'עירייה','auth-the':'העירייה',unit:'שכונה',units:'שכונות',name:'הרשות',tool:'Copilot Chat'}[k]||''; },
+  tool:function(){ return {id:'copilot-free',name:'Copilot Chat',url:'https://m365copilot.com'}; },onChange:function(){}};
+function TL(){ return RPX.tool(); }
+function gem(){ return RPX.get().tool==='gemini'; }
 var LEVELS=[['b','בסיסית'],['m','בינונית'],['a','מתקדמת']];
 var TOOLS=[['gapp','Gemini'],['copilot','Copilot ב-Excel'],['gemini','Gemini ב-Sheets'],['chat','צ\'אט חינמי עם העלאת קובץ']];
 /* the four work parts of the deck, in its order (div-a, div-b, div-c, div-d). Names and times are the deck's. */
 var ROUNDS=[null,
   {t:'עוזר אישי לנוסחאות', s:'מתארים את העמודות, בלי הנתונים, ומקבלים נוסחה. גם בלי מנוי בתשלום.', min:10, tool:'Gemini או Copilot בצ\'אט'},
-  {t:'דשבורד ב-Gemini Canvas', s:'מקובץ נתונים לדשבורד, בשיחה.', min:20, tool:'Gemini Canvas'},
+  {t:'', s:'מקובץ נתונים לדשבורד, בשיחה.', min:20, tool:''},
   {t:'ניתוח נתונים בתוך הגיליון', s:'ניתוח, סידור ודשבורד בתוך הגיליון. אין מנוי? אותם פרומפטים בצ\'אט, עם העלאת קובץ.', min:25, tool:'Copilot ב-Excel · Gemini ב-Sheets'},
-  {t:'NotebookLM', s:'מחברת שעונה מתוך הקבצים שלכם, עם הפניה למקור. במסך תראו את השם החדש שלה: Gemini Notebook.', min:15, tool:'Gemini Notebook'}];
+  {t:'', s:'', min:15, tool:''}];
+/* rounds 1, 2 and 4 follow the chosen tool. Gemini keeps the deck's wording (Canvas, NotebookLM). */
+function toolTitles(){
+  var tn=TL().name;
+  ROUNDS[1].tool=tn+' בצ\'אט';
+  ROUNDS[2].t=gem()?'דשבורד ב-Gemini Canvas':'דשבורד מקובץ נתונים'; ROUNDS[2].tool=gem()?'Gemini Canvas':tn;
+  ROUNDS[4].t=gem()?'NotebookLM':'שאלות על כמה קבצים';
+  ROUNDS[4].s=gem()?'מחברת שעונה מתוך הקבצים שלכם, עם הפניה למקור.':'מצרפים כמה קבצים לשיחה ושואלים עליהם, עם מקור לכל תשובה.';
+  ROUNDS[4].tool=gem()?'NotebookLM':tn;
+  if(typeof STAGES!=='undefined'){ STAGES[3].t=ROUNDS[2].t; STAGES[5].t=ROUNDS[4].t; }
+}
+toolTitles();
 /* the deck's slide "rules" */
 var RULES=['מתממים לפני שמעלים','נוסחה, ולא תשובה','בודקים מול המקור','מתעקשים: התשובה הראשונה היא טיוטה','כלי מתאים לכל משימה'];
 var AGG={sum:'סכום',avg:'ממוצע',count:'ספירה'};
@@ -65,7 +82,8 @@ function stepper(cur){
   var h='<nav class="stages" aria-label="שלבי היום" style="--n:'+STAGES.length+'">'+STAGES.map(function(x,i){
     return '<a'+(i===ci?' class="cur" aria-current="step"':'')+' href="'+UP+x.h+'" style="--sc:'+x.c+'">'+badge(x)+'<span>'+esc(x.t)+'</span></a>'; }).join('')+'</nav>';
   if(!S) return h;
-  h+='<div class="stagehead" style="--sc:'+S.c+'">'+badge(S,'big')+'<div class="st-txt"><small>שלב '+S.n+'</small>'+(S.subs?'<p class="st-t">':'<h1 class="st-t">')+esc(S.t)+(S.subs?'</p>':'</h1>')+'</div>'+
+  var hx=S.subs?'p':(cur==='id'?'h2':'h1');   // the section page already has its h1 in the hero
+  h+='<div class="stagehead" style="--sc:'+S.c+'">'+badge(S,'big')+'<div class="st-txt"><small>שלב '+S.n+'</small><'+hx+' class="st-t">'+esc(S.t)+'</'+hx+'></div>'+
     (S.subs?'<div class="subs">'+S.subs.map(function(x){ return '<a href="'+UP+x.h+'"'+(x.k===cur?' aria-current="page"':'')+'>'+esc(x.t)+(x.opt?' <i>לא חובה</i>':'')+'</a>'; }).join('')+'</div>':'')+(cur==='id'?'':'<a class="pbank-in" href="'+UP+'prompts/">מאגר הפרומפטים</a>')+'</div>';
   return h;
 }
@@ -165,7 +183,9 @@ function home(){
 }
 
 /* ---------- the prompt bank (/data-ai/prompts/): content in prompts.js ---------- */
-function bankTool(){ try{ var t=localStorage.getItem('dataai_tool'); return t==='copilot'||t==='gapp'?t:''; }catch(e){ return ''; } }
+function bankTool(){ var t=''; try{ t=localStorage.getItem('dataai_tool'); }catch(e){}
+  if(t==='copilot'||t==='gapp') return t;
+  var p=RPX.get().tool; return /^copilot/.test(p)?'copilot':(p==='gemini'?'gapp':''); }
 window.cpP=function(b){ put(b.closest('.bk-body').querySelector('pre').textContent,b); };
 function promptsPage(){
   var app=document.getElementById('app'), B=window.DATAAI_PROMPTS;
@@ -224,12 +244,12 @@ function filePage(){
     h+='<section class="stepcard"><div class="sc-h"><span class="sc-n">א</span><div><h2>על איזה קובץ עובדים?</h2></div></div><div class="srcs">'+
       [['practice','קובץ תרגול','עשרה קבצים פיקטיביים מעולם הרשות. רואים אותם כאן לפני שבוחרים.'],
        ['own','קובץ שלי מהעבודה','קודם מתממים, ורק אז מעלים ל-AI.'],
-       ['open','נתונים פתוחים של באר שבע','מאגרים ציבוריים של העירייה, מאתר data.gov.il.']].map(function(o){
+       ['open','נתונים פתוחים','מאגרים ציבוריים של רשויות ומשרדי ממשלה, מאתר data.gov.il.']].map(function(o){
         return '<button type="button" class="src" data-src="'+o[0]+'" aria-pressed="'+(st.src===o[0])+'"><strong>'+o[1]+'</strong><span>'+o[2]+'</span></button>'; }).join('')+'</div>';
     if(prac) h+=grid()+(f?preview(f):'<p class="out pad">לחצו על קובץ כדי לראות אותו.</p>');
     if(st.src==='own') h+='<ol class="how"><li><b>מתממים את הקובץ.</b> מסירים שמות, תעודות זהות, טלפונים וכתובות, לפני שהקובץ מגיע ל-AI.<br><a class="btn-dl" href="../../data/anonymize/" target="_blank" rel="noopener">לכלי ההתממה ←</a></li>'+
       '<li><b>שומרים את הקובץ המותמם</b> במחשב, וחוזרים לכאן.</li></ol>';
-    if(st.src==='open') h+='<ol class="how"><li><b>בוחרים מאגר ומורידים אותו.</b> זה מידע שהעירייה פרסמה לציבור.<br><a class="btn-dl" href="'+OPEN+'" target="_blank" rel="noopener">למאגרים של באר שבע ב-data.gov.il ←</a></li>'+
+    if(st.src==='open') h+='<ol class="how"><li><b>בוחרים מאגר ומורידים אותו.</b> זה מידע שרשות או משרד ממשלתי פרסמו לציבור. מחפשים באתר את שם הרשות שלכם.<br><a class="btn-dl" href="'+OPENALL+'" target="_blank" rel="noopener">למאגרים ב-data.gov.il ←</a> <a class="ln" href="'+OPEN+'" target="_blank" rel="noopener">דוגמה: המאגרים של באר שבע</a></li>'+
       '<li><b>פותחים את הקובץ</b> ובודקים שיש בו טבלה אחת, עם שורת כותרות.</li></ol>';
     if(st.src&&!prac) h+='<div class="exfile"><label for="exf">המשימות זהות לכולם. הדוגמאות והפתרונות יהיו מקובץ התרגול הזה:</label><select id="exf">'+
       Object.keys(F).sort().map(function(n){ return '<option value="'+n+'"'+((st.file||'01')===n?' selected':'')+'>'+n+' · '+esc(F[n].short)+'</option>'; }).join('')+'</select></div>';
@@ -271,7 +291,7 @@ function anonPage(){
 
 /* ---------- round pages: the four work parts of the deck (div-a, div-b, div-c, div-d). Prompts are the deck's wording,
    with the practice file's real column names put in where the deck has an example or a [placeholder]. ---------- */
-var COPILOT='https://copilot.microsoft.com/', NLM='https://notebooklm.google/';
+var NLM='https://notebooklm.google/';
 var T3=[['copilot','Copilot ב-Excel'],['gemini','Gemini ב-Sheets'],['chat','צ\'אט חינמי עם העלאת קובץ']];
 function ext(u,t){ return '<a class="ln" href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'; }
 function letterOf(f,name){ return (f.letters||{})[name]||''; }
@@ -282,10 +302,11 @@ function solQ(q){ var p=isPct(q.q), frac=p&&Math.abs(q.v)<=1.5;   // a column of
 
 function build(n,c,f){
   var L=c.level, own=c.src&&c.src!=='practice', cols=own?'[שמות העמודות והאותיות שלהן]':colList(f), r={lv:false,ex:'',tip:'',prompts:[],sol:'',check:''};
-  var byHood=f.hood?'שכונה':f.piv[0].rows, col0=own?'[עמודה]':f.filters[0];
+  var byHood=own?'['+RPX.term('unit')+' או קטגוריה]':(f.hood?'שכונה':f.piv[0].rows), col0=own?'[עמודה]':f.filters[0];
+  var tid=RPX.get().tool, tn=TL().name, tu=TL().url;
   if(n===1){
     r.lv=true;
-    r.steps=['פותחים '+ext(GEMINI,'Gemini')+' או '+ext(COPILOT,'Copilot')+' בלשונית נפרדת.','מתארים את העמודות, בלי הנתונים.','מבקשים נוסחה ומדביקים בגיליון.','שגיאה? מדביקים אותה בחזרה.'];
+    r.steps=['פותחים '+ext(tu,tn)+' בלשונית נפרדת.','מתארים את העמודות, בלי הנתונים.','מבקשים נוסחה ומדביקים בגיליון.','שגיאה? מדביקים אותה בחזרה.'];
     r.note='כותבים לצ\'אט את שמות העמודות ומה רוצים לחשב, בלי להדביק נתונים. כך אפשר לעבוד גם על טבלה שאסור להעלות.';
     var ask;
     if(L==='b'){ ask=f.q3[0].q; r.task='<p>בקשו נוסחה לכל אחת משלוש השאלות, הדביקו בגיליון ובדקו:</p><ol>'+f.q3.map(function(q){ return '<li>'+esc(q.q)+'</li>'; }).join('')+'</ol>';
@@ -304,8 +325,17 @@ function build(n,c,f){
     r.check='<p>נוסחה אחת לפחות עובדת בגיליון שלכם.</p>';
   }
   if(n===2){
-    r.steps=['מעלים קובץ ל-'+ext(GEMINI,'Gemini')+': Excel או CSV.','בוחרים Canvas ומבקשים דשבורד.','מתקנים בשיחה: "הוסף מסנן", "שנה צבעים".','משתפים בקישור.'];
-    r.note='מי שמקבל את הקישור רואה את הנתונים שבדשבורד. משתפים רק דשבורד על נתונים פתוחים או מותממים.';
+    if(tid==='gemini'){
+      r.steps=['מעלים קובץ ל-'+ext(GEMINI,'Gemini')+': Excel או CSV.','בוחרים Canvas ומבקשים דשבורד.','מתקנים בשיחה: "הוסף מסנן", "שנה צבעים".','משתפים בקישור.'];
+      r.note='מי שמקבל את הקישור רואה את הנתונים שבדשבורד. משתפים רק דשבורד על נתונים פתוחים או מותממים.';
+    } else {
+      r.steps=['מצרפים את הקובץ לשיחה ב-'+ext(tu,tn)+': Excel או CSV.',
+        'מבקשים דשבורד אינטראקטיבי בעברית, כקובץ HTML אחד.',
+        'מופיעה תצוגה מקדימה? פותחים אותה. אין? מעתיקים את הקוד לפנקס רשימות (Notepad), שומרים בשם dashboard.html ופותחים בדפדפן.',
+        'מתקנים בשיחה: "הוסף מסנן", "שנה צבעים".'];
+      r.note='מי שמקבל את קובץ הדשבורד רואה את הנתונים שבו. משתפים רק דשבורד על נתונים פתוחים או מותממים.'+
+        (tid==='copilot-paid'?' יש לכם Copilot בתוך Excel? גרפים וטבלת ציר בתוך הגיליון בונים בשלב 04.':'');
+    }
     r.task='<p>בונים דשבורד בסיסי מהקובץ'+(own?' שלכם':' ('+esc(f.short)+')')+'. בסוף בודקים שמספר הרשומות תואם לקובץ.</p>';
     r.prompts=[['דשבורד','צור דשבורד אינטראקטיבי בעברית, מימין לשמאל, מהקובץ המצורף'],
       ['מדדים וגרף','הוסף 4 מדדים בראש העמוד וגרף לפי '+byHood],
@@ -313,8 +343,8 @@ function build(n,c,f){
       ['עיצוב','השתמש בצבעים רגועים והגדל את הגופן'],
       ['בדיקה','בדוק שמספר הרשומות בדשבורד זהה לקובץ']];
     r.more=[['אתר','בנה אתר של עמוד אחד בעברית, מימין לשמאל, שמציג לתושבים את הנתונים מהקובץ'],
-      ['אתר','הוסף לאתר כותרת, שלושה מספרים בולטים, וגרף לפי שכונה'],
-      ['דשבורד','בנה דשבורד אינטראקטיבי מהקובץ: 4 מדדים בראש, גרף לפי שכונה ומסנן לפי שנה'],
+      ['אתר','הוסף לאתר כותרת, שלושה מספרים בולטים, וגרף לפי '+RPX.term('unit')],
+      ['דשבורד','בנה דשבורד אינטראקטיבי מהקובץ: 4 מדדים בראש, גרף לפי '+RPX.term('unit')+' ומסנן לפי שנה'],
       ['דשבורד','הוסף טבלה שאפשר למיין ולחפש בה, וכפתור להורדת הנתונים'],
       ['דשבורד','הגדל את הגופן לקריאה מהמקרן, ושנה לצבעים רגועים']];
     r.check='<p><b>כל הרשומות בדשבורד?</b> משווים את הסך הכול בדשבורד למספר השורות בקובץ'+(own?'':': בקובץ '+f.n+' יש <b>'+num(f.st.raw)+'</b> שורות')+'. תואם? ממשיכים. לא תואם? מבקשים לבנות מחדש על כל השורות.</p>';
@@ -322,10 +352,10 @@ function build(n,c,f){
   }
   if(n===3){
     r.lv=true; r.tools=true;
-    var T=c.tool==='copilot'||c.tool==='gemini'?c.tool:'chat';
+    var T=t3(c.tool);
     r.steps={copilot:['פותחים את הקובץ ב-Excel, בחשבון העבודה.','פותחים את Copilot בלשונית "בית".'],
              gemini:['מעלים את הקובץ ל-Google Drive ופותחים אותו ב-Google Sheets. קובץ Excel שומרים קודם כ-Google Sheets (קובץ ← שמירה כ-Google Sheets).','פותחים את חלונית Gemini בגיליון.'],
-             chat:['מעלים את הקובץ ל-'+ext(GEMINI,'Gemini')+' או לצ\'אט אחר. קובץ מהעבודה רק אחרי '+'<a class="ln" href="../anonymize/">התממה</a>.','את הגיליון משאירים פתוח. שם מדביקים נוסחאות ובודקים.']}[T]
+             chat:['מעלים את הקובץ ל-'+ext(tu,tn)+' או לצ\'אט אחר. קובץ מהעבודה רק אחרי '+'<a class="ln" href="../anonymize/">התממה</a>.','את הגיליון משאירים פתוח. שם מדביקים נוסחאות ובודקים.']}[T]
       .concat(['מדביקים פרומפט אחד בכל פעם.','מאמתים שלושה מספרים מול הגיליון.']);
     r.note={copilot:'Copilot לא מגיב לקובץ? בדרך כלל הקובץ צריך להיות שמור ב-OneDrive או ב-SharePoint. אין רישיון? עובדים באותם פרומפטים בצ\'אט.',
             gemini:'אין חלונית Gemini בגיליון? היא תלויה במנוי של הארגון. עובדים באותם פרומפטים בצ\'אט.',
@@ -346,15 +376,22 @@ function build(n,c,f){
     r.pit=['טעה בתאריכים','בלבל בין עמודות','קרא רק חלק מהקובץ','חישב לא נכון','המציא מספר','תא ריק נספר כאפס'];
   }
   if(n===4){
-    r.steps=['נכנסים ל-'+ext(NLM,'Gemini Notebook')+' (לשעבר NotebookLM), בחינם עם חשבון Google.','יוצרים מחברת ומעלים שניים או שלושה קבצים.','שואלים שאלה אחת. כל משפט בתשובה מפנה למקור.','ב-Studio יוצרים תוצר ויזואלי אחד.'];
-    r.note='קובץ Excel לא עולה? פותחים אותו ב-Google Sheets, ומוסיפים אותו כמקור מ-Google Drive.';
-    r.task='<p>מעלים את הקובץ שלכם ועוד קובץ או שניים: קובץ תרגול נוסף, מאגר פתוח של באר שבע, או מסמך רקע. שואלים שאלה אחת, ויוצרים תוצר ויזואלי אחד.</p>';
-    r.prompts=[['מגמות','מה שלוש המגמות הבולטות בקבצים? ציין מקור לכל אחת'],
+    var base4=[['מגמות','מה שלוש המגמות הבולטות בקבצים? ציין מקור לכל אחת'],
       ['השוואה','השווה בין השנים בטבלה'],
-      ['מה חסר','אילו נתונים חסרים כדי לענות על השאלה?'],
-      ['Studio','צור אינפוגרפיקה בעברית לתושבים'],
-      ['Studio','צור מפת חשיבה של הנושאים']];
-    r.check='<p>תשובה אחת עם הפניה למקור, ותוצר אחד מ-Studio.</p>';
+      ['מה חסר','אילו נתונים חסרים כדי לענות על השאלה?']];
+    if(tid==='gemini'){
+      r.steps=['נכנסים ל-'+ext(NLM,'NotebookLM')+', בחינם עם חשבון Google.','יוצרים מחברת ומעלים שניים או שלושה קבצים.','שואלים שאלה אחת. כל משפט בתשובה מפנה למקור.','ב-Studio יוצרים תוצר ויזואלי אחד.'];
+      r.note='קובץ Excel לא עולה? פותחים אותו ב-Google Sheets, ומוסיפים אותו כמקור מ-Google Drive.';
+      r.task='<p>מעלים את הקובץ שלכם ועוד קובץ או שניים: קובץ תרגול נוסף, מאגר מידע פתוח, או מסמך רקע. שואלים שאלה אחת, ויוצרים תוצר ויזואלי אחד.</p>';
+      r.prompts=base4.concat([['Studio','צור אינפוגרפיקה בעברית לתושבים'],['Studio','צור מפת חשיבה של הנושאים']]);
+      r.check='<p>תשובה אחת עם הפניה למקור, ותוצר אחד מ-Studio.</p>';
+    } else {
+      r.steps=['פותחים את '+ext(tu,tn)+' ומצרפים לשיחה שניים או שלושה קבצים.','שואלים שאלה אחת, ומבקשים לציין לכל טענה מאיזה קובץ היא.','בודקים משפט אחד מהתשובה מול הקובץ עצמו.','מבקשים תוצר אחד: סיכום לתושבים או טבלת השוואה.'];
+      r.note='בצ\'אט ההפניה למקור לא תמיד מדויקת. כל מספר בודקים בקובץ עצמו. קובץ מהעבודה מצרפים רק אחרי <a class="ln" href="../anonymize/">התממה</a>.';
+      r.task='<p>מצרפים את הקובץ שלכם ועוד קובץ או שניים: קובץ תרגול נוסף, מאגר מידע פתוח, או מסמך רקע. שואלים שאלה אחת, ומבקשים תוצר אחד.</p>';
+      r.prompts=base4.concat([['תוצר','כתוב סיכום של עמוד אחד לתושבים, בעברית, עם שלושה מספרים בולטים ומקור לכל אחד'],['תוצר','בנה טבלה שמשווה בין הקבצים: מה יש בכל אחד ומה חסר']]);
+      r.check='<p>תשובה אחת עם מקור שבדקתם, ותוצר אחד.</p>';
+    }
   }
   return r;
 }
@@ -362,15 +399,15 @@ function build(n,c,f){
 function round(){
   var c=choice(), f=F[c.file], n=ROUND, R=ROUNDS[n], r=build(n,c,f), li=LEVELS.map(function(l){return l[0];}).indexOf(c.level);
   var own=c.src!=='practice';
-  var h=stepper('r'+n)+'<div class="mine lv-'+c.level+'"><span class="f">'+(own?(c.src==='own'?'קובץ שלי מהעבודה':'נתונים פתוחים של באר שבע'):'קובץ '+f.n+': '+esc(f.short))+'</span>'+(r.lv?'<span class="lvtag">רמה '+label(LEVELS,c.level)+'</span>':'')+'<a class="ln" href="../file/">החלפת קובץ'+(r.lv?' או רמה':'')+'</a></div>';
+  var h=stepper('r'+n)+'<div class="mine lv-'+c.level+'"><span class="f">'+(own?(c.src==='own'?'קובץ שלי מהעבודה':'נתונים פתוחים'):'קובץ '+f.n+': '+esc(f.short))+'</span>'+(r.lv?'<span class="lvtag">רמה '+label(LEVELS,c.level)+'</span>':'')+'<a class="ln" href="../file/">החלפת קובץ'+(r.lv?' או רמה':'')+'</a></div>';
   h+='<div class="rhead"><p>'+R.s+'</p><p class="rmeta"><span>'+R.min+' דקות</span><span>'+R.tool.split(' · ').map(function(x){ return '<bdi>'+x+'</bdi>'; }).join(' · ')+'</span></p></div>';
   if(own&&n!==4) h+='<section class="box tip"><p><b>אתם עובדים על קובץ משלכם.</b> במקום שמסומן בסוגריים מרובעים, כותבים את שמות העמודות שלכם.</p></section>';
   h+='<section class="box task lv-'+c.level+'"><h2>המשימה'+(r.lv?' <span class="lvtag">רמה '+label(LEVELS,c.level)+'</span>':'')+'</h2>'+r.task+
      (r.lv?'<div class="shift"><button type="button" id="easier"'+(li===0?' disabled':'')+'>קשה לי: רמה אחת למטה</button><button type="button" id="harder"'+(li===2?' disabled':'')+'>קל לי: רמה אחת למעלה</button></div>':'')+'</section>';
-  h+='<section class="box"><h2>השלבים'+(r.tools?': '+esc(label(T3,c.tool==='copilot'||c.tool==='gemini'?c.tool:'chat')):'')+'</h2><ol>'+r.steps.map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ol><p class="out">'+r.note+'</p>'+
-     (r.tools?'<details class="hint alt"'+(c.tool==='copilot'||c.tool==='gemini'||c.tool==='chat'?'':' open')+'><summary>באיזה כלי אתם עובדים?</summary><div class="in"><label for="sTool" class="out">השלבים יותאמו לכלי שתבחרו:</label> <select id="sTool">'+T3.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===c.tool?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></div></details>':'')+'</section>';
+  h+='<section class="box"><h2>השלבים'+(r.tools?': '+esc(label(T3,t3(c.tool))):'')+'</h2><ol>'+r.steps.map(function(s){ return '<li>'+s+'</li>'; }).join('')+'</ol><p class="out">'+r.note+'</p>'+
+     (r.tools?'<details class="hint alt"><summary>באיזה כלי אתם עובדים?</summary><div class="in"><label for="sTool" class="out">השלבים יותאמו לכלי שתבחרו:</label> <select id="sTool">'+T3.map(function(o){ return '<option value="'+o[0]+'"'+(o[0]===t3(c.tool)?' selected':'')+'>'+esc(o[1])+'</option>'; }).join('')+'</select></div></details>':'')+'</section>';
   h+='<section class="box"><h2>פרומפטים להעתקה</h2>'+plist(r.prompts)+'</section>';
-  if(r.more) h+='<section class="box"><h2>זמן יצירה: אתר או דשבורד</h2><p class="out">מעלים קובץ, בוחרים Canvas, ומדביקים אחד מהפרומפטים.</p>'+r.more.map(function(p){ return prompt(p[0],p[1]); }).join('')+'</section>';
+  if(r.more) h+='<section class="box"><h2>זמן יצירה: אתר או דשבורד</h2><p class="out">'+(gem()?'מעלים קובץ, בוחרים Canvas, ומדביקים אחד מהפרומפטים.':'מצרפים קובץ לשיחה ב-'+esc(TL().name)+', ומדביקים אחד מהפרומפטים.')+'</p>'+r.more.map(function(p){ return prompt(p[0],p[1]); }).join('')+'</section>';
   if(r.pit) h+='<section class="box"><h2>תקלות שקורות, ואיך תופסים אותן</h2><ul class="pit">'+r.pit.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul><p>שואלים: "הראה לי איך חישבת", ובודקים מול הגיליון.</p></section>';
   if(r.tip) h+='<section class="box tip">'+r.tip+'</section>';
   if(r.sol) h+='<details class="hint sol"><summary>פתרון: מה אמור לצאת בקובץ התרגול</summary><div class="in">'+r.sol+'</div></details>';
@@ -391,18 +428,28 @@ function round(){
 
 /* ---------- open data (deck: div-e, e-list) ---------- */
 function openPage(){
-  var S=[['data.gov.il','המאגר הממשלתי הפתוח. כאן המאגרים של עיריית באר שבע.',OPEN],
+  var S=[['data.gov.il','המאגר הממשלתי הפתוח. מחפשים בו את שם הרשות שלכם.',OPENALL],
+    ['דוגמה: באר שבע ב-data.gov.il','המאגרים שעיריית באר שבע פרסמה. כך נראית רשות שמפרסמת הרבה.',OPEN],
     ['הלמ"ס','מפקד האוכלוסין ונתוני רשויות','https://www.cbs.gov.il/'],
     ['GovMap','מפות ושכבות מידע: מחפשים כתובת, גוש וחלקה, ומוסיפים שכבות.','https://www.govmap.gov.il/'],
     ['שקיפות בחינוך','נתוני מוסדות חינוך: הישגים, נשירה, אקלים ותקציב.','https://shkifut.education.gov.il/home'],
     ['נתונים מוניציפליים','דמוגרפיה והשוואה בין רשויות.','https://municipal-data.org/demographics'],
-    ['אתר העירייה','באר שבע במספרים: הדשבורד הדמוגרפי.','https://www.beer-sheva.muni.il/City/OnTheCity/b7numbers/Documents/demographic-dash.html']];
+    ['דוגמה: באר שבע במספרים','דשבורד דמוגרפי באתר העירייה. בדקו אם באתר הרשות שלכם יש עמוד דומה.','https://www.beer-sheva.muni.il/City/OnTheCity/b7numbers/Documents/demographic-dash.html']];
   var h=stepper('open')+'<div class="rhead"><p>איפה מוצאים נתונים, גם בלי לבקש מאף אחד. מידע פתוח לא צריך התממה.</p></div>';
   h+='<ul class="srcl">'+S.map(function(s){ return '<li><a href="'+s[2]+'" target="_blank" rel="noopener"><strong>'+esc(s[0])+' ↗</strong><span>'+esc(s[1])+'</span></a></li>'; }).join('')+'</ul>';
   h+='<p class="out pad">עוד מקורות, לפי נושא: <a class="ln" href="../../data/sources/">כלי מיפוי מקורות המידע</a></p>';
   document.getElementById('app').innerHTML=h;
 }
 
+/* round 3: "gapp" means the participant never chose; start from the profile's tool */
+function t3(t){ if(t==='copilot'||t==='gemini'||t==='chat') return t; return RPX.get().tool==='copilot-paid'?'copilot':'chat'; }
+/* the profile changed (bar at the top): titles and steps follow. The section page keeps what was typed, so only its stage names change. */
+RPX.onChange(function(){
+  toolTitles();
+  if(ROUND){ var y=window.scrollY; round(); window.scrollTo(0,y); }
+  else if(PAGE==='prompts') promptsPage();
+  else [].forEach.call(document.querySelectorAll('.stages a span'),function(s,i){ s.textContent=STAGES[i].t; });
+});
 var APPEL=document.getElementById('app'); if(APPEL){ APPEL.classList.add('first'); setTimeout(function(){ APPEL.classList.remove('first'); },1100); }
 if(ROUND) round();
 else if(PAGE==='id') home();

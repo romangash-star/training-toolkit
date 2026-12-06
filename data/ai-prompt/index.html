@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מתייעצים עם ה-AI — קבלת החלטות מבוססת נתונים</title>
+<meta name="description" content="פרומפט מוכן מהאתגר שכתבתם: ה-AI שואל שאלה אחת בכל פעם עד שהאתגר ומקור הנתונים ברורים.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -74,24 +75,26 @@
   .pastehint kbd{font:700 12.5px var(--font-sans,Arial);background:#fffdf8;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
   .toast{max-width:90vw}
   .pullrow{margin:0 0 16px}.pullrow .btn{width:100%;font-size:15px;padding:12px 16px}
+  .guard{background:#FFF6E9;border:1px solid #F0D9AE;color:#7A4A1E;border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px}.guard b{color:#8a3f1e}
 </style>
 <style>.kicker{font-size:14px;font-weight:700;letter-spacing:.2px;margin:0 0 6px}.nextcta{display:flex;margin:22px auto 0;max-width:440px;padding:15px 22px;font-size:17px}.nexthint{text-align:center;font-size:13.5px;color:var(--ink-soft);margin-top:6px}</style>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=43">
+<script src="../../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
-    <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L18 8l-3.2 3 .9 4.4L12 13.6 8.3 15.4l.9-4.4L6 8l4.4-.8L12 3Z" fill="#B4502F"/><circle cx="18.5" cy="17.5" r="3" fill="#D99A2B"/></svg>בונה הפרומפט</div>
+    <div class="brand"><svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L18 8l-3.2 3 .9 4.4L12 13.6 8.3 15.4l.9-4.4L6 8l4.4-.8L12 3Z" fill="#B4502F"/><circle cx="18.5" cy="17.5" r="3" fill="#D99A2B"/></svg>מתייעצים עם ה-AI</div>
         <a class='hublink' href='../'>‹ כל הכלים</a>
   </header>
 
   <main class="wrap">
     <div class="head">
       <div class="kicker" style="color:#6A4C93;text-align:center">יום 1 · שלב 4 מתוך 5</div>
-      <h1>מתייעצים עם ה-AI על האתגר משולחן העבודה <small class="dbn">(מבוסס נתונים)</small></h1>
-      <p>לא חובה למלא. ה-AI ישאל אתכם שאלות עד שהאתגר ברור.</p>
+      <h1>מתייעצים עם ה-AI</h1>
+      <p>על האתגר משולחן העבודה <small class="dbn">(מבוסס נתונים)</small>. לא חובה למלא. ה-AI ישאל אתכם שאלות עד שהאתגר ברור.</p>
     </div>
 
     <div class="grid">
@@ -111,13 +114,13 @@
         <div class="panel">
           <h3>הפרומפט</h3>
           <div class="pv-actions">
-            <button class="btn btn-brand" onclick="App.toGemini()">העתק ופתח Gemini</button>
-            <button class="btn btn-cop" onclick="App.toCopilot()">העתק ופתח Copilot</button>
-            <button class="btn btn-ghost" onclick="App.copy()">העתקה</button>
+            <button class="btn btn-brand" data-tool-open="העתקה ופתיחה ב-{tool}" onclick="App.toTool()">העתקה ופתיחה ב-Copilot Chat</button>
+            <button class="btn btn-ghost" onclick="App.copy()">העתקה בלבד</button>
             
           </div>
           <div class="pastehint">בחלון שנפתח: <kbd>Ctrl</kbd>+<kbd>V</kbd> ושליחה.</div>
           <div class="prompt-box" id="preview"></div>
+          <div class="guard"><b>שני כללי ברזל:</b> ה-AI יכול להמציא מספר או מקור, ולכן בודקים כל עובדה מול המקור. ולא מזינים מידע מזהה של תושבים (שמות, ת״ז, כתובות): מכלילים או מתממים קודם.</div>
         </div>
       </div>
     </div>
@@ -185,13 +188,13 @@ const App=(()=>{
     '- אחרי כל תשובה שלי כתוב שורה אחת: "הנוסח עכשיו: …", ואז את השאלה הבאה.',
     '',
     'מה לברר, לפי הסדר:',
-    '1. ההחלטה: מי יחליט על סמך התשובה, ואיזו החלטה (למשל לתעדף שכונה, לשנות תהליך, לתקצב).',
+    '1. ההחלטה: מי יחליט על סמך התשובה, ואיזו החלטה (למשל לתעדף {unit}, לשנות תהליך, לתקצב).',
     '2. הגבולות: מה בדיוק סופרים או משווים, באיזו תקופה ובאיזה אזור.',
     '3. מקור הנתונים, החלק החשוב ביותר. ברר בקצרה:',
     '   א. באיזו מערכת או קובץ זה נמצא (למשל מוקד 106, ארנונה, רישוי עסקים, GIS, מערכת חינוך או רווחה, אקסל באגף, אתר ציבורי).',
     '   ב. אפשר לייצא לאקסל, או רק לראות במסך?',
     '   ג. כמה זמן אחורה יש נתונים?',
-    '   ד. יש בו השדות שהשאלה צריכה (תאריך, שכונה או מיקום, סוג או קטגוריה, סטטוס, זמן טיפול)?',
+    '   ד. יש בו השדות שהשאלה צריכה (תאריך, {unit} או מיקום, סוג או קטגוריה, סטטוס, זמן טיפול)?',
     '   ה. אצל מי הוא, ואני יכול לקבל אותו בעצמי?',
     '   ו. יש בו פרטים מזהים של תושבים? אם כן, הזכר לי להתמם לפני שמעלים לכלי AI.',
     '4. אם האתגר רחב מדי, יש בו פתרון מוכן, או שאין נתונים שיכולים לענות עליו, אמור לי את זה ישירות והצע כיוון מצומצם יותר שיש לו נתונים.',
@@ -220,22 +223,27 @@ const App=(()=>{
     if(bg) parts.push(bg);
     parts.push('האתגר משולחן העבודה שלי:\n"'+(data.challenge.trim()||'עוד לא ניסחתי. עזור לי לנסח אותו מהבעיה.')+'"');
     parts.push('הנתונים שאני חושב להתבסס עליהם:\n'+(data.data.trim()||'עוד לא בדקתי. עזור לי לברר.'));
-    parts.push(TASK, END);
+    parts.push(tpl(TASK), END);
     return parts.join('\n\n');
   }
   function preview(){ document.getElementById('preview').innerHTML=esc(build()); }
   function openWith(url,name){ copy('הועתק ✓ ב-'+name+': Ctrl+V ושליחה'); window.open(url,'_blank','noopener'); }
   function toGemini(){ openWith('https://gemini.google.com/app','Gemini'); }
-  function toCopilot(){ openWith('https://m365.cloud.microsoft/chat','Copilot'); }
+  function toCopilot(){ openWith('https://m365copilot.com','Copilot'); }
+  /* the AI tool chosen in the site profile (assets/profile.js) */
+  function toTool(){ const t=window.RP?RP.tool():{name:'Copilot Chat',url:'https://m365copilot.com'}; openWith(t.url,t.name); }
+  /* {auth-the}, {unit}… in the examples follow the kind of authority chosen in the profile */
+  function tpl(s){ return String(s).replace(/\{(auth|auth-the|unit|units|name)\}/g,(m,k)=>window.RP?RP.term(k):({auth:'רשות','auth-the':'הרשות',unit:'שכונה',units:'שכונות',name:'הרשות'})[k]); }
   function copy(msg){ const t=build(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(typeof msg==='string'?msg:'הפרומפט הועתק ✓')).catch(()=>prompt('העתיקו ידנית:',t)); }
 
   let recog=null;
   function dictate(el,btn){const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){toast('הכתבה קולית נתמכת ב‑Chrome / Edge');return;} if(recog){recog.stop();return;} recog=new SR(); recog.lang='he-IL'; recog.interimResults=true; recog.continuous=false; const base=(el.value||'').trim(); btn.classList.add('rec'); recog.onresult=(e)=>{let f='',i='';for(let k=0;k<e.results.length;k++){const r=e.results[k]; if(r.isFinal)f+=r[0].transcript; else i+=r[0].transcript;} el.value=(base?base+' ':'')+(f+i).trim(); el.dispatchEvent(new Event('input',{bubbles:true}));}; recog.onend=()=>{btn.classList.remove('rec');recog=null;el.focus();}; recog.onerror=()=>{btn.classList.remove('rec');recog=null;}; try{recog.start();toast('מקשיב… דברו בעברית');}catch(e){btn.classList.remove('rec');recog=null;} }
 
   let tt; function toast(m){const el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2400);}
-  return {init,copy,toGemini,toCopilot,pull};
+  return {init,copy,toGemini,toCopilot,toTool,pull,preview};
 })();
 window.App=App; App.init();
+if(window.RP) RP.onChange(()=>App.preview());
 </script>
 <script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>

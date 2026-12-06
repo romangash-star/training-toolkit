@@ -41,7 +41,7 @@
   @media (max-width:640px){body.hubd #day1 .cards{grid-template-columns:1fr}}
   /* "who are you": one slim row instead of a big form */
   body.hubd .idcard{max-width:none;padding:12px 16px;box-shadow:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:var(--radius-md)}
-  body.hubd .idcard h3{font-size:16px;white-space:nowrap}
+  body.hubd .idcard h3,body.hubd .idcard .idh{font-size:16px;white-space:nowrap;margin:0}
   body.hubd .idcard .fields{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;min-width:0}
   body.hubd .idcard input{padding:8px 11px;font-size:14.5px}
   body.hubd .idcard input.full{grid-column:auto}
@@ -53,6 +53,7 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=43">
+<script src="../assets/profile.js?v=44"></script>
 </head>
 <body class="hubd">
   <header class="hero">
@@ -64,6 +65,7 @@
   <main>
     <div class="wrap">
       <div id="idZone"></div>
+      <section data-rp-picker></section>
 
       <section class="day" id="day1">
         <div class="day-h"><h2>יום הכשרה 1</h2></div>
@@ -99,13 +101,14 @@
             <span class="go">פתיחה ←</span>
           </a>
         </div>
+        <a class="practice" href="security/"><span class="pt">הנחיות בטיחות לעבודה עם AI</span><span class="pd">מה מותר להעלות, מה אסור, ואיך מתממים</span><span class="pg">להנחיות ←</span></a>
       </section>
 
       <section class="day" id="day2">
         <div class="day-h"><h2>יום הכשרה 2</h2></div>
         <div class="pair">
-          <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם יישובי עמק יזרעאל</span><span class="pg">לקבצים ←</span></a>
-          <a class="practice" href="council-files/"><span class="pt">קבצים מאתר המועצה</span><span class="pd">נתונים ומסמכים אמיתיים, מידע פתוח</span><span class="pg">לקבצים ←</span></a>
+          <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם <span data-p="units">שכונות</span>, לפי סוג הרשות</span><span class="pg">לקבצים ←</span></a>
+          <a class="practice" href="council-files/"><span class="pt">דוגמה: קבצים מאתר מועצה</span><span class="pd">מידע פתוח אמיתי של מועצה אזורית עמק יזרעאל</span><span class="pg">לקבצים ←</span></a>
         </div>
         <div class="cards c2">
           <a class="cardlink" href="excel-prompts/">
@@ -125,7 +128,6 @@
 
       <section class="day" id="day3">
         <div class="day-h"><h2>יום הכשרה 3</h2></div>
-        <a class="practice" href="upload/"><span class="pt">מעלים את המצגת</span><span class="pd">גוררים את המצגת מהמחשב, והיא נשלחת לרומן</span><span class="pg">להעלאה ←</span></a>
         <div class="cards c2">
           <a class="cardlink" href="prototype/">
             <span class="n">1</span>
@@ -136,10 +138,11 @@
           <a class="cardlink" href="pitch/">
             <span class="n">2</span>
             <h2>בונים מצגת לפתרון</h2>
-            <p>פרומפט שבונה את המצגת ב-PowerPoint, Gemini, Gamma או NotebookLM.</p>
+            <p>פרומפט שבונה את טיוטת המצגת ב-<span data-p="tool">Copilot Chat</span>.</p>
             <span class="go">פתיחה ←</span>
           </a>
         </div>
+        <a class="practice" href="upload/"><span class="pt">מעלים את המצגת</span><span class="pd">בסוף היום: גוררים את המצגת מהמחשב, והיא נשלחת לרומן</span><span class="pg">להעלאה ←</span></a>
       </section>
       <div class="wipe">
         <button type="button" id="wipeAll">מחיקת כל מה שמילאתי במחשב הזה</button>
@@ -161,12 +164,12 @@
       return;
     }
     zone.innerHTML='<div class="idcard">'+
-      '<h3>מי אתם? <button type="button" class="help" aria-label="הסבר" data-help="השם ושם הרשות יופיעו על המסמכים והתמונות שתייצאו, כדי שיהיה ברור מי הגיש. <b>הפרטים נשמרים רק במחשב שלכם</b> ולא נשלחים לשום מקום.">?</button></h3>'+
+      '<h2 class="idh">מי אתם? <button type="button" class="help" aria-label="הסבר" data-help="השם ושם הרשות יופיעו על המסמכים והתמונות שתייצאו, כדי שיהיה ברור מי הגיש. <b>הפרטים נשמרים רק במחשב שלכם</b> ולא נשלחים לשום מקום.">?</button></h2>'+
       '<div class="fields">'+
-        '<input class="full" id="idName" placeholder="שם מלא" value="'+esc(d.name||'')+'">'+
-        '<input class="full" id="idOrg" placeholder="שם הרשות (עירייה / מועצה)" value="'+esc(d.org||'')+'">'+
-        '<input id="idDept" placeholder="אגף / מחלקה" value="'+esc(d.dept||'')+'">'+
-        '<input id="idRole" placeholder="תפקיד" value="'+esc(d.role||'')+'">'+
+        '<input class="full" id="idName" placeholder="שם מלא" aria-label="שם מלא" value="'+esc(d.name||'')+'">'+
+        '<input class="full" id="idOrg" placeholder="שם הרשות (עירייה / מועצה)" aria-label="שם הרשות" value="'+esc(d.org||'')+'">'+
+        '<input id="idDept" placeholder="אגף / מחלקה" aria-label="אגף או מחלקה" value="'+esc(d.dept||'')+'">'+
+        '<input id="idRole" placeholder="תפקיד" aria-label="תפקיד" value="'+esc(d.role||'')+'">'+
       '</div>'+
       '<button class="save" id="idSave">שמירה ←</button>'+
     '</div>';
@@ -185,7 +188,7 @@
   document.getElementById('wipeAll').onclick=function(){
     if(!confirm('למחוק מהמחשב הזה את כל מה שמילאתם בכלים של ההכשרה, כולל השם והרשות? אי אפשר לשחזר.')) return;
     try{
-      Object.keys(localStorage).filter(function(k){ return /^dd_/.test(k)||k==='toolkit_identity'||k==='site_progress'; })
+      Object.keys(localStorage).filter(function(k){ return /^dd_/.test(k)||k==='toolkit_identity'||k==='site_progress'||k==='romanai_profile'; })
         .forEach(function(k){ localStorage.removeItem(k); });
     }catch(e){}
     location.reload();
