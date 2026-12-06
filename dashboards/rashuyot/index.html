@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
-<script src="../../data/assets/xlsx.full.min.js"></script>
 
 <style>
 :root{
@@ -453,9 +452,9 @@ footer li{margin-bottom:5px}
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=43">
+<link rel="stylesheet" href="../../assets/site.css?v=44">
 </head>
-<body><a href="../../new/#works" style="display:block;background:#1f5f5b;color:#fffdf8;font:700 14px Arial,sans-serif;padding:6px 16px;text-decoration:none;direction:rtl">→ חזרה ל-RomanAI</a>
+<body data-rp-off>
 <header class="top">
   <div class="top-in">
     <div class="brand"><h1>מצפה הרשויות</h1><div class="sub" id="brandsub"></div></div>
@@ -2426,9 +2425,18 @@ function blobDownload(filename,buf){
   setTimeout(()=>URL.revokeObjectURL(url),4000);
 }
 
+/* the Excel library (~950KB) is needed only for export: it loads on the first export click */
+function loadXLSX(){
+  if(typeof XLSX!=='undefined') return Promise.resolve();
+  return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='../../data/assets/xlsx.full.min.js'; s.onload=ok; s.onerror=no; document.head.appendChild(s); });
+}
 async function saveSheet(filename,sheets,btn){
-  if(typeof XLSX==='undefined'){ btn.textContent='ספריית האקסל לא נטענה'; return; }
   if(inArtifact&&!dl) return;
+  if(typeof XLSX==='undefined'){
+    const label0=btn.innerHTML; btn.disabled=true; btn.textContent='מכין את הקובץ…';
+    try{ await loadXLSX(); }catch(e){ btn.disabled=false; btn.textContent='ספריית האקסל לא נטענה'; return; }
+    btn.disabled=false; btn.innerHTML=label0;
+  }
   const label=btn.innerHTML;
   btn.disabled=true; btn.textContent='מכין את הקובץ…';
   try{
@@ -2543,6 +2551,6 @@ renderAll();
 // אחרי שהגופנים נטענו, כדי שהמדידה תשקף את רוחב הלשוניות האמיתי
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(revealActiveTab);
 </script>
-<script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../;מאיצים דיגיטליים|../maazim/'></script>
+<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;מאיצים דיגיטליים|../../maazim/'></script>
 </body>
 </html>

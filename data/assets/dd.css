@@ -9,7 +9,7 @@ h1,h2,h3,h4{font-weight:700;line-height:1.15;margin:0} a{color:var(--brand-deep)
 header.bar{display:flex;align-items:center;gap:16px;padding:12px 22px;background:rgba(250,245,236,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
 .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.4px}
 .brand .mark{width:28px;height:28px;flex:0 0 auto}
-.daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--core-1);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--core-1);padding:3px 10px;border-radius:8px;white-space:nowrap}
 .hublink{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:#FFFDF8;padding:8px 14px;border-radius:10px;white-space:nowrap}
 .hublink:hover{color:var(--ink);border-color:#CBBDA6}
 
@@ -21,7 +21,7 @@ header.bar{display:flex;align-items:center;gap:16px;padding:12px 22px;background
 
 .wrap{flex:1;width:100%;max-width:860px;margin:0 auto;padding:24px 20px 56px}
 .head{text-align:center;margin-bottom:20px}
-.head .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:999px}
+.head .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:8px}
 .head h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1.2px;margin-top:8px}
 .head p{color:var(--ink-soft);max-width:620px;margin:10px auto 0;font-size:15px}
 
@@ -80,7 +80,7 @@ textarea:focus,input.txt:focus,select.txt:focus{outline:none;border-color:var(--
 .tbl .score{font-weight:700;font-size:16px;text-align:center}
 .tbl tr.best td{background:#EFF8F3}
 .scroll-x{overflow-x:auto}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:8px;padding:3px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft)}
 .pill.g{background:#E7F4EC;border-color:#BFE0CE;color:#1e5e45}
 .pill.y{background:#FCF3E1;border-color:#EBD3A0;color:#7a5410}
 .pill.r{background:#FBE9E6;border-color:#EFC4BD;color:#7d2a20}

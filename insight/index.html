@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>חילוץ תובנה — מאיצים דיגיטליים</title>
+<meta name="description" content="מנסחים תובנה אחת מהנתונים, ומעבירים אותה חמש בדיקות לפני שסומכים עליה.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -15,7 +16,7 @@
   header.bar{display:flex;align-items:center;gap:16px;padding:12px 22px;background:rgba(250,245,236,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
   .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:19px;letter-spacing:-.4px}
   .brand .mark{width:28px;height:28px}
-  .daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--core-1);padding:3px 10px;border-radius:999px}
+  .daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--core-1);padding:3px 10px;border-radius:8px}
   .hublink{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:#FFFDF8;padding:8px 14px;border-radius:10px}
   .hublink:hover{color:var(--ink);border-color:#CBBDA6}
   .btn{padding:10px 16px;border-radius:11px;font-weight:700;font-size:14px;transition:.15s;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px}
@@ -24,7 +25,7 @@
   .btn-dark{background:var(--ink);color:#FFFDF8}.btn-dark:hover{background:#1C1512}
   .wrap{flex:1;width:100%;max-width:800px;margin:0 auto;padding:24px 20px 56px}
   .head{text-align:center;margin-bottom:20px}
-  .head .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:999px}
+  .head .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:8px}
   .head h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1.2px;margin-top:8px}
   .head p{color:var(--ink-soft);max-width:600px;margin:10px auto 0;font-size:15px}
   .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-sm);margin-bottom:16px}
@@ -81,7 +82,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=43">
+<link rel="stylesheet" href="../assets/site.css?v=44">
 </head>
 <body>
   <header class="bar">
@@ -132,7 +133,7 @@ const App=(()=>{
       <div class="panel">
         <div class="metarow"><input class="txt" id="mTitle" placeholder="נושא / שאלת המחקר" value="${attr(data.meta.title)}"><input class="txt" id="mTeam" placeholder="שם הצוות" value="${attr(data.meta.team)}"></div>
         <div class="field-label">הממצא מהנתונים <span class="t">מה הנתונים מראים</span></div>
-        <div class="in-wrap"><textarea id="finding" placeholder="לדוגמה: ירידה של 40% בפעילות ערב ברחוב המסחר לעומת אשתקד.">${esc(data.finding)}</textarea>${micBtn('finding')}</div>
+        <div class="in-wrap"><textarea id="finding" placeholder="לדוגמה: ירידה של [מספר] בפעילות ערב ברחוב המסחר לעומת אשתקד.">${esc(data.finding)}</textarea>${micBtn('finding')}</div>
         <div class="field-label" style="margin-top:16px">התובנה <span class="t">משפט אחד + מספר אחד</span></div>
         <div class="in-wrap"><textarea id="insight" class="insight-in" placeholder="לדוגמה: כל עסק שני במרכז סוגר מוקדם — ואיתו נעלמת פעילות הערב.">${esc(data.insight)}</textarea>${micBtn('insight')}</div>
         <div class="hint">תובנה חזקה אפשר לנסח במשפט אחד עם מספר אחד.</div>
@@ -231,6 +232,6 @@ const App=(()=>{
 })();
 window.App=App; App.init();
 </script>
-<script src="../assets/site.js?v=43" data-crumbs='כל ההכשרות|../;מאיצים דיגיטליים|../maazim/'></script>
+<script src="../assets/site.js?v=44" data-crumbs='כל ההכשרות|../;x|auto'></script>
 </body>
 </html>

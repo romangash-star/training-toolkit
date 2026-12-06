@@ -6,9 +6,10 @@
 <!-- The browser itself blocks this page from sending data anywhere: no fetch, XHR, WebSocket or form posts. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'">
 <title>התממת קובץ לפני AI</title>
+<meta name="description" content="כלי התממה: מסירים שמות, ת״ז, טלפונים וכתובות מקובץ אקסל לפני AI. הקובץ מעובד בדפדפן ולא יוצא מהמחשב.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/dd.css?v=43">
+<link rel="stylesheet" href="../assets/dd.css?v=44">
 <script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" embed";</script>
 <style>
 html.embed header.bar,html.embed .head,html.embed .brandfoot,html.embed footer.credit,html.embed .topbar,html.embed nav.trail,html.embed nav.wayfind,html.embed .toast:empty{display:none!important}
@@ -26,7 +27,7 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .trust summary::-webkit-details-marker{display:none}
   .trust ul{margin:10px 0 2px;padding-inline-start:20px;font-size:14.5px;line-height:1.7}
   .trust summary .btn{text-decoration:none}
-  .net{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap;background:#fffdf8;color:var(--ink)}
+  .net{display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap;background:#fffdf8;color:var(--ink)}
   .net .dot{width:9px;height:9px;border-radius:50%;background:var(--amber,#d99a2b)}
   .net.off{background:#2e7d4f;color:#fff}.net.off .dot{background:#bff0d2}
   /* sections flow as one page, separated by space rather than heavy boxes */
@@ -45,14 +46,14 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   .fileinfo{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
   .fileinfo .ok{color:#2e7d4f;font-weight:700}
   .sheets{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-  .sheets button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+  .sheets button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-weight:700;font-size:14px}
   .sheets button.on{background:var(--teal,#1f5f5b);border-color:var(--teal,#1f5f5b);color:#fff}
   /* tables: the column headings are what people need to read first */
   .pv{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
   .pv table{border-collapse:collapse;font-size:13.5px;min-width:100%}
   .pv th{background:#f3ebdd;text-align:right;padding:9px 11px;border-bottom:2px solid #e2d4bd;border-left:1px solid #e9dcc7;white-space:nowrap;vertical-align:bottom}
   .pv th .cn{display:block;font-size:14.5px;color:var(--ink)}
-  .pv th .tag{display:inline-block;margin-top:4px;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700}
+  .pv th .tag{display:inline-block;margin-top:4px;border-radius:8px;padding:1px 9px;font-size:11.5px;font-weight:700}
   .pv td{padding:7px 11px;border-bottom:1px solid #f0e7d8;border-left:1px solid #f4ede1;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pv td.chg{background:#fff4c4}
   .pv td.gone,.pv th.gone{color:#a3473b}
@@ -104,7 +105,7 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=43">
+<link rel="stylesheet" href="../../assets/site.css?v=44">
 </head>
 <body>
   <header class="bar">
@@ -184,9 +185,9 @@ html.embed main.wrap{padding-top:8px;margin-top:0}
   <footer class="credit"><span>נבנה ע"י רומן גרינשטיין</span></footer>
   <div class="toast" id="toast"></div>
 
-<script src="../assets/dd.js?v=43"></script>
+<script src="../assets/dd.js?v=44"></script>
 <script src="../assets/xlsx.full.min.js"></script>
-<script src="../assets/anon-engine.js?v=43"></script>
+<script src="../assets/anon-engine.js?v=44"></script>
 <script>
 const AN=(()=>{
   'use strict';
@@ -372,6 +373,6 @@ const AN=(()=>{
   return {sheet:i=>{ cur=i; render(); }, clear:()=>{ book=null; render(); window.scrollTo({top:0,behavior:'smooth'}); }, set:(i,a)=>{ book.sheets[cur].cols[i].action=a; renderCols(); renderAfter(); }, exportFile, exportKey, demo, _book:()=>book};
 })();
 </script>
-<script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

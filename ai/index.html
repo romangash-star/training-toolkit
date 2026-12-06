@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הכשרת בינה מלאכותית · ארגז הכלים</title>
+<meta name="description" content="הכשרת בינה מלאכותית לעובדי רשויות מקומיות: דף עבודה אישי לתפקיד ובונה פרומפט עם דוגמאות מהרשות.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -26,7 +27,7 @@
   .tool h2{font-size:23px;letter-spacing:-.4px}
   .tool .desc{font-size:14.5px;color:var(--ink-soft);margin-top:9px;flex:1}
   .feat{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-  .feat span{font-size:12px;font-weight:700;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+  .feat span{font-size:12px;font-weight:700;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
   .go{margin-top:18px;align-self:flex-start;padding:11px 22px;border-radius:11px;font-weight:700;font-size:14.5px;color:#FFFDF8;display:inline-flex;align-items:center;gap:8px;transition:.15s}
   .c-blue .go{background:var(--core-1)}.c-blue .go:hover{background:#174A47}
   .c-teal .go{background:var(--brand)}.c-teal .go:hover{background:var(--brand-deep)}
@@ -45,7 +46,7 @@
   .idcard input.full{grid-column:1 / -1}
   .idcard .save{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:none;cursor:pointer;font-family:inherit;font-weight:700;font-size:15px;color:#FFFDF8;background:linear-gradient(135deg,var(--brand),var(--brand-deep));box-shadow:0 4px 14px rgba(180,80,47,.28)}
   .idcard .save:hover{filter:brightness(1.05)}
-  .idbar{max-width:620px;margin:0 auto 22px;display:flex;align-items:center;gap:10px;justify-content:center;background:#FFFDF8;border:1px solid var(--line);border-radius:999px;padding:9px 18px;box-shadow:var(--shadow-sm);font-size:14px}
+  .idbar{max-width:620px;margin:0 auto 22px;display:flex;align-items:center;gap:10px;justify-content:center;background:#FFFDF8;border:1px solid var(--line);border-radius:8px;padding:9px 18px;box-shadow:var(--shadow-sm);font-size:14px}
   .idbar .who{font-weight:700}
   .idbar button{background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:var(--brand-deep);text-decoration:underline}
   @media (max-width:560px){.idcard .fields{grid-template-columns:1fr}}
@@ -53,7 +54,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=43">
+<link rel="stylesheet" href="../assets/site.css?v=44">
 <script src="../assets/profile.js?v=44"></script>
 </head>
 <body>
@@ -80,7 +81,7 @@
       </a>
       <a class='tool c-blue' href='../ai-prompt/'>
         <div class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.6 4.2L18 8l-3.2 3 .9 4.4L12 13.6 8.3 15.4l.9-4.4L6 8l4.4-.8L12 3Z" fill="#1F5F5B"/><circle cx="18.5" cy="17.5" r="3" fill="#D99A2B"/></svg></div>
-        <h2>בונה הפרומפט ל‑AI</h2>
+        <h2>הנוסחה לפרומפט טוב</h2>
         <p class="desc">מרכיבים פרומפט טוב לפי האנטומיה: תפקיד · הקשר · משימה · פורמט — עם דוגמאות מוכנות ותזכורות תיקוף ופרטיות.</p>
         <div class="feat"><span>4 חלקי פרומפט</span><span>דוגמאות</span><span>העתקה ל‑AI</span></div>
         <span class="go">פתיחה ←</span>
@@ -125,6 +126,6 @@
   render(false);
 })();
 </script>
-<script src="../assets/site.js?v=43" data-crumbs='כל ההכשרות|../'></script>
+<script src="../assets/site.js?v=44" data-crumbs='כל ההכשרות|../'></script>
 </body>
 </html>

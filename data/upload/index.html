@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="מעלים את מצגת הפתרון בסוף יום 3 של הכשרת קבלת החלטות מבוססת נתונים. המצגת נשלחת לרומן.">
 <title>מעלים את המצגת — קבלת החלטות מבוססת נתונים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
   h1,h2{font-weight:700;line-height:1.15;margin:0}
   header.bar{display:flex;align-items:center;gap:16px;padding:12px 22px;background:rgba(250,245,236,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
   .brand{font-weight:700;font-size:19px}
-  .daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--teal);padding:3px 10px;border-radius:999px}
+  .daytag{font-size:12px;font-weight:700;color:#FFFDF8;background:var(--teal);padding:3px 10px;border-radius:8px}
   .hublink{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);background:#FFFDF8;padding:8px 14px;border-radius:10px}
   .wrap{flex:1;width:100%;max-width:720px;margin:0 auto;padding:26px 20px 56px}
   h1{font-size:clamp(30px,5vw,42px);letter-spacing:-1px;text-align:center}
@@ -69,7 +70,7 @@
   .blocked a{color:var(--brand-deep);font-weight:700}
   .blocked .re{font-weight:700;font-size:14.5px;color:var(--teal);border:1.5px solid var(--teal);border-radius:10px;padding:6px 14px;background:#fff}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .hp{position:absolute;left:-9999px}
+  .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0;pointer-events:none}
   footer.credit{display:flex;align-items:center;justify-content:center;gap:11px;padding:12px 22px;font-size:13px;color:var(--ink-soft);border-top:1px solid var(--line)}
   footer.credit .credit-ava{width:34px;height:34px;border-radius:50%;object-fit:cover}
   footer.credit a{color:var(--brand-deep);font-weight:700;text-decoration:none}
@@ -79,7 +80,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=43">
+<link rel="stylesheet" href="../../assets/site.css?v=44">
 </head>
 <body>
   <header class="bar">
@@ -124,7 +125,7 @@
           <button type="button" class="x" id="cRemove">החלפה</button>
         </div>
 
-        <div class="privacy"><b>לפני ששולחים:</b> יש במצגת שמות של תושבים, טלפונים או ת"ז? מוחקים אותם קודם, או מעבירים את הנתונים דרך <a href="../anonymize/">התממה</a>.</div>
+        <div class="privacy"><b>לפני ששולחים:</b> יש במצגת שמות של תושבים, טלפונים או ת"ז? מוחקים אותם קודם, או מעבירים את הנתונים דרך <a href="../anonymize/">התממה</a>.<br>המצגת, השם, הרשות והמחלקה מגיעים לרומן. <a href="../../pratiyut/">פרטיות</a></div>
 
         <button type="button" class="send" id="send" disabled>שליחת המצגת</button>
         <div class="progress" id="progress"><div class="bar-o"><div class="bar-i" id="barI"></div></div><div class="pt" id="pText"></div></div>
@@ -255,6 +256,6 @@
   });
 })();
 </script>
-<script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

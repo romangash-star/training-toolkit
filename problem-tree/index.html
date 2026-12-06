@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>עץ הבעיה — כלי סדנה לרשויות מקומיות</title>
+<meta name="description" content="בונים עץ בעיה: הבעיה המרכזית, הסיבות שלה והתוצאות, צעד אחר צעד, ומייצאים כתמונה.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
@@ -46,7 +47,7 @@
   .brand{display:flex; align-items:center; gap:11px; font-weight:700; font-size:20px; letter-spacing:-.4px}
   .brand .mark{width:30px;height:30px;flex:0 0 30px}
   .steps{display:flex; gap:6px; margin-inline-start:auto; flex-wrap:wrap}
-  .step-pill{display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; font-size:13.5px; font-weight:700; color:var(--ink-soft); border:1px solid transparent; transition:.15s}
+  .step-pill{display:flex; align-items:center; gap:8px; padding:7px 14px; border-radius:8px; font-size:13.5px; font-weight:700; color:var(--ink-soft); border:1px solid transparent; transition:.15s}
   .step-pill .num{width:21px;height:21px;border-radius:50%; display:grid; place-items:center; font-size:12px; font-weight:700; background:#E3D8C6; color:var(--ink-soft)}
   .step-pill:hover{background:#FFFDF8}
   .step-pill.active{background:var(--brand); color:#FFFDF8; border-color:var(--brand); box-shadow:0 4px 14px rgba(180,80,47,.32); transform:scale(1.05)}
@@ -67,13 +68,13 @@
     background:radial-gradient(420px 220px at 50% 40%, rgba(180,80,47,.14), transparent 70%);
     animation:float 9s ease-in-out infinite;}
   @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(14px)}}
-  .welcome .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:999px; margin-bottom:14px}
+  .welcome .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:8px; margin-bottom:14px}
   .welcome h1{font-size:clamp(38px,6.4vw,64px); font-weight:700; letter-spacing:-1.5px}
   .welcome .lead{font-size:18px; color:var(--ink-soft); max-width:620px; margin:18px auto 0; line-height:1.65}
   .anatomy{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:44px 0 8px; text-align:right}
   .acard{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow-sm); transition:.2s}
   .acard:hover{transform:translateY(-3px); box-shadow:var(--shadow)}
-  .acard .tag{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:12px}
+  .acard .tag{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; padding:5px 12px; border-radius:8px; margin-bottom:12px}
   .acard.r .tag{background:var(--root-bg); color:var(--root)}
   .acard.t .tag{background:#E4EEF4; color:var(--core-1)}
   .acard.c .tag{background:var(--leaf-bg); color:var(--leaf)}
@@ -95,7 +96,7 @@
   .sb-seg.active .sb-num{background:var(--brand); color:#FFFDF8; transform:scale(1.22); box-shadow:0 0 0 5px rgba(180,80,47,.16)}
   .sb-seg.active .sb-lbl{color:var(--brand-deep)}
   .how{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:36px 0 30px; color:var(--ink-soft); font-size:14px}
-  .how span{background:#FFFDF8; border:1px solid var(--line); border-radius:999px; padding:8px 16px}
+  .how span{background:#FFFDF8; border:1px solid var(--line); border-radius:8px; padding:8px 16px}
   .how b{color:var(--brand-deep)}
   .start-row{display:flex; gap:12px; justify-content:center; align-items:flex-end; flex-wrap:wrap}
   .note{margin:32px auto 0; font-size:13.5px; color:var(--ink-soft); background:#FFFDF8; border:1px solid var(--line); border-inline-start:4px solid var(--root); border-radius:14px; padding:16px 20px; max-width:660px; text-align:right}
@@ -106,12 +107,12 @@
   .hero-copy{max-width:560px}
   /* start hint */
   .start-cta{display:flex; flex-direction:column; align-items:center; gap:9px}
-  .start-hint{display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--brand-deep); font-size:15px; background:#FFFDF8; border:1.5px solid var(--brand); padding:6px 15px; border-radius:999px; box-shadow:var(--shadow-sm); animation:bob 1.05s ease-in-out infinite}
+  .start-hint{display:inline-flex; align-items:center; gap:7px; font-weight:700; color:var(--brand-deep); font-size:15px; background:#FFFDF8; border:1.5px solid var(--brand); padding:6px 15px; border-radius:8px; box-shadow:var(--shadow-sm); animation:bob 1.05s ease-in-out infinite}
   .start-hint .arrow{font-size:18px; line-height:1}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
   /* recommended badge */
   .rec-badge{position:relative; overflow:visible}
-  .rec-badge::after{content:"מומלץ ★"; position:absolute; top:-12px; inset-inline-end:-6px; background:var(--root); color:#FFFDF8; font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; box-shadow:var(--shadow-sm); white-space:nowrap}
+  .rec-badge::after{content:"מומלץ ★"; position:absolute; top:-12px; inset-inline-end:-6px; background:var(--root); color:#FFFDF8; font-size:11px; font-weight:700; padding:2px 9px; border-radius:8px; box-shadow:var(--shadow-sm); white-space:nowrap}
   /* save reminder banner */
   .save-warn{display:flex; gap:9px; align-items:flex-start; background:#FFF6E9; border:1px solid #F0D9AE; color:#7A4A1E; border-radius:12px; padding:11px 13px; font-size:13px; font-weight:700; line-height:1.5; margin-bottom:16px}
   .save-warn .i{flex:0 0 auto; font-size:15px}
@@ -215,7 +216,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=43">
+<link rel="stylesheet" href="../assets/site.css?v=44">
 </head>
 <body>
 <div class="app">
@@ -235,7 +236,7 @@
       <div class="hero-copy">
         <div class="eyebrow">כלי סדנה · חשיבה עיצובית לרשויות מקומיות</div>
         <h1>בונים את עץ הבעיה</h1>
-        <p class="lead">לפני שקופצים לפתרונות — מפרקים את האתגר העירוני לגורמים שלו. הכלי מלווה אתכם צעד אחר צעד. אפשר להקליד — או פשוט להכתיב בקול.</p>
+        <p class="lead">לפני שקופצים לפתרונות — מפרקים את האתגר ברשות לגורמים שלו. הכלי מלווה אתכם צעד אחר צעד. אפשר להקליד — או פשוט להכתיב בקול.</p>
       </div>
     </div>
 
@@ -288,7 +289,7 @@
         <div class="start-hint">כאן מתחילים <span class="arrow">↓</span></div>
         <button class="btn btn-brand" onclick="App.start(true)">התחילו עץ חדש</button>
       </div>
-      <button class="btn btn-ghost rec-badge" onclick="App.loadExample()">ראו דוגמה עירונית</button>
+      <button class="btn btn-ghost rec-badge" onclick="App.loadExample()">ראו דוגמה מעיר</button>
       <button class="btn btn-ghost" onclick="document.getElementById('fileIn').click()">טענו עבודה שמורה</button>
       <button class="btn btn-ghost" id="resumeBtn" style="display:none" onclick="App.resume()">המשיכו מהמקום שעצרתם</button>
     </div>
@@ -386,7 +387,7 @@ const App = (() => {
       html=`
       <div class="g-step-eyebrow">שלב 1 מתוך 4 · הגזע</div>
       <h2>מהי הבעיה המרכזית?</h2>
-      <div class="g-why">נסחו את האתגר העירוני כ<b>משפט אחד, ברור ושלילי</b>. זו נקודת המוצא של כל העץ.</div>
+      <div class="g-why">נסחו את האתגר ברשות כ<b>משפט אחד, ברור ושלילי</b>. זו נקודת המוצא של כל העץ.</div>
       <div class="field-label">הבעיה המרכזית</div>
       <div class="in-wrap"><textarea class="core-in" id="coreIn" placeholder="לדוגמה: רחוב המסחר המרכזי ריק מאנשים בשעות הערב…">${esc(data.core)}</textarea>${micBtn('coreIn')}</div>
       <div class="mic-hint">אפשר ללחוץ על המיקרופון ולהכתיב בקול</div>
@@ -420,7 +421,7 @@ const App = (() => {
         <div class="seg"><button class="${!isObj?'on':''}" onclick="App.setMode('problem')">עץ בעיה</button><button class="${isObj?'on':''}" onclick="App.setMode('objective')">עץ מטרות</button></div>
         ${isObj?`<div class="obj-hint"><b>הפכו את העץ לחיובי:</b> לחצו על כל פריט וערכו אותו לניסוח חיובי — הבעיה הופכת ל<b>מטרה</b>, השורשים ל<b>פעולות</b>, וההשלכות ל<b>תוצאות רצויות</b>.</div>`:''}
         <div class="field-label">כותרת האתגר</div>
-        <input class="meta-in" id="mTitle" placeholder="שם האתגר / השכונה" value="${esc(data.meta.title)}">
+        <input class="meta-in" id="mTitle" placeholder="שם האתגר / המקום" value="${esc(data.meta.title)}">
         <div style="display:flex;gap:8px;margin-top:8px">
           <input class="meta-in" id="mAuth" placeholder="רשות מקומית / ארגון" value="${esc(data.meta.authority)}">
           <input class="meta-in" id="mBy" placeholder="שם ממלא/ת" value="${esc(data.meta.author)}">
@@ -597,6 +598,6 @@ const App = (() => {
 if(document.fonts&&document.fonts.ready){ document.fonts.ready.then(()=>{ if(document.getElementById('work').style.display!=='none') App._reflow(); }); }
 window.App=App; App.init();
 </script>
-<script src="../assets/site.js?v=43" data-crumbs='כל ההכשרות|../;מאיצים דיגיטליים|../maazim/'></script>
+<script src="../assets/site.js?v=44" data-crumbs='כל ההכשרות|../;x|auto'></script>
 </body>
 </html>

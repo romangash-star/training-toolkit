@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>בונה האתגר משולחן העבודה — קבלת החלטות מבוססת נתונים</title>
+<meta name="description" content="בונה האתגר משולחן העבודה: הכאב, ניסוח האתגר, חמש בדיקות, חמש פעמים &quot;למה&quot;, ואיך נדע שהצלחנו.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/dd.css?v=43">
+<link rel="stylesheet" href="../assets/dd.css?v=44">
 <style>
   .wrap{max-width:1040px}
   .narrow{max-width:760px;margin-inline:auto}
@@ -56,7 +57,7 @@
   .why-row .lbl{flex:0 0 78px;font-weight:700;font-size:14px;color:var(--root)}
   .why-row input{flex:1}
   .chips{display:flex;gap:7px;flex-wrap:wrap}
-  .chips button{border:1.5px solid var(--line);background:#FFFDF8;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+  .chips button{border:1.5px solid var(--line);background:#FFFDF8;border-radius:8px;padding:8px 16px;font-weight:700;font-size:14px}
   .chips button.on{border-color:var(--brand);background:var(--brand);color:#FFFDF8}
   .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
   .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:13.5px}
@@ -78,7 +79,7 @@
   .idea h3{font-size:18px;display:flex;align-items:center}
   .idea p{margin:2px 0 8px;font-size:14.5px;color:var(--ink-soft)}
   .idea .eg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-  .idea .eg button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13.5px;color:var(--teal,#1f5f5b)}
+  .idea .eg button{border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 13px;font-weight:700;font-size:13.5px;color:var(--teal,#1f5f5b)}
   .idea .eg button:hover{border-color:var(--teal,#1f5f5b)}
   .idea textarea{min-height:64px}
   .srcT .delcell .lbl{display:none}
@@ -111,7 +112,8 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=43">
+<link rel="stylesheet" href="../../assets/site.css?v=44">
+<script src="../../assets/profile.js?v=44"></script>
 </head>
 <body>
   <header class="bar">
@@ -125,7 +127,7 @@
   <footer class="credit"><img class="credit-ava" src="../../assets/roman.jpg" alt="רומן גרינשטיין"><span>נבנה ע"י רומן גרינשטיין · <a href="mailto:romangash@gmail.com">romangash@gmail.com</a></span></footer>
   <div class="toast" id="toast"></div>
 
-<script src="../assets/dd.js?v=43"></script>
+<script src="../assets/dd.js?v=44"></script>
 <script>
 const Q=(()=>{
   'use strict';
@@ -133,14 +135,16 @@ const Q=(()=>{
      Mapping the data sources is the next tool. The KPI used to be its own page (kpi/ now redirects here, #kpi). */
   const LS='dd_question_v3', E=DD.esc;
   const DBN='<small class="dbn">(מבוסס נתונים)</small>';
+  /* שכונה / יישוב follows the kind of authority in the site profile (assets/profile.js) */
+  const U=window.RP?RP.term('unit'):'שכונה', UU=window.RP?RP.term('units'):'שכונות';
   const FIELDS=[
     {k:'who',     l:'מי מחליט',    ph:'מנהלת האגף לפיתוח כלכלי',                      h:'למי התשובה מיועדת: ראש הרשות, מנהל האגף, הוועדה?'},
     {k:'decision',l:'איזו החלטה',  ph:'באילו עסקים לתמוך',                            h:'מה נבחר, נשנה או נתקצב בעקבות התשובה?'},
     {k:'measure', l:'מה מודדים',   ph:'אילו עסקים נסגרו, ומה מבדיל אותם מאלה ששרדו', h:'משהו שאפשר לספור או להשוות.'},
-    {k:'scope',   l:'מתי ואיפה',   ph:'במרכז המסחרי, בשנתיים האחרונות',               h:'באיזו תקופה, באילו שכונות, לאיזו אוכלוסייה.'}
+    {k:'scope',   l:'מתי ואיפה',   ph:'במרכז המסחרי, בשנתיים האחרונות',               h:'באיזו תקופה, באילו '+UU+', לאיזו אוכלוסייה.'}
   ];
   /* slide 36 */
-  const WHY_PH=['יש ערימות אשפה ליד הפחים בשכונה','הפחים מתמלאים לפני יום הפינוי','כמות האשפה בשכונה גדלה בשנה האחרונה','אוכלסו בשכונה מאות דירות חדשות','כמות הפינויים לא עודכנה מאז האכלוס','אין תהליך שמחבר נתוני ארנונה ואכלוס לתכנון הפינוי'];
+  const WHY_PH=['יש ערימות אשפה ליד הפחים ב'+U,'הפחים מתמלאים לפני יום הפינוי','כמות האשפה ב'+U+' גדלה בשנה האחרונה','אוכלסו ב'+U+' מאות דירות חדשות','כמות הפינויים לא עודכנה מאז האכלוס','אין תהליך שמחבר נתוני ארנונה ואכלוס לתכנון הפינוי'];
   const TESTS=[
     {q:'שאלה אחת', d:'לא שלוש שאלות במשפט אחד.'},
     {q:'בלי פתרון בפנים', d:'לא ״איך נקים אפליקציה ש…״.'},
@@ -317,6 +321,6 @@ const Q=(()=>{
   return {go,sign,test,copyQuestion,docQuestion,copyAll,doc,saveJson,loadJson,reset};
 })();
 </script>
-<script src="../../assets/site.js?v=43" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=44" data-crumbs='כל ההכשרות|../../;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

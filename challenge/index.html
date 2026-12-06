@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>הגדרת האתגר — כלי לרשויות מקומיות</title>
+<meta name="description" content="מגדירים את האתגר ברשות, ממפים בעלי עניין ומזהים נתונים שיעזרו, עם קישורים למקורות מידע.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&display=swap" rel="stylesheet">
@@ -61,7 +62,7 @@
   .save-warn{display:flex; gap:9px; align-items:flex-start; background:#FFF6E9; border:1px solid #F0D9AE; color:#7A4A1E; border-radius:12px; padding:11px 13px; font-size:13px; font-weight:700; line-height:1.5; margin-bottom:18px}
 
   .panel{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; box-shadow:var(--shadow-sm)}
-  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:999px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFFDF8;background:var(--brand);padding:3px 11px;border-radius:8px}
   h2.title{font-size:29px; margin:6px 0 0; letter-spacing:-.8px}
   .why{background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:13px 15px; margin:16px 0; font-size:14.5px; color:var(--ink-soft)}
   .why b{color:var(--ink)}
@@ -82,7 +83,7 @@
   .sugg-group{margin-top:14px}
   .sugg-group h4{font-size:13px; font-weight:700; color:var(--ink-soft); margin-bottom:8px}
   .chips{display:flex; flex-wrap:wrap; gap:8px}
-  .chip{font-size:13.5px; font-weight:700; padding:7px 13px; border-radius:999px; border:1.5px solid var(--line); background:#FFFDF8; color:var(--ink); transition:.12s}
+  .chip{font-size:13.5px; font-weight:700; padding:7px 13px; border-radius:8px; border:1.5px solid var(--line); background:#FFFDF8; color:var(--ink); transition:.12s}
   .chip:hover{border-color:var(--brand); color:var(--brand-deep); background:#FBF1EA}
   .chip.used{opacity:.4; pointer-events:none}
   .chip .p{color:var(--leaf); font-weight:700; margin-inline-end:4px}
@@ -159,18 +160,20 @@
 
   @media (max-width:760px){ .src-list{grid-template-columns:1fr} .exp-grid{grid-template-columns:1fr} .item-fields .lvl,.item-fields .src{width:100%} }
   @media (prefers-reduced-motion:reduce){ .mic.rec,.shake{animation:none} .toast{transition:none} }
+  .brand-h{font:inherit;margin:0}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=43">
+<link rel="stylesheet" href="../assets/site.css?v=44">
+<script src="../assets/profile.js?v=44"></script>
 </head>
 <body>
 <div class="app">
   <header class="bar">
     <div class="brand">
       <svg class="mark" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#B4502F" stroke-width="2"/><path d="M12 8v5l3 2" stroke="#D99A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      הגדרת האתגר
+      <h1 class="brand-h">הגדרת האתגר</h1>
     </div>
     <a class='hublink' href='../maazim/'>‹ כל הכלים</a>
     <div class="bar-actions" id="barActions"></div>
@@ -192,8 +195,8 @@ const App = (() => {
   const nid=()=>'n'+(uid++);
 
   const STK={
-    'בתוך הרשות':['ראש/ת הרשות','מנכ״ל/ית','מהנדס/ת העיר','גזבר/ית','אגף שפ״ע','אגף רווחה','אגף חינוך','תחבורה ותנועה','מינהל הנדסה ותכנון','קהילה ומעורבות','דוברות','מוקד עירוני 106','ביטחון וסדר ציבורי','נוער וצעירים','קיימות וסביבה','פיתוח כלכלי','אגף נכסים'],
-    'מחוץ לרשות':['תושבים/ות','ועד שכונה/רובע','בעלי עסקים','עמותות וארגונים','מוסדות חינוך','משטרה','כבאות ומד״א','משרדי ממשלה','חברות תשתית','יזמים ומשקיעים','אקדמיה ומחקר','תקשורת מקומית','קהילות ייעודיות']
+    'בתוך הרשות':['ראש/ת הרשות','מנכ״ל/ית','מהנדס/ת הרשות','גזבר/ית','אגף שפ״ע','אגף רווחה','אגף חינוך','תחבורה ותנועה','מינהל הנדסה ותכנון','קהילה ומעורבות','דוברות','מוקד 106','ביטחון וסדר ציבורי','נוער וצעירים','קיימות וסביבה','פיתוח כלכלי','אגף נכסים'],
+    'מחוץ לרשות':['תושבים/ות','ועד שכונה או יישוב','בעלי עסקים','עמותות וארגונים','מוסדות חינוך','משטרה','כבאות ומד״א','משרדי ממשלה','חברות תשתית','יזמים ומשקיעים','אקדמיה ומחקר','תקשורת מקומית','קהילות ייעודיות']
   };
   const LEVELS=['ליידע','להתייעץ','לשתף','להעצים'];
   const DATA_SUGG={
@@ -259,13 +262,13 @@ const App = (() => {
 
   function stepChallenge(){
     return `<div class="eyebrow">שלב 1 · הגדרה</div><h2 class="title">מהו האתגר?</h2>
-      <div class="why">כתבו את האתגר העירוני ב<b>משפט או שניים</b>. תארו מצב קיים — לא פתרון. אפשר להכתיב בקול .</div>
+      <div class="why">כתבו את האתגר ברשות ב<b>משפט או שניים</b>. תארו מצב קיים — לא פתרון. אפשר להכתיב בקול .</div>
       <div class="field-label">תיאור האתגר</div>
-      <div class="in-wrap"><textarea id="challengeIn" placeholder="לדוגמה: מרכז העיר מתרוקן, עסקים נסגרים ותושבים צעירים עוזבים…">${esc(data.challenge)}</textarea>${micBtn('challengeIn')}</div>
+      <div class="in-wrap"><textarea id="challengeIn" placeholder="לדוגמה: מרכז ${window.RP?(RP.get().kind==='council'?'היישוב':'העיר'):'העיר'} מתרוקן, עסקים נסגרים ותושבים צעירים עוזבים…">${esc(data.challenge)}</textarea>${micBtn('challengeIn')}</div>
       <div class="field-label">מי מושפע? <span style="font-weight:400;color:var(--ink-soft)">(לא חובה)</span></div>
       <div class="in-wrap inline"><input class="txt" id="affIn" placeholder="תושבים, בעלי עסקים, הולכי רגל…" value="${attr(data.affected)}">${micBtn('affIn')}</div>
       <div class="field-label">היכן / היקף התופעה? <span style="font-weight:400;color:var(--ink-soft)">(לא חובה)</span></div>
-      <div class="in-wrap inline"><input class="txt" id="scopeIn" placeholder="שכונה, רחוב, כל העיר, מספרים אם ידועים…" value="${attr(data.scope)}">${micBtn('scopeIn')}</div>
+      <div class="in-wrap inline"><input class="txt" id="scopeIn" placeholder="${window.RP?RP.term('unit'):'שכונה'}, רחוב, כל ${window.RP?(RP.get().kind==='council'?'המועצה':'העיר'):'העיר'}, מספרים אם ידועים…" value="${attr(data.scope)}">${micBtn('scopeIn')}</div>
       <div class="field-label">ניסוח כשאלת עיצוב <span style="font-weight:400;color:var(--ink-soft)">(HMW — לא חובה)</span></div>
       <div class="in-wrap inline"><input class="txt" id="hmwIn" placeholder="כיצד נוכל… לעודד פעילות במרכז העיר בערב?" value="${attr(data.hmw)}">${micBtn('hmwIn')}</div>
       <div class="tips"><h4>טיפים לניסוח</h4><ul>
@@ -460,6 +463,6 @@ const App = (() => {
 })();
 window.App=App; App.init();
 </script>
-<script src="../assets/site.js?v=43" data-crumbs='כל ההכשרות|../;מאיצים דיגיטליים|../maazim/'></script>
+<script src="../assets/site.js?v=44" data-crumbs='כל ההכשרות|../;x|auto'></script>
 </body>
 </html>
