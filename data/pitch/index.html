@@ -178,6 +178,7 @@ const App=(()=>{
     try{ const s=JSON.parse(localStorage.getItem(LS)); if(s) data=Object.assign(data,s); }catch(e){}
     data.edited=data.edited||{};
     if(!data.edited.org){ try{ data.org=(JSON.parse(localStorage.getItem('toolkit_identity')||'{}').org||'').trim(); }catch(e){} }
+    if(!data.edited.org && !data.org && window.RP){ const p=RP.get(); if(p.name) data.org=(p.kind==='council'?'מועצה אזורית ':'עיריית ')+p.name; }
     const sol=fromSolution(); Object.keys(sol).forEach(k=>{ if(!data.edited[k]) data[k]=sol[k]||''; });
     F.forEach(k=>{ const el=document.getElementById(k); el.value=data[k]||''; el.addEventListener('input',()=>{ data[k]=el.value; data.edited[k]=true; persist(); render(); }); });
     const fl=document.getElementById('files'); fl.value=data.files||''; fl.addEventListener('input',()=>{ data.files=fl.value; persist(); render(); });

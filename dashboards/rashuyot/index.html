@@ -479,10 +479,10 @@ footer li{margin-bottom:5px}
 
   <section class="view on" id="v-find" role="tabpanel" aria-labelledby="tab-find">
     <div class="rawctl">
-      <select id="f-kind"><option value="">הכל</option></select>
-      <select id="f-topic"><option value="">כל התחומים</option></select>
-      <select id="f-auth"><option value="">כל הרשויות</option></select>
-      <select id="f-year"><option value="">כל השנים</option></select>
+      <select id="f-kind" aria-label="סוג"><option value="">הכל</option></select>
+      <select id="f-topic" aria-label="תחום"><option value="">כל התחומים</option></select>
+      <select id="f-auth" aria-label="רשות"><option value="">כל הרשויות</option></select>
+      <select id="f-year" aria-label="שנה"><option value="">כל השנים</option></select>
     </div>
     <div class="steps" id="steps-find"></div>
     <div class="hero" id="f-hero"></div>
@@ -520,10 +520,10 @@ footer li{margin-bottom:5px}
 
   <section class="view" id="v-cmp" role="tabpanel" aria-labelledby="tab-cmp">
     <div class="rawctl">
-      <select id="c-add"><option value="">בחרו רשות…</option></select>
-      <select id="c-metric"></select>
-      <select id="c-year"></select>
-      <select id="c-peer">
+      <select id="c-add" aria-label="הוספת רשות להשוואה"><option value="">בחרו רשות…</option></select>
+      <select id="c-metric" aria-label="מדד"></select>
+      <select id="c-year" aria-label="שנה"></select>
+      <select id="c-peer" aria-label="קבוצת השוואה">
         <option value="type">רשויות מאותו סוג</option>
         <option value="cluster">רשויות במצב חברתי-כלכלי דומה</option>
         <option value="district">רשויות באותו מחוז</option>
@@ -575,7 +575,7 @@ footer li{margin-bottom:5px}
 
   <section class="view" id="v-cor" role="tabpanel" aria-labelledby="tab-cor">
     <div class="rawctl">
-      <select id="r-x"></select><select id="r-y"></select><select id="r-year"></select>
+      <select id="r-x" aria-label="ציר אופקי"></select><select id="r-y" aria-label="ציר אנכי"></select><select id="r-year"></select>
     </div>
     <div class="steps" id="steps-cor"></div>
     <div class="insight" id="r-insight"></div>
