@@ -1,4 +1,4 @@
-/* Prompts for "בינה מלאכותית למתקדמים".
+/* Prompts for "העמקה בבינה מלאכותית".
    PARTS: {k, n, t, lead, tip:[html], groups:[{k, t, note, items:[[title, prompt]]}]}; {{...}} is the part people replace.
    SKILLS: {id, t, who, when:'auto'|'call', desc, body}. desc is what Gemini reads to decide whether the skill fits. */
 window.ADV = {

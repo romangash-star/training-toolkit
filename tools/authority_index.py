@@ -49,9 +49,11 @@ for x in load('own.json'): own[x['c']].append([x['t'], x['fmt'], x['u'], x['p'],
 for x in load('links.json'):
     u = x['u'] if x['ok'] else x['s'] if x.get('sok') else None
     if u: own[x['c']].append([f"תקציב {x['y']}", {'xls': 'Excel', 'xlsx': 'Excel', 'csv': 'CSV'}.get(x['fmt'], 'PDF'), u, x['p'], host(x['p'])])
+for x in load('extra.json'): own[x['c']].append([x['t'], x['fmt'], x['u'], x['p'], host(x['p'])])   # found by hand or by a looser search
+WEB = {int(k): v for k, v in load('web.json').items()}
 ids = [t[0] for t in B['topics']]
-A = [[a['c'], a['n'], a['t'], a['d'], a['p'], [a['f'].get(i, 0) for i in ids], own.get(a['c'], []), ENT.get(a['c'], '') if a['f'].get('lines') else ''] for a in sorted(B['a'], key=lambda a: a['n'])]
-js = '/* Built by tools/authority_index.py. t: [file, group, title, sources: [name, url; {e} = the last item of a]]; a: [code, name, type, district, residents, rows per file in the order of t (0: no file), files of the authority itself: [title, kind, url, or a file name in r/<code>/, source page, source name], id on Open Budget] */\n'
+A = [[a['c'], a['n'], a['t'], a['d'], a['p'], [a['f'].get(i, 0) for i in ids], own.get(a['c'], []), ENT.get(a['c'], '') if a['f'].get('lines') else '', WEB.get(a['c'], '')] for a in sorted(B['a'], key=lambda a: a['n'])]
+js = '/* Built by tools/authority_index.py. t: [file, group, title, sources: [name, url; {e} = item 7 of a]]; a: [code, name, type, district, residents, rows per file in the order of t (0: no file), files of the authority itself: [title, kind, url, or a file name in r/<code>/, source page, source name], id on Open Budget, its site] */\n'
 js += 'window.AUTH={cbs:' + json.dumps(af.CBS_PAGE) + ',t:' + json.dumps([t + [SRC[t[0]]] for t in B['topics']], ensure_ascii=False) + ',a:[\n' + ',\n'.join(json.dumps(a, ensure_ascii=False, separators=(',', ':')) for a in A) + '\n]};\n'
 open(os.path.join(os.path.dirname(af.OUT), 'authorities.js'), 'w', encoding='utf8', newline='\n').write(js)
 print(len(A), 'authorities,', sum(len(v) for v in own.values()), 'links to', len(own), 'sites,', len(js) // 1024, 'KB')

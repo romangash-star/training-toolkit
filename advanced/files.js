@@ -1,4 +1,4 @@
-/* Files of "בינה מלאכותית למתקדמים". Built by tools/advanced_files.py (files/); the ten city files are shared with /data/practice-files/.
+/* Files of "העמקה בבינה מלאכותית". Built by tools/advanced_files.py (files/); the ten city files are shared with /data/practice-files/.
    {id, t, rows, kind, f: file name, name: download name, d, src:[label,url], use:[prompt ids to try first]}. GROUP: what a prompt page offers when no file names that prompt. */
 window.ADV_FILES = {
 open: [

@@ -41,7 +41,7 @@
   const of=k=>groups.filter(g=>g.part===k).map(group).join('');
   const tip=t=>`<details class="tip"><summary>איפה מדביקים?</summary>${t.map(x=>`<p>${x}</p>`).join('')}</details>`;
 
-  $('parts').innerHTML=A.parts.map(p=>`<section id="${p.k}"><h2><span class="n">${p.n}</span>${E(p.t)}</h2><p class="sl">${E(p.lead)}</p>${tip(p.tip)}${of(p.k)}${p.k==='data'?'<p class="more">רוצים עוד? <a href="../data/excel-prompts/">בנק של 132 פרומפטים לאקסל</a></p>':''}</section>`).join('');
+  $('parts').innerHTML=A.parts.map(p=>`<section id="${p.k}"><h2>${E(p.t)}</h2><p class="sl">${E(p.lead)}</p>${tip(p.tip)}${of(p.k)}${p.k==='data'?'<p class="more">רוצים עוד? <a href="../data/excel-prompts/">בנק של 132 פרומפטים לאקסל</a></p>':''}</section>`).join('');
   $('skillsl').innerHTML=tip(SKILL_TIP)+of('skills'); $('bonusl').innerHTML=of('bonus');
 
   /* #dashboard opens a topic, #deck-1 or #toshav-clear opens one prompt inside its topic */

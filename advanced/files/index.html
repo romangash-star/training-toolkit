@@ -10,17 +10,17 @@
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=45">
-<link rel="stylesheet" href="../adv.css?v=7">
+<link rel="stylesheet" href="../adv.css?v=9">
 </head>
 <body>
 <main class="w">
   <div id="home">
     <div class="pick">
-      <h1>נתונים על כל רשות בישראל</h1>
-      <label for="q">בוחרים רשות ומורידים קבצים עליה</label>
+      <h1><label for="q">נתונים על כל רשות בישראל</label></h1>
       <input class="q" id="q" type="text" placeholder="כתבו שם של רשות" autocomplete="off" spellcheck="false" aria-controls="abc">
       <p id="say" role="status"></p>
     </div>
+    <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
     <p class="also">צריכים קובץ פיקטיבי או השוואה בין רשויות? <a href="#practice">עוד קבצים לתרגול</a></p>
     <div class="abc" id="abc"></div>
 
@@ -40,6 +40,7 @@
     <h1 id="nm" tabindex="-1"></h1>
     <p class="lead" id="meta"></p>
     <div id="sets"></div>
+    <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
     <p class="src">הנתונים הורדו ב-13.12.2026 מאתרי הממשלה, הלמ״ס, ״מפתח התקציב״ והרשויות. בכל קובץ מהאתר שלנו יש גיליון ״על הקובץ״ עם המקור ומה חסר בו. לפני שימוש רשמי, בודקים מול המקור.</p>
     <a class="fbtn" href="../#data"><span>מה עושים עם הקובץ?<small>הפרומפטים לעבודה עם נתונים</small></span></a>
   </div>
@@ -47,7 +48,7 @@
 
 <script>window.RP={};</script>
 <script src="../files.js?v=2"></script>
-<script src="authorities.js?v=3"></script>
+<script src="authorities.js?v=4"></script>
 <script>
 (()=>{
   'use strict';
@@ -82,9 +83,10 @@
   const mine=(a,x)=>/^http/.test(x[2])?`<li><span><b>${E(x[0])}</b>${src([[x[4],x[3]]])}</span><small>${x[1]}</small><a class="dl out" href="${E(x[2])}" target="_blank" rel="noopener noreferrer" aria-label="פתיחה באתר אחר, בחלון חדש: ${E(x[0])}">פתיחה</a></li>`
     :row(x[0],'',`r/${a[0]}/${x[2]}`,`${x[0]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',[[x[4],x[3]]]);
   function own(a){
-    const f=a[6].map(x=>mine(a,x)); if(!f.length) return '';
+    const f=a[6].map(x=>mine(a,x)), web=a[8]?`<li class="web"><span><b>האתר של הרשות</b><i>${f.length?'תקציב, פרוטוקולים ודוחות נוספים':'לא מצאנו בו קובץ שאפשר להוריד ישירות. כדאי לחפש שם ״תקציב״ או ״שקיפות״'}</i></span><a class="dl out" href="${E(a[8])}" target="_blank" rel="noopener noreferrer" aria-label="האתר של הרשות, בחלון חדש">פתיחה</a></li>`:'';
+    if(!f.length&&!web) return '<h2 class="gh">מהרשות עצמה</h2><p class="none">לא מצאנו אתר פעיל של הרשות. הנתונים שלמטה הם ממשרדי הממשלה.</p>';
     const cut=f.length>8?6:f.length, rest=f.slice(cut);
-    return `<h2 class="gh">מהרשות עצמה</h2><ul class="cl bx">${f.slice(0,cut).join('')}</ul>`+(rest.length?`<details class="g"><summary>עוד ${rest.length} קבצים מהרשות</summary><ul class="cl">${rest.join('')}</ul></details>`:'');
+    return `<h2 class="gh">מהרשות עצמה</h2><ul class="cl bx">${f.slice(0,cut).join('')}${web}</ul>`+(rest.length?`<details class="g"><summary>עוד ${rest.length} קבצים מהרשות</summary><ul class="cl">${rest.join('')}</ul></details>`:'');
   }
 
   function show(){
@@ -94,13 +96,12 @@
     document.title=a[1]+' · קבצים לעבודה';
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
     const G=[...new Set(T.map(t=>t[1]))];
-    $('sets').innerHTML=G.map(g=>`<h2 class="gh">${g}</h2><ul class="cl bx">${T.map((t,i)=>t[1]===g&&a[5][i]?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',t[3].map(x=>[x[0],x[1].replace('{e}',a[7])])):'').join('')}</ul>`).join('')
-      +own(a);
+    $('sets').innerHTML=own(a)+G.map(g=>`<h2 class="gh">${g}</h2><ul class="cl bx">${T.map((t,i)=>t[1]===g&&a[5][i]?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',t[3].map(x=>[x[0],x[1].replace('{e}',a[7])])):'').join('')}</ul>`).join('');
     scrollTo(0,0); $('nm').focus({preventScroll:true});
   }
   addEventListener('hashchange',show); show();
 })();
 </script>
-<script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;בינה מלאכותית למתקדמים|../'></script>
+<script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;העמקה בבינה מלאכותית|../'></script>
 </body>
 </html>

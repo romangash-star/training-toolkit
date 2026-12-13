@@ -115,11 +115,13 @@ a{color:var(--blue)}
 .fbtn:hover{background:var(--brand-deep)}.fbtn::after{content:"\2190";font-size:28px}
 @media(max-width:700px){.jump{grid-template-columns:1fr 1fr}.files{grid-template-columns:minmax(0,1fr)}.cl li{padding:8px 12px;gap:8px}details.p>summary{padding:10px 14px}.pin{padding:12px 12px 18px}.box{padding:14px}}
 /* files page: choose an authority, then its files */
-.pick{background:var(--navy);color:#fff;border-radius:4px;padding:30px 32px 28px}
-.pick h1{font-size:clamp(32px,6vw,52px)}.pick label{display:block;margin-top:8px;font-size:22px;color:var(--on-dark-soft)}
-.q{display:block;width:100%;min-height:80px;margin-top:20px;padding:12px 22px;border:4px solid #F2B24C;border-radius:4px;background:#fff;color:var(--ink);font:700 28px/1.3 var(--font-sans)}
-.q::placeholder{font-weight:400;color:var(--ink-muted)}.q:focus{outline:3px solid #fff;outline-offset:3px}
-#say{margin:12px 0 0;font-size:19px;font-weight:700}#say:empty{display:none}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;background:var(--navy);color:#fff;border-radius:4px;padding:14px 18px}
+.pick h1{font-size:24px;line-height:1.25}
+.q{flex:1 1 300px;min-width:0;min-height:50px;padding:8px 14px;border:3px solid #F2B24C;border-radius:4px;background:#fff;color:var(--ink);font:700 20px/1.3 var(--font-sans)}
+.q::placeholder{font-weight:400;color:var(--ink-muted)}.q:focus{outline:3px solid #fff;outline-offset:2px}
+.duty{margin:14px 0 0;padding:10px 14px;border-inline-start:4px solid var(--amber);background:#FFF6E0;font-size:17px}
+.none{margin:8px 0 0;font-size:18px}.bx .web{background:var(--blue-tint)}
+#say{flex-basis:100%;margin:0;font-size:19px;font-weight:700}#say:empty{display:none}
 .also{margin:18px 0 0;font-size:18px}
 .abc section{margin-top:26px}.abc h2{font-size:24px;color:var(--blue);border-bottom:2px solid var(--blue-line);padding-bottom:4px}
 .abc ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:18px}
@@ -131,4 +133,25 @@ a{color:var(--blue)}
 .bx{border:1.5px solid var(--line);border-radius:4px;background:var(--surface-card);margin-top:10px}.bx li{padding:12px 18px}.bx b{font-size:20px}
 .gh{margin-top:28px}.backto{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:18px}
 #one h1{margin-top:6px}#one h1:focus{outline:none}
-@media(max-width:700px){.pick{padding:22px 18px}.pick label{font-size:19px}.abc ul{grid-template-columns:1fr 1fr}.abc a{font-size:18px}.q{font-size:22px;min-height:68px;padding:10px 16px}.cl .dl{min-width:88px;padding:8px 12px}.bx li{padding:12px}}
+@media(max-width:700px){.pick{padding:12px 14px}.abc ul{grid-template-columns:1fr 1fr}.abc a{font-size:18px}.cl .dl{min-width:88px;padding:8px 12px}.bx li{padding:12px}}
+/* main page: title, the banner with the strip of towns (tools/israel_scene.py), topics */
+.top{background:var(--navy);color:#fff}.top .w{padding-top:20px;padding-bottom:20px}.top .w,.top+.w{max-width:1120px}.top+.w{padding-top:20px}
+.land{display:flex;align-items:stretch;height:168px;border-radius:4px;overflow:hidden;background:linear-gradient(#BFDCF3,#E9F3FA 75%);color:var(--navy);text-decoration:none;scroll-margin-top:80px;box-shadow:inset 0 0 0 2px var(--blue-line)}
+.lt{flex:0 0 400px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px;padding:14px 24px}
+.lt b{font-size:27px;line-height:1.2;animation:glow 1.8s ease-in-out infinite}
+.lt i{font-style:normal;font-weight:700;font-size:19px;background:var(--brand);color:#fff;border-radius:4px;padding:8px 18px}.lt i::after{content:" \2190"}
+.land:hover .lt i{background:var(--brand-deep)}.land:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.view{flex:1;min-width:0}.view svg{display:block;width:100%;height:100%}
+@keyframes glow{50%{opacity:.25}}
+.rec{margin-top:30px}
+.bus{animation:bus 34s linear infinite}.truck{animation:truck 46s linear infinite}.cl1{animation:drift 40s ease-in-out infinite alternate}.mill{transform-origin:320px 258px;animation:mill 16s linear infinite}
+@keyframes bus{from{transform:translateX(-140px)}to{transform:translateX(1640px)}}
+@keyframes truck{from{transform:translateX(1640px)}to{transform:translateX(-140px)}}
+@keyframes drift{to{transform:translateX(70px)}}@keyframes mill{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.bus,.truck,.cl1,.mill,.lt b{animation:none}.bus{transform:translateX(960px)}.truck{transform:translateX(420px)}}
+.jump{gap:14px;margin-top:16px}
+.jump a,.jump a.b{display:block;min-height:0;padding:18px;border-radius:4px;background:var(--surface-card);color:var(--ink);border:1.5px solid var(--line);border-top:6px solid var(--blue);font-weight:400}
+.jump a:nth-child(2){border-top-color:#3E8B63}.jump a:nth-child(3){border-top-color:#D99A2B}.jump a:nth-child(4){border-top-color:var(--brand)}
+.jump svg{width:44px;height:44px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
+.jump b{display:block;font-size:24px;line-height:1.2}.jump a small{font-size:16.5px;color:var(--ink-muted)}.jump a:hover{background:var(--blue-tint);border-color:var(--blue)}
+@media(max-width:700px){.top .w{padding-top:14px;padding-bottom:14px}.land{flex-direction:column;height:auto}.lt{flex:none;gap:10px;padding:14px 16px 4px}.lt b{font-size:23px}.view{flex:none;height:120px}.jump a{padding:14px}}
