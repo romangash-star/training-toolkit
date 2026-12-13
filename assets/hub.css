@@ -93,3 +93,4 @@ body.home .brandfoot{margin-top:0}
   body.home .cardlink h2{font-size:20px;padding-inline-end:0}
   body.home .cardlink.blink h2{padding-inline-end:0}
 }
+body.home .cardlink.wide{grid-column:1/-1}

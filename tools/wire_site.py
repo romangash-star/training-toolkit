@@ -14,7 +14,7 @@ DA = 'עבודה עם נתונים בעזרת בינה מלאכותית'
 def crumbs(rel):
     parts = rel.split('/')[:-1]            # folders leading to index.html
     if not parts: return None
-    if parts == ['data'] or parts in (['ai'], ['maazim'], ['data-ai']): return f'{HOME}|../'
+    if parts == ['data'] or parts in (['ai'], ['maazim'], ['data-ai'], ['advanced']): return f'{HOME}|../'
     if parts[0] == 'data-ai': return f'{HOME}|../../;{DA}|../'
     if parts[0] == 'data': return f'{HOME}|../../;{DD}|../'
     if parts[0] == 'role-worksheet': return f'{HOME}|../;x|auto'
