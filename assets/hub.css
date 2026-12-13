@@ -61,7 +61,7 @@ main{flex:1;padding:var(--space-4) 0 var(--space-6)}
 .wipe{margin-top:var(--space-5);text-align:center}
 .wipe #wipeAll{background:none;border:none;cursor:pointer;font:400 14px var(--font-sans);color:var(--ink-muted);text-decoration:underline}
 .wipe #wipeAll:hover{color:var(--danger)}
-/* ---------- home: the four trainings ---------- */
+/* ---------- home: the trainings ---------- */
 body.home{min-height:0}
 html:has(body.home){background:var(--surface-200)}
 body.home .hero{position:relative;overflow:hidden;padding:36px 0 0;text-align:start;
@@ -76,10 +76,9 @@ body.home .wrap{max-width:1040px}
 body.home .cards{grid-template-columns:repeat(2,1fr);gap:18px}
 body.home .cardlink{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "i p" "i g";column-gap:20px;row-gap:6px;align-items:start;padding:24px 26px}
 body.home .cardlink .ico{grid-area:i}
-body.home .cardlink h2{grid-area:t;font-size:22px;line-height:1.3;padding-inline-end:84px}
+body.home .cardlink h2{grid-area:t;font-size:22px;line-height:1.3}
 body.home .cardlink p{grid-area:p;font-size:16.5px}
 body.home .cardlink .go{grid-area:g;justify-self:start;margin-top:8px}
-body.home .cardlink .tag{top:22px;left:22px}
 body.home .cardlink.blink{border-color:var(--amber)}
 body.home .brandfoot{margin-top:0}
 @media (max-width:760px){
@@ -91,6 +90,19 @@ body.home .brandfoot{margin-top:0}
   body.home .cards{grid-template-columns:1fr;gap:12px}
   body.home .cardlink{grid-template-columns:1fr;grid-template-areas:"i" "t" "p" "g";padding:20px}
   body.home .cardlink h2{font-size:20px;padding-inline-end:0}
-  body.home .cardlink.blink h2{padding-inline-end:0}
 }
 body.home .cardlink.wide{grid-column:1/-1}
+/* from a laptop up: a short title band, and every training in one row */
+@media (min-width:1000px){
+  body.home .wrap,body.home .hero .wrap{max-width:1440px}
+  body.home .hero{padding:16px 0 18px}
+  body.home .hero .eyebrow{display:none}
+  body.home .hero h1{font-size:34px;margin-top:0}
+  body.home .hero .lead{margin-top:4px}
+  body.home .hero .sym{position:absolute;left:24px;top:0;bottom:0;height:auto;width:34%;margin:0;padding:0}
+  body.home main{padding:24px 0 40px}
+  body.home .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,1.2vw,18px)}
+  body.home .cardlink,body.home .cardlink.wide{grid-column:auto;display:flex;gap:10px;padding:clamp(16px,1.6vw,24px)}
+  body.home .cardlink h2{font-size:clamp(19px,1.7vw,23px)}
+  body.home .cardlink p{font-size:17px;line-height:1.5}
+}
