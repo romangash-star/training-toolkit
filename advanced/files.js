@@ -5,13 +5,13 @@ open: [
  { id:'budget', t:'תקציב עיריית רמת גן, 2020 עד 2022', rows:1194, kind:'Excel', f:'ramat-gan-budget.xlsx', name:'תקציב עיריית רמת גן 2020-2022.xlsx',
    d:'סעיפי הכנסות והוצאות לפי פרקים. הקובץ חלקי, וחסרים בו פרקים כמו רווחה.', src:['מפתח התקציב','https://next.obudget.org/i/org/municipality/500286000'], use:['dashboard-2','analyze-3','sheetdash-1'] },
  { id:'education', t:'מוסדות חינוך ברמת גן', rows:451, kind:'Excel', f:'ramat-gan-education.xlsx', name:'מוסדות חינוך ברמת גן.xlsx',
-   d:'גנים, מעונות ובתי ספר: שלב, פיקוח וסוג חינוך. בלי מספר תלמידים.', src:['משרד החינוך, data.gov.il','https://data.gov.il/dataset/mosdot_edu'], use:['dashboard-1','analyze-8'] },
+   d:'גנים, מעונות ובתי ספר: שלב, פיקוח וסוג חינוך. בלי מספר תלמידים.', src:['משרד החינוך, data.gov.il','https://data.gov.il/he/datasets/ministry_of_education/mosdot_edu'], use:['dashboard-1','analyze-8'] },
  { id:'census', t:'תושבי רמת גן לפי אזורים, מפקד 2022', rows:49, kind:'Excel', f:'ramat-gan-census-2022.xlsx', name:'תושבי רמת גן לפי אזורים - מפקד 2022.xlsx',
-   d:'גיל, משקי בית, השכלה, דיור ורכב בכל אזור סטטיסטי בעיר.', src:['הלמ״ס, data.gov.il','https://data.gov.il/dataset/2022'], use:['analyze-1','deck-2'] },
+   d:'גיל, משקי בית, השכלה, דיור ורכב בכל אזור סטטיסטי בעיר.', src:['הלמ״ס, data.gov.il','https://data.gov.il/he/datasets/lamas/2022'], use:['analyze-1','deck-2'] },
  { id:'renewal', t:'התחדשות עירונית ברמת גן', rows:80, kind:'Excel', f:'ramat-gan-urban-renewal.xlsx', name:'התחדשות עירונית ברמת גן.xlsx',
-   d:'מתחמים, יחידות דיור ומצב התוכנית. יש בו פערים מהמקור, וזה טוב לתרגול בדיקה.', src:['משרד הבינוי והשיכון, data.gov.il','https://data.gov.il/dataset/urban_renewal'], use:['check-2','dashboard-1'] },
+   d:'מתחמים, יחידות דיור ומצב התוכנית. יש בו פערים מהמקור, וזה טוב לתרגול בדיקה.', src:['משרד הבינוי והשיכון, data.gov.il','https://data.gov.il/he/datasets/ministry_of_housing/urban_renewal'], use:['check-2','dashboard-1'] },
  { id:'accidents', t:'תאונות דרכים ב-184 רשויות', rows:184, kind:'Excel', f:'road-accidents-municipalities.xlsx', name:'תאונות דרכים לפי רשות.xlsx',
-   d:'עיריות ומועצות מקומיות בחמש השנים האחרונות, עם מספר תושבים. מתאים להשוואה בין רשויות.', src:['משרד התחבורה והלמ״ס, data.gov.il','https://data.gov.il/dataset/accidents_municipal'], use:['dashboard-3','analyze-7'] }
+   d:'עיריות ומועצות מקומיות בחמש השנים האחרונות, עם מספר תושבים. מתאים להשוואה בין רשויות.', src:['משרד התחבורה והלמ״ס, data.gov.il','https://data.gov.il/he/datasets/ministry_of_transport/accidents_municipal'], use:['dashboard-3','analyze-7'] }
 ],
 fake: [
  { id:'messages', t:'12 פניות תושבים', kind:'Word', f:'resident-messages.docx', name:'12 פניות תושבים - פיקטיבי.docx',

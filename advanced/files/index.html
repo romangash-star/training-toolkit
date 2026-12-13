@@ -10,23 +10,25 @@
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=45">
-<link rel="stylesheet" href="../adv.css?v=6">
+<link rel="stylesheet" href="../adv.css?v=7">
 </head>
 <body>
 <main class="w">
   <div id="home">
-    <h1>קבצים לעבודה</h1>
-    <label class="lead" for="q">בוחרים רשות ומורידים נתונים עליה. 257 רשויות מכל הארץ.</label>
-    <input class="q" id="q" type="text" placeholder="כתבו שם של רשות" autocomplete="off" spellcheck="false" aria-controls="res">
-    <ul class="res" id="res" aria-label="רשויות שמתאימות לחיפוש"></ul>
-    <p class="sr" id="say" role="status"></p>
-    <details class="g" id="all"><summary>כל הרשויות לפי א-ב</summary><div class="abc" id="abc"></div></details>
+    <div class="pick">
+      <h1>נתונים על כל רשות בישראל</h1>
+      <label for="q">בוחרים רשות ומורידים קבצים עליה</label>
+      <input class="q" id="q" type="text" placeholder="כתבו שם של רשות" autocomplete="off" spellcheck="false" aria-controls="abc">
+      <p id="say" role="status"></p>
+    </div>
+    <p class="also">צריכים קובץ פיקטיבי או השוואה בין רשויות? <a href="#practice">עוד קבצים לתרגול</a></p>
+    <div class="abc" id="abc"></div>
 
     <section id="practice">
       <h2>עוד קבצים לתרגול</h2>
       <details class="g" id="compare"><summary>השוואה בין רשויות<small>2 קבצים</small></summary><ul class="cl">
-        <li><span><b>כל 257 הרשויות בטבלה אחת</b><i>תושבים, שכר, חינוך, פסולת ודיור</i></span><a class="dl" href="r/all/compare.xlsx" download="כל הרשויות בטבלה אחת.xlsx" aria-label="הורדה: כל הרשויות בטבלה אחת">הורדה</a></li>
-        <li><span><b>תאונות דרכים ב-184 רשויות</b><i>חמש שנים, עם מספר תושבים</i></span><a class="dl" href="road-accidents-municipalities.xlsx" download="תאונות דרכים לפי רשות.xlsx" aria-label="הורדה: תאונות דרכים לפי רשות">הורדה</a></li>
+        <li><span><b>כל 257 הרשויות בטבלה אחת</b><i>תושבים, שכר, חינוך, פסולת ודיור</i><em>מקור: <a href="https://www.cbs.gov.il/he/subjects/Pages/%D7%94%D7%A8%D7%A9%D7%95%D7%99%D7%95%D7%AA-%D7%94%D7%9E%D7%A7%D7%95%D7%9E%D7%99%D7%95%D7%AA-%D7%A0%D7%AA%D7%95%D7%A0%D7%99%D7%9D-%D7%A4%D7%99%D7%96%D7%99%D7%99%D7%9D-%D7%95%D7%9B%D7%A1%D7%A4%D7%99%D7%99%D7%9D.aspx" target="_blank" rel="noopener">הלמ״ס</a></em></span><a class="dl" href="r/all/compare.xlsx" download="כל הרשויות בטבלה אחת.xlsx" aria-label="הורדה: כל הרשויות בטבלה אחת">הורדה</a></li>
+        <li><span><b>תאונות דרכים ב-184 רשויות</b><i>חמש שנים, עם מספר תושבים</i><em>מקור: <a href="https://data.gov.il/he/datasets/ministry_of_transport/accidents_municipal" target="_blank" rel="noopener">משרד התחבורה</a></em></span><a class="dl" href="road-accidents-municipalities.xlsx" download="תאונות דרכים לפי רשות.xlsx" aria-label="הורדה: תאונות דרכים לפי רשות">הורדה</a></li>
       </ul></details>
       <details class="g" id="fake-files"><summary>פניות, ישיבה, נוהל והצעות מחיר<small>פיקטיבי</small></summary><ul class="cl" id="fake"></ul></details>
       <details class="g" id="city-files"><summary>קובצי Excel לפי מחלקות<small>פיקטיבי</small></summary><ul class="cl" id="city"></ul></details>
@@ -44,8 +46,8 @@
 </main>
 
 <script>window.RP={};</script>
-<script src="../files.js?v=1"></script>
-<script src="authorities.js?v=1"></script>
+<script src="../files.js?v=2"></script>
+<script src="authorities.js?v=3"></script>
 <script>
 (()=>{
   'use strict';
@@ -57,29 +59,28 @@
     crime:'לפי סוג עבירה ואזור, 2022 עד 2026',bus:'מספר תחנה ומיקום',sport:'אולמות, מגרשים ובריכות',renewal:'מתחמים ויחידות דיור',antennas:'כתובת, חברה ובדיקת קרינה'};
   /* search: spelling that people write in more than one way counts as the same */
   const Z=s=>s.replace(/["'׳״.()]/g,'').replace(/[-־–]/g,' ').replace(/יי/g,'י').replace(/וו/g,'ו').replace(/\s+/g,' ').trim();
-  const L=A.map(a=>({a,z:Z(a[1])}));
-  const li=a=>`<li><a href="#${a[0]}">${E(a[1])}<small>${E(a[2])}</small></a></li>`;
+  const by={}; A.forEach(a=>(by[a[1][0]]=by[a[1][0]]||[]).push(a));
+  $('abc').innerHTML=Object.keys(by).sort().map(k=>`<section><h2>${k}</h2><ul>${by[k].map(a=>`<li><a href="#${a[0]}">${E(a[1])}</a></li>`).join('')}</ul></section>`).join('');
+  const L=[...$('abc').querySelectorAll('li')].map(li=>({li,a:li.firstChild,z:' '+Z(li.textContent)}));
+  /* typing narrows the list itself */
   function find(){
-    const q=Z($('q').value.replace(/^\s*(עיריית|עירית|מועצה מקומית|מועצה אזורית|מועצת)\s+/,''));
-    const r=q?L.filter(x=>(' '+x.z).includes(' '+q)).concat(L.filter(x=>!(' '+x.z).includes(' '+q)&&x.z.includes(q))).map(x=>x.a):[];
-    r.sort((x,y)=>(Z(y[1]).startsWith(q)-Z(x[1]).startsWith(q)));
-    $('res').innerHTML=r.slice(0,8).map(li).join(''); $('say').textContent=!q?'':r.length?`נמצאו ${r.length}`:'לא נמצאה רשות בשם הזה. אפשר לחפש ברשימה למטה.';
-    $('say').classList.toggle('sr',!q||r.length>0);
-    return r;
+    const q=Z($('q').value.replace(/^\s*(עיריית|עירית|מועצה מקומית|מועצה אזורית|מועצת)\s+/,'')), hit=L.filter(x=>x.z.includes(' '+q)), r=hit.length?hit:L.filter(x=>x.z.includes(q));
+    L.forEach(x=>x.li.hidden=!r.includes(x));
+    $('abc').querySelectorAll('section').forEach(s=>s.hidden=!s.querySelector('li:not([hidden])'));
+    $('say').textContent=!q?'':r.length===0?'לא נמצאה רשות בשם הזה':r.length===1?'נמצאה רשות אחת':`נמצאו ${r.length} רשויות`;
+    return r.sort((x,y)=>y.z.startsWith(' '+q)-x.z.startsWith(' '+q));
   }
   $('q').addEventListener('input',find);
-  $('q').addEventListener('keydown',e=>{ if(e.key==='Enter'){ const r=find(); if(r.length) location.hash=r[0][0]; } });
+  $('q').addEventListener('keydown',e=>{ if(e.key==='Enter'&&$('q').value.trim()){ const r=find(); if(r.length) location.hash=r[0].a.hash; } });
 
-  const by={}; A.forEach(a=>(by[a[1][0]]=by[a[1][0]]||[]).push(a));
-  $('abc').innerHTML=Object.keys(by).sort().map(k=>`<h3>${k}</h3><ul>${by[k].map(li).join('')}</ul>`).join('');
-
-  const row=(t,d,href,name,kind)=>`<li><span><b>${E(t)}</b>${d?`<i>${E(d)}</i>`:''}</span>${kind?`<small>${kind}</small>`:''}<a class="dl" href="${href}" download="${E(name)}" aria-label="הורדה: ${E(t)}">הורדה</a></li>`;
+  const src=l=>l?`<em>מקור: ${l.map(x=>`<a href="${E(x[1])}" target="_blank" rel="noopener noreferrer" aria-label="המקור, בחלון חדש: ${E(x[0])}">${E(x[0])}</a>`).join(' · ')}</em>`:'<em>פיקטיבי, נכתב לתרגול</em>';
+  const row=(t,d,href,name,kind,l)=>`<li><span><b>${E(t)}</b>${d?`<i>${E(d)}</i>`:''}${src(l)}</span>${kind?`<small>${kind}</small>`:''}<a class="dl" href="${href}" download="${E(name)}" aria-label="הורדה: ${E(t)}">הורדה</a></li>`;
   $('fake').innerHTML=F.fake.map(f=>row(f.t,f.d,f.f,f.name,f.kind)).join('');
   $('city').innerHTML=F.city.map(f=>row(f.dept,f.topic,'../'+f.href,f.name)).join('')+row('כל ה-10 יחד','קובץ ZIP','../'+F.cityZip.href,F.cityZip.name);
 
   /* files of the authority itself: our copies to download, its own site to open. A long list is cut, the rest one click away */
-  const mine=(a,x)=>/^http/.test(x[2])?`<li><span><b>${E(x[0])}</b></span><small>${x[1]}</small><a class="dl out" href="${E(x[2])}" target="_blank" rel="noopener noreferrer" aria-label="פתיחה באתר אחר, בחלון חדש: ${E(x[0])}">פתיחה</a></li>`
-    :row(x[0],'',`r/${a[0]}/${x[2]}`,`${x[0]} - ${a[1]}.xlsx`.replace(/["\/]/g,''));
+  const mine=(a,x)=>/^http/.test(x[2])?`<li><span><b>${E(x[0])}</b>${src([[x[4],x[3]]])}</span><small>${x[1]}</small><a class="dl out" href="${E(x[2])}" target="_blank" rel="noopener noreferrer" aria-label="פתיחה באתר אחר, בחלון חדש: ${E(x[0])}">פתיחה</a></li>`
+    :row(x[0],'',`r/${a[0]}/${x[2]}`,`${x[0]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',[[x[4],x[3]]]);
   function own(a){
     const f=a[6].map(x=>mine(a,x)); if(!f.length) return '';
     const cut=f.length>8?6:f.length, rest=f.slice(cut);
@@ -89,11 +90,11 @@
   function show(){
     const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>String(x[0])===h);
     $('home').hidden=!!a; $('one').hidden=!a;
-    if(!a){ document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const d=h&&document.getElementById(h); if(d&&d.tagName==='DETAILS'){ d.open=true; d.scrollIntoView(); } return; }
+    if(!a){ document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
     document.title=a[1]+' · קבצים לעבודה';
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
     const G=[...new Set(T.map(t=>t[1]))];
-    $('sets').innerHTML=G.map(g=>`<h2 class="gh">${g}</h2><ul class="cl bx">${T.map((t,i)=>t[1]===g&&a[5][i]?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,'')):'').join('')}</ul>`).join('')
+    $('sets').innerHTML=G.map(g=>`<h2 class="gh">${g}</h2><ul class="cl bx">${T.map((t,i)=>t[1]===g&&a[5][i]?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',t[3].map(x=>[x[0],x[1].replace('{e}',a[7])])):'').join('')}</ul>`).join('')
       +own(a);
     scrollTo(0,0); $('nm').focus({preventScroll:true});
   }

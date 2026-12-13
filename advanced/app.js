@@ -26,7 +26,7 @@
   /* which demo files fit a prompt: the ones that name it, else the ones of its topic */
   function filesOf(g,i){
     const named=files.filter(f=>f.use.includes(i.id)), more=(i.s?F.skill[i.id]:F.group[g.k])||[];
-    const out=(named.length?named:more.map(k=>files.find(f=>f.id===k))).slice(0,3).map(f=>[`files/${f.f}`,f.name,f.t]);
+    const out=(named.length?named:more.map(k=>files.find(f=>f.id===k))).slice(0,3).map(f=>[`files/${f.f}`,f.name,f.t,f.src]);
     if(i.id==='report-hotline-week'){ const f=F.city[0]; out.push([f.href,f.name,`${f.dept}: ${f.topic}`]); }
     return out;
   }
@@ -34,7 +34,7 @@
     const dl=filesOf(g,i);
     return `<div class="box"><pre>${i.s?E(full(i.s)):H(i.x)}</pre></div>
       <div class="btns">${i.s?'<button type="button" class="copy" data-m="make">העתקה ליצירת סקיל</button><button type="button" class="copy sec" data-m="chat">העתקה לשיחה רגילה</button>':'<button type="button" class="copy">העתקה</button>'}</div>
-      ${dl.length?`<p class="ff">קובץ לתרגול: ${dl.map(d=>`<a href="${d[0]}" download="${E(d[1])}">${E(d[2])}</a>`).join(' · ')}</p>`:''}`;
+      ${dl.length?`<p class="ff">קובץ לתרגול: ${dl.map(d=>`<a href="${d[0]}" download="${E(d[1])}">${E(d[2])}</a> (${d[3]?`מקור: <a href="${E(d[3][1])}" target="_blank" rel="noopener">${E(d[3][0])}</a>`:'פיקטיבי'})`).join(' · ')}</p>`:''}`;
   }
   const row=(g,i)=>`<details class="p" id="${i.id}"><summary><span>${E(i.t)}${i.who?` <small>${E(i.who)}</small>`:''}</span></summary><div class="pin">${inside(g,i)}</div></details>`;
   const group=g=>{ const n=g.items.length, w=g.k==='auto'||g.k==='call'?'סקילים':'פרומפטים'; return `<details class="g" id="${g.k}"><summary>${E(g.t)}<small>${n===1?'פרומפט אחד':`${n} ${w}`}</small></summary>${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(i=>row(g,i)).join('')}</details>`; };

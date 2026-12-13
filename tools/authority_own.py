@@ -61,7 +61,7 @@ for r, t, d in HOST:
     if r.get('updated'): notes.append('עודכן במקור: ' + '.'.join(reversed(r['updated'][:10].split('-'))))
     if lic: notes.append('רישיון: ' + lic + ('. אפשר להשתמש ולשתף, עם ציון המקור ובאותו רישיון.' if 'ODbL' in lic else ''))
     notes.append('הקובץ הוסב ל-Excel. עמודות טכניות ושמות של אנשים הוסרו.')
-    n = af.write(c, f'o{k[c]}', [('נתונים', [str(d.columns[j]) for j in use], [[x[j] for j in use] for x in rows])], notes); out.append({'c': c, 't': t, 'fmt': 'Excel', 'u': f'o{k[c]}.xlsx'}); print(a, t, n, [str(d.columns[j]) for j in use][:14])
+    n = af.write(c, f'o{k[c]}', [('נתונים', [str(d.columns[j]) for j in use], [[x[j] for j in use] for x in rows])], notes); out.append({'c': c, 't': t, 'fmt': 'Excel', 'u': f'o{k[c]}.xlsx', 'p': (r['landing'] or r['url'].split('/resource')[0]), 's': 'עיריית ' + a}); print(a, t, n, [str(d.columns[j]) for j in use][:14])
 
 LINKS = [('באר שבע', 'מחזור פסולת 2023', 'מחזור פסולת 2023'), ('באר שבע', 'רשימת מקלטים', 'מקלטים ציבוריים וצופרים'), ('באר שבע', 'דוח איכויות המים לשנת 2026', 'איכות המים 2026'), ('גבעתיים', 'ספר הקצאות', 'הקצאות קרקע'),
          ('חדרה', 'גנים ציבוריים', 'גנים ציבוריים'), ('חדרה', 'עסקים בעלי רשיון', 'עסקים עם רישיון בתוקף'), ('חדרה', 'מתקני מיחזור ברחבי', 'מתקני מחזור'), ('חדרה', 'פינוי אשפה', 'פינוי אשפה לפי רחוב'), ('חדרה', 'פינוי גזם', 'פינוי גזם לפי רחוב'),
@@ -74,5 +74,5 @@ for a, s, t in LINKS:
     if not c: print('NO LINK', a, s); continue
     r = max(c, key=lambda r: r['updated'] or ''); cc = code.get(a) or code.get(a.replace('מועצה אזורית ', ''))
     if not cc: print('NO CODE', a); continue
-    out.append({'c': cc, 't': t, 'fmt': 'Excel', 'u': r['url']})
+    out.append({'c': cc, 't': t, 'fmt': 'Excel', 'u': r['url'], 'p': r['landing'] or r['url'], 's': None})
 json.dump(out, open(os.path.join(raw, 'own.json'), 'w', encoding='utf8'), ensure_ascii=False); print(len(out), 'files,', len({x['c'] for x in out}), 'authorities')
