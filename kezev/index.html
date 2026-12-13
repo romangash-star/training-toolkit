@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<!-- unlisted: opened only from the QR code in a training (needs the training's code, ?s=) -->
+<title>מה הקצב? · RomanAI</title>
+<meta name="theme-color" content="#faf5ec">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{--bg:#faf5ec;--ink:#1e2a3f;--mut:#5c6373;--line:#e3d8c6;--navy:#1e3f78;--blue:#2f5da8;--rust:#b4502f;--gold:#f0b95a}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overscroll-behavior:none}
+  body{background:var(--bg);color:var(--ink);font-family:Alef,Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;user-select:none;-webkit-user-select:none}
+  header{text-align:center;padding:20px 16px 0}
+  .logo{font-weight:700;font-size:30px;line-height:1;direction:ltr}
+  .logo span{color:var(--rust)}
+  header p{margin:6px 0 0;font-size:17px;color:var(--mut)}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 12px 20px;min-height:0}
+  h1{font-size:26px;margin:0;text-align:center}
+  .kw{position:relative;width:min(92vw,calc(100svh - 300px),460px);min-width:250px;aspect-ratio:1;touch-action:none;cursor:grab;outline:none}
+  .kw:active{cursor:grabbing}
+  .kw svg{width:100%;height:100%;display:block;overflow:visible}
+  .kw:focus-visible #face{stroke:var(--gold);stroke-width:5}
+  #say{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;font-size:clamp(24px,7.4vw,34px);line-height:1.15;color:#fff;pointer-events:none;padding:0 27%}
+  .ends{width:min(92vw,460px);display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;direction:ltr}
+  .ends button{font:700 18px Alef,Arial,sans-serif;min-height:52px;border-radius:4px;border:2px solid var(--line);background:#fffdf8;color:var(--ink);padding:6px;cursor:pointer;direction:rtl}
+  .ends button:active{background:var(--line)}
+  .ends button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #st{min-height:26px;margin:6px 0 0;font-size:17px;color:var(--mut);text-align:center}
+  #gate{display:none;flex:1;place-items:center;text-align:center;padding:24px;font-size:22px;line-height:1.5}
+  body.off main{display:none} body.off #gate{display:grid}
+  .pulse{animation:pu .7s ease-out}
+  @keyframes pu{30%{transform:scale(1.04)}}
+  @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+  @media(max-height:600px){header{padding-top:10px}header p{display:none}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Roman<span>AI</span></div><p>הכשרות, נתונים ובינה מלאכותית</p></header>
+<main>
+  <h1>איזה קצב מתאים לכם עכשיו?</h1>
+  <div class="kw" id="k" role="slider" tabindex="0" aria-label="הקצב שמתאים לי" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" aria-valuetext="הקצב טוב">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs><radialGradient id="g" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#3d6cb9"/><stop offset="1" stop-color="#1e3f78"/></radialGradient></defs>
+      <g id="ticks"></g>
+      <path id="track" fill="none" stroke="#e3d8c6" stroke-width="9" stroke-linecap="round"/>
+      <path id="fill" fill="none" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="0" cy="8" rx="65" ry="64" fill="#1e2a3f" opacity=".14"/>
+      <circle id="face" r="64" fill="url(#g)" stroke="#16305d" stroke-width="2"/>
+      <g id="hand"><rect x="-4" y="-59" width="8" height="19" rx="3" fill="#f0b95a"/></g>
+    </svg>
+    <div id="say">הקצב טוב</div>
+  </div>
+  <div class="ends"><button type="button" data-v="-60">יותר לאט</button><button type="button" data-v="0">הקצב טוב</button><button type="button" data-v="60">יותר מהר</button></div>
+  <p id="st" role="status">מסובבים את הכפתור</p>
+</main>
+<div id="gate"><p id="gt">העמוד הזה נפתח מה-QR שעל המסך בהכשרה.</p></div>
+<script src="api.js?v=1"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, k=$('k'), SPAN=135;
+  var code=new URLSearchParams(location.search).get('s')||'', id='';
+  function gate(t){ if(t) $('gt').textContent=t; document.body.classList.add('off'); }
+  if(!/^[a-z0-9]{4,12}$/.test(code)){ gate(); return; }
+  try{ id=localStorage.getItem('kezev_id')||''; }catch(e){}
+  if(!/^[a-z0-9]{8,24}$/.test(id)){
+    var b=new Uint8Array(10); crypto.getRandomValues(b); id=Array.prototype.map.call(b,function(x){return (x%36).toString(36)}).join('');
+    try{ localStorage.setItem('kezev_id',id); }catch(e){}
+  }
+  /* ---- knob ---- */
+  var v=0, detent=0;
+  function pt(deg,r){ var a=deg*Math.PI/180; return [(Math.sin(a)*r).toFixed(2),(-Math.cos(a)*r).toFixed(2)]; }
+  function arc(a,c,r){ var p=pt(a,r),q=pt(c,r); return 'M'+p+'A'+r+' '+r+' 0 '+(Math.abs(c-a)>180?1:0)+' '+(c>a?1:0)+' '+q; }
+  $('track').setAttribute('d',arc(-SPAN,SPAN,82));
+  var T=''; for(var i=-10;i<=10;i++){ var p=pt(i*SPAN/10,i%5?92:90), q=pt(i*SPAN/10,97); T+='<path d="M'+p+'L'+q+'" stroke="'+(i===0?'#1e2a3f':'#bfb29c')+'" stroke-width="'+(i===0?3:1.6)+'" stroke-linecap="round"/>'; } $('ticks').innerHTML=T;
+  function draw(){
+    var d=v/100*SPAN, w=KZ.words(v);
+    $('hand').setAttribute('transform','rotate('+d+')');
+    $('fill').setAttribute('d',Math.abs(d)<1?'':arc(0,d,82)); $('fill').setAttribute('stroke',v>0?'#b4502f':'#2f5da8');
+    $('say').textContent=w; k.setAttribute('aria-valuenow',Math.round(v)); k.setAttribute('aria-valuetext',w);
+    var n=Math.round(v/10); if(n!==detent){ detent=n; if(navigator.vibrate) try{navigator.vibrate(n===0?18:6)}catch(e){} }
+  }
+  function set(x){ v=Math.max(-100,Math.min(100,x)); draw(); }
+  function glide(to){ var a=v,t0=performance.now(); (function f(t){ var q=Math.min(1,Math.max(0,(t-t0)/260)); v=a+(to-a)*(1-Math.pow(1-q,3)); draw(); if(q<1) requestAnimationFrame(f); else v=to; })(t0); }
+  var last=null, moved=0, start=null;
+  function ang(e){ var r=k.getBoundingClientRect(), x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2; return {a:Math.atan2(x,-y)*180/Math.PI, r:Math.hypot(x,y)/(r.width/2)*100}; }
+  k.addEventListener('pointerdown',function(e){ k.setPointerCapture(e.pointerId); last=ang(e).a; moved=0; start=v; e.preventDefault(); });
+  k.addEventListener('pointermove',function(e){ if(last===null) return; var a=ang(e).a, d=a-last; if(d>180)d-=360; if(d<-180)d+=360; last=a; moved+=Math.abs(d); set(v+d/SPAN*100); });
+  function up(e){ if(last===null) return; last=null;
+    if(moved<4 && e.type==='pointerup'){ var p=ang(e); if(p.r>58 && Math.abs(p.a)<=SPAN+8){ var to=Math.max(-100,Math.min(100,p.a/SPAN*100)); glide(to); choose(to); } else set(start); return; }
+    if(Math.abs(v)<8) glide(0); choose(Math.abs(v)<8?0:v); }
+  k.addEventListener('pointerup',up); k.addEventListener('pointercancel',up);
+  k.addEventListener('keydown',function(e){ var s={ArrowRight:10,ArrowUp:10,ArrowLeft:-10,ArrowDown:-10}[e.key]; if(e.key==='Home') set(-100); else if(e.key==='End') set(100); else if(s) set(Math.round(v/10)*10+s); else return; e.preventDefault(); choose(v); });
+  document.querySelectorAll('.ends button').forEach(function(b){ b.onclick=function(){ glide(+b.dataset.v); choose(+b.dataset.v); }; });
+  /* ---- server ---- */
+  var round=null, want=null, timer=0, busy=false, tries=0, resetT=0;
+  function choose(x){ want=Math.round(x); $('st').textContent='שולח…'; clearTimeout(timer); timer=setTimeout(send,350); }
+  function send(){
+    if(busy||want===null) return; busy=true; var x=want;
+    KZ.call({a:'vote',s:code,id:id,v:x}).then(function(r){
+      busy=false; if(bad(r)) return; if(!r.ok||r.mine!==x) throw 0;
+      tries=0; if(want!==x){ send(); return; } want=null; round=r.round; plan(r.left);
+      $('st').textContent='נשלח. אפשר לשנות בכל רגע';
+    }).catch(function(){ busy=false; tries++; if(tries>3) $('st').textContent='אין חיבור כרגע. מנסה שוב…'; timer=setTimeout(send,Math.min(8000,700*tries)+Math.random()*600); });
+  }
+  function bad(r){ if(r.err==='code'){ clearTimeout(timer); clearTimeout(resetT); gate('ההכשרה הזו הסתיימה, או שנפתחה הכשרה חדשה. סורקים שוב את ה-QR שעל המסך.'); return true; } return false; }
+  function plan(left){ clearTimeout(resetT); resetT=setTimeout(function(){ ping(); },left+1500+Math.random()*4000); }
+  function fresh(){ if(last!==null) last=null; glide(0); k.classList.remove('pulse'); void k.offsetWidth; k.classList.add('pulse'); $('st').textContent='התחלנו מחדש. מה הקצב עכשיו?'; }
+  function ping(a){
+    return KZ.call({a:a||'ping',s:code,id:id}).then(function(r){
+      if(bad(r)||!r.ok) return r.ok;
+      if(round!==null && r.round!==round && want===null){ if(r.mine===null) fresh(); }
+      else if(round===null && r.mine!==null && want===null && last===null) glide(r.mine);
+      round=r.round; plan(r.left); return true;
+    });
+  }
+  (function join(n){ ping('join').then(function(ok){ if(!ok && n<8 && !document.body.classList.contains('off')) setTimeout(function(){join(n+1)},1500+Math.random()*2500); }).catch(function(){ if(n<8) setTimeout(function(){join(n+1)},2500); }); })(0);
+  setInterval(function(){ if(!document.hidden && want===null) ping().catch(function(){}); },40000+Math.random()*10000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden && want===null) ping().catch(function(){}); });
+  draw();
+})();
+</script>
+</body>
+</html>

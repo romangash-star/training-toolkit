@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>הקצב עכשיו</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#faf5ec;color:#1e2a3f;font-family:Alef,Arial,sans-serif;min-height:100svh}
+  main{max-width:480px;margin:0 auto;padding:16px 14px 28px}
+  canvas{display:block;width:100%;height:260px}
+  .e{display:flex;justify-content:space-between;direction:ltr;padding:0 26px;font-size:16px;color:#5c6373;margin-top:-6px}
+  h1{font-size:32px;text-align:center;margin:12px 0 2px}
+  #sub{text-align:center;margin:0;font-size:17px;color:#5c6373;min-height:26px}
+  .c{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px;direction:ltr}
+  .c div{background:#fffdf8;border:1px solid #e3d8c6;border-radius:8px;text-align:center;padding:8px 4px;direction:rtl;font-size:16px}
+  .c b{display:block;font-size:30px;line-height:1.1}
+  .b{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+  button{font:700 18px Alef,Arial,sans-serif;min-height:58px;border-radius:4px;border:2px solid #2f5da8;background:#fffdf8;color:#2f5da8;cursor:pointer;padding:6px 10px}
+  button.on{background:#2f5da8;color:#fff} button.main{grid-column:1/-1;background:#b4502f;border-color:#b4502f;color:#fff}
+  button.quiet{grid-column:1/-1;border-color:#c9bda8;color:#5c6373;font-size:16px;min-height:48px}
+  button:focus-visible{outline:3px solid #f0b95a;outline-offset:2px} button:disabled{opacity:.55}
+</style>
+</head>
+<body>
+<main id="m" hidden>
+  <canvas id="r" role="img" aria-label="רומן רץ על סרגל הקצב"></canvas>
+  <div class="e" aria-hidden="true"><span>לאט</span><span>מהר</span></div>
+  <h1 id="w">רגע…</h1><p id="sub"></p>
+  <div class="c"><div><b id="s">0</b>יותר לאט</div><div><b id="g">0</b>הקצב טוב</div><div><b id="f">0</b>יותר מהר</div></div>
+  <div class="b">
+    <button class="main" id="reset">נושא חדש, לאפס את הבחירות</button>
+    <button id="show">הרץ על המסך</button><button id="qr">QR על המסך</button>
+    <button class="quiet" id="new">הכשרה חדשה (QR חדש)</button>
+  </div>
+</main>
+<main id="no" hidden><h1>העמוד הזה פרטי</h1></main>
+<script src="../api.js?v=1"></script><script src="../runner.js?v=1"></script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, K=(location.hash.match(/k=([\w-]+)/)||[])[1]||'';
+  try{ if(K) localStorage.setItem('kezev_k',K); else K=localStorage.getItem('kezev_k')||''; }catch(e){}
+  if(!K){ $('no').hidden=false; return; }
+  $('m').hidden=false; var run=Runner($('r'),'../head.webp'), st=null, busy=0;
+  function paint(r){
+    if(!r.ok){ if(r.err==='key'){ $('m').hidden=true; $('no').hidden=false; } return; }
+    st=r; run.set(r.avg); $('w').textContent=r.n?KZ.words(r.avg):'עוד לא בחרו';
+    $('sub').textContent=r.n+' בחרו, '+r.joined+' סרקו · איפוס בעוד '+Math.max(1,Math.ceil(r.left/60000))+' דק׳';
+    $('s').textContent=r.slow; $('g').textContent=r.good; $('f').textContent=r.fast;
+    $('show').classList.toggle('on',!!r.show); $('show').textContent=r.show?'הרץ מוצג. להסתיר':'להציג את הרץ';
+    $('qr').classList.toggle('on',!!r.qr); $('qr').textContent=r.qr?'ה-QR מוצג. להסתיר':'להציג את ה-QR';
+  }
+  function go(p){ busy++; var q=Object.assign({k:K},p); return KZ.call(q).then(paint).catch(function(){ $('sub').textContent='אין חיבור. מנסה שוב…'; }).finally(function(){busy--}); }
+  function act(b,p){ b.disabled=true; go(p).finally(function(){b.disabled=false}); }
+  $('reset').onclick=function(){ act(this,{a:'reset'}); };
+  $('show').onclick=function(){ act(this,{a:'set',show:st&&st.show?0:1}); };
+  $('qr').onclick=function(){ act(this,{a:'set',qr:st&&st.qr?0:1}); };
+  $('new').onclick=function(){ if(confirm('לפתוח הכשרה חדשה? מי שסרק קודם יצטרך לסרוק שוב.')) act(this,{a:'new'}); };
+  (function loop(){ (document.hidden||busy?Promise.resolve():go({a:'state'})).then(function(){ setTimeout(loop,2500); }); })();
+  function wake(){ if(navigator.wakeLock&&!document.hidden) navigator.wakeLock.request('screen').catch(function(){}); } wake(); document.addEventListener('visibilitychange',wake);
+})();
+</script>
+</body>
+</html>
