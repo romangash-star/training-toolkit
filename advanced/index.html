@@ -3,145 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>בינה מלאכותית למתקדמים · רשימת הפרומפטים</title>
-<meta name="description" content="פרומפטים מוכנים להעתקה לעובדי רשויות: Gemini Canvas ו-Copilot, נתונים ב-Google Sheets וב-Excel, וסקילים מותאמים לרשות מקומית.">
+<title>בינה מלאכותית למתקדמים · קבצים ופרומפטים</title>
+<meta name="description" content="קבצים לתרגול ופרומפטים מוכנים לעובדי רשויות: נתונים פתוחים, קבצים פיקטיביים, Gemini Canvas, Copilot, Sheets, Excel וסקילים לרשות מקומית.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;line-height:1.55}
-  .w{max-width:920px;margin:0 auto;padding:28px 20px 56px}
-  h1{font-size:clamp(30px,6vw,44px);line-height:1.12;margin:0;text-wrap:balance}
-  .lead{font-size:20px;color:var(--ink-muted);margin:8px 0 0}
-  .how{font-size:17px;margin:14px 0 0}
-  mark{background:#FCEBD3;color:#7a4a17;border-radius:4px;padding:0 3px}
-  .jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 0}
-  .jump a{display:flex;flex-direction:column;gap:2px;min-height:84px;justify-content:center;padding:12px 16px;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:19px;line-height:1.25}
-  .jump a small{font-weight:400;font-size:15px;color:var(--on-dark-soft)}
-  .jump a:hover{background:var(--blue)}
-  .jump a.b{background:var(--blue-tint);color:var(--navy)} .jump a.b small{color:var(--ink-muted)} .jump a.b:hover{background:var(--blue-line)}
-  section{margin-top:48px;scroll-margin-top:80px}
-  h2{font-size:clamp(23px,4vw,29px);line-height:1.25;margin:0}
-  h2 .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-size:20px;margin-inline-end:10px}
-  .sl{font-size:18px;color:var(--ink-muted);margin:8px 0 0}
-  .tip{background:var(--blue-tint);border-radius:8px;padding:14px 18px;margin:14px 0 0;font-size:16.5px}
-  .tip p{margin:0}.tip p+p{margin-top:8px}.tip b{color:var(--navy)}
-  details.g{border:1.5px solid var(--line);border-radius:8px;background:var(--surface-card);margin-top:12px;scroll-margin-top:80px}
-  details.g>summary{display:flex;align-items:center;gap:12px;padding:14px 18px;min-height:56px;cursor:pointer;list-style:none;font-weight:700;font-size:20px}
-  details.g>summary::-webkit-details-marker{display:none}
-  details.g>summary::before{content:"+";flex:none;width:30px;height:30px;border-radius:4px;background:var(--blue-tint);color:var(--blue);display:grid;place-items:center;font-size:22px;line-height:1}
-  details.g[open]>summary::before{content:"\2212"}
-  details.g>summary small{margin-inline-start:auto;font-weight:400;font-size:15px;color:var(--ink-muted);white-space:nowrap}
-  details.g[open]>summary{border-bottom:1.5px solid var(--line)}
-  .in{padding:14px 18px 18px;display:grid;gap:12px}
-  .in>.note{margin:0;font-size:16px;color:var(--ink-muted)}
-  .card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:#fff}
-  .card .t{display:flex;align-items:center;gap:10px}
-  .card h3,.card h4{flex:1;font-size:18px;line-height:1.3;margin:0}
-  .card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-sans);font-size:16px;line-height:1.65;margin:10px 0 0}
-  .card mark{cursor:text}.card mark:focus{outline:2px solid var(--blue);background:#fff}
-  button{font-family:inherit;cursor:pointer}
-  .copy{flex:none;min-height:44px;min-width:92px;padding:8px 16px;border:1.5px solid var(--blue);border-radius:4px;background:var(--blue);color:#fff;font-weight:700;font-size:16px}
-  .copy:hover{background:var(--navy);border-color:var(--navy)}
-  .copy.sec{background:#fff;color:var(--blue)}.copy.sec:hover{background:var(--blue-tint)}
-  .copy.ok{background:var(--success);border-color:var(--success);color:#fff}
-  .first{border:3px solid var(--blue);margin-top:16px}.first h3{font-size:21px}
-  .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;align-items:start}
-  .skill .who{font-size:15px;color:var(--ink-muted);margin:2px 0 0}
-  .skill code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:15px;background:var(--blue-tint);color:var(--navy);border-radius:4px;padding:2px 7px}
-  .skill .d{font-size:16px;margin:8px 0 0}
-  .skill details{margin-top:8px}.skill details summary{cursor:pointer;font-weight:700;color:var(--blue);padding:8px 0;font-size:16px}
-  .skill .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.skill .btns .copy{flex:1 1 150px}
-  h3.k{font-size:21px;margin:30px 0 0}
-  .file{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;border:1.5px solid var(--line);border-radius:8px;background:var(--surface-card);padding:16px 18px;margin-top:14px}
-  .file div{flex:1 1 380px}.file h3{margin:0;font-size:19px}.file p{margin:4px 0 0;font-size:16px;color:var(--ink-muted)}
-  .file a.dl{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:4px;background:var(--brand);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-  .file a.dl:hover{background:var(--brand-deep)}
-  .src{font-size:15px;color:var(--ink-muted);margin:16px 0 0}.src a,.more a,.file p a{color:var(--blue)}
-  .more{font-size:17px;margin:16px 0 0}
-  .toast{position:fixed;bottom:24px;right:50%;transform:translate(50%,20px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:8px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:90}
-  .toast.on{opacity:1;transform:translate(50%,0)}
-  @media(max-width:700px){.jump{grid-template-columns:1fr 1fr}.skills{grid-template-columns:minmax(0,1fr)}.in{padding:12px}.card{padding:12px}}
-</style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=45">
+<link rel="stylesheet" href="adv.css?v=4">
 </head>
 <body>
 <main class="w">
   <h1>בינה מלאכותית למתקדמים</h1>
-  <p class="lead">רשימת הפרומפטים</p>
-  <p class="how">מחליפים את מה ש<mark>מסומן</mark>, לוחצים על ״העתקה״ ומדביקים ב-Gemini או ב-Copilot. עובדים רק עם קבצים בלי פרטים מזהים.</p>
-  <nav class="jump" aria-label="חלקי היום">
+  <p class="lead">קבצים לעבודה ורשימת הפרומפטים</p>
+  <p class="how">מורידים קובץ, בוחרים פרומפט, ומדביקים ב-Gemini או ב-Copilot. עובדים רק עם קבצים בלי פרטים מזהים.</p>
+  <nav class="jump" aria-label="חלקי העמוד">
+    <a class="wide" href="#files">קבצים לעבודה<small>נתונים פתוחים וקבצים פיקטיביים, להורדה</small></a>
     <a href="#canvas">1. Canvas<small>אתר, מצגת, טקסט</small></a>
     <a href="#data">2. נתונים<small>Sheets ו-Excel</small></a>
     <a href="#skills">3. סקילים<small>העוזר האישי שלכם</small></a>
     <a class="b" href="#bonus">בונוס<small>מחקר, NotebookLM, שיר</small></a>
   </nav>
-  <div id="parts"></div>
 
-  <section id="skills">
-    <h2><span class="n">3</span>סקילים: העוזר האישי שלכם</h2>
-    <p class="sl">סקיל הוא דף נהלים קצר. כותבים אותו פעם אחת, וה-AI עובד לפיו בכל פעם.</p>
-    <div class="card first" id="builder"><div class="t"><h3></h3><button type="button" class="copy">העתקה</button></div><pre></pre></div>
-    <div class="tip">
-      <p><b>ב-Gemini, חשבון פרטי (18+):</b> בתפריט הצד Customize, ואז Skills ו-Create. ממלאים שם, תיאור והוראות. בשיחה מקלידים / ובוחרים את הסקיל.</p>
-      <p><b>ב-Gemini, חשבון עבודה:</b> אם אין Skills, יוצרים Gem ומדביקים בו את אותן הוראות.</p>
-      <p><b>ב-Copilot:</b> עם רישיון Premium יש Skills. בלי רישיון, מדביקים את הסקיל בתחילת שיחה.</p>
-    </div>
-    <div id="improve"></div>
-    <h3 class="k">סקילים שנדלקים לבד</h3>
-    <p class="sl">Gemini קורא את התיאור, ומפעיל את הסקיל כשהוא מתאים לבקשה. אם הוא לא נדלק, מפעילים עם /.</p>
-    <div class="skills" id="auto"></div>
-    <h3 class="k">סקילים שמפעילים כשצריך</h3>
-    <p class="sl">מקלידים / ואת השם, ומצרפים את החומר.</p>
-    <div class="skills" id="call"></div>
-    <p class="src">חלק מהסקילים הם עיבוד לעברית ולרשויות בישראל של רעיונות מתוך <a href="https://github.com/BrianPillmore/MayorGPT" target="_blank" rel="noopener">MayorGPT</a> ו-<a href="https://github.com/Maryland-State-Innovation-Team/Maryland-Agent-Skills" target="_blank" rel="noopener">Maryland Agent Skills</a>, שניהם ברישיון MIT. לפני שימוש קבוע, בודקים את הסקיל מול הנהלים של הרשות.</p>
+  <section id="files">
+    <h2>קבצים לעבודה</h2>
+    <p class="sl">אין לכם קובץ משלכם? בוחרים אחד מכאן ומורידים.</p>
+    <h3 class="k" id="open-files">קבצים מנתונים פתוחים</h3>
+    <p class="sl">נתונים ציבוריים אמיתיים, בלי פרטים מזהים. בכל קובץ יש גיליון שמסביר מאיפה הוא.</p>
+    <div class="files" id="fopen"></div>
+    <p class="more">מחפשים קובץ על הרשות שלכם? <a href="https://data.gov.il" target="_blank" rel="noopener">data.gov.il</a> · <a href="https://next.obudget.org" target="_blank" rel="noopener">מפתח התקציב</a> · <a href="https://www.cbs.gov.il" target="_blank" rel="noopener">הלמ״ס</a></p>
+    <h3 class="k" id="fake-files">קבצים פיקטיביים</h3>
+    <p class="fake"><b>הכול בדוי.</b> אין כאן תושבים, עובדים או נתונים אמיתיים.</p>
+    <div class="files" id="ffake"></div>
+    <div id="fcity"></div>
   </section>
 
-  <section id="bonus">
-    <h2>בונוס</h2>
-    <div id="bonusl"></div>
+  <section id="prompts">
+    <h2>הפרומפטים</h2>
+    <p class="sl">פותחים נושא ובוחרים פרומפט. כל פרומפט נפתח בעמוד משלו, עם כפתור חזרה לרשימה.</p>
+    <div id="parts"></div>
+    <section id="skills">
+      <h2><span class="n">3</span>סקילים: העוזר האישי שלכם</h2>
+      <p class="sl">סקיל הוא דף נהלים קצר. כותבים אותו פעם אחת, וה-AI עובד לפיו בכל פעם.</p>
+      <div id="skillsl"></div>
+      <p class="src">חלק מהסקילים הם עיבוד לעברית ולרשויות בישראל של רעיונות מתוך <a href="https://github.com/BrianPillmore/MayorGPT" target="_blank" rel="noopener">MayorGPT</a> ו-<a href="https://github.com/Maryland-State-Innovation-Team/Maryland-Agent-Skills" target="_blank" rel="noopener">Maryland Agent Skills</a>, שניהם ברישיון MIT. לפני שימוש קבוע, בודקים את הסקיל מול הנהלים של הרשות.</p>
+    </section>
+    <section id="bonus">
+      <h2>בונוס</h2>
+      <div id="bonusl"></div>
+    </section>
   </section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.RP={};</script>
 <script src="bank.js?v=1"></script>
-<script>
-(()=>{
-  'use strict';
-  const A=window.ADV, $=id=>document.getElementById(id);
-  const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const H=x=>E(x).replace(/\{\{([\s\S]*?)\}\}/g,(_,v)=>`<mark contenteditable="true" role="textbox" spellcheck="false" aria-label="להחלפה">${v}</mark>`);
-  const card=i=>`<article class="card"><div class="t"><h4>${E(i[0])}</h4><button type="button" class="copy" aria-label="העתקה: ${E(i[0])}">העתקה</button></div><pre>${H(i[1])}</pre></article>`;
-  const group=(g,open)=>`<details class="g" id="${g.k}"${open?' open':''}><summary>${E(g.t)}<small>${g.items.length} פרומפטים</small></summary><div class="in">${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(card).join('')}</div></details>`;
-  const FILE=`<div class="file"><div><h3>קובץ לתרגול: תקציב עיריית רמת גן, 2020 עד 2022</h3><p>1,194 סעיפים, מנתונים פתוחים של <a href="https://next.obudget.org/i/org/municipality/500286000" target="_blank" rel="noopener">מפתח התקציב</a>. שימו לב: הקובץ חלקי, וחסרים בו פרקי הוצאות כמו רווחה. ההסבר בגיליון השני.</p></div><a class="dl" href="files/ramat-gan-budget.xlsx" download>הורדת הקובץ (Excel)</a></div>`;
-  $('parts').innerHTML=A.parts.map(p=>`<section id="${p.k}"><h2><span class="n">${p.n}</span>${E(p.t)}</h2><p class="sl">${E(p.lead)}</p><div class="tip">${p.tip.map(t=>`<p>${t}</p>`).join('')}</div>${FILE}${p.groups.map(g=>group(g)).join('')}${p.k==='data'?'<p class="more">רוצים עוד? <a href="../data/excel-prompts/">בנק של 132 פרומפטים לאקסל</a></p>':''}</section>`).join('');
-  $('builder').querySelector('h3').textContent=A.builder.t; $('builder').querySelector('pre').innerHTML=H(A.builder.x);
-  $('improve').innerHTML=group({k:'improve-skill',t:'לשפר, להמיר ולבדוק סקיל',items:A.improve});
-  $('bonusl').innerHTML=A.bonus.map(g=>group(g)).join('');
-  const full=s=>`שם: ${s.id}\nתיאור: ${s.desc}\n\nהוראות:\n${s.body}`;
-  const skill=s=>`<article class="card skill" id="${s.id}"><h4>${E(s.t)}</h4><p class="who"><code>/${s.id}</code> · ${E(s.who)}</p><p class="d">${E(s.desc)}</p><details><summary>ההוראות המלאות</summary><pre>${E(s.body)}</pre></details><div class="btns"><button type="button" class="copy" data-s="${s.id}" data-m="make">ליצירת סקיל</button><button type="button" class="copy sec" data-s="${s.id}" data-m="chat">לשיחה רגילה</button></div></article>`;
-  ['auto','call'].forEach(w=>$(w).innerHTML=A.skills.filter(s=>s.when===w).map(skill).join(''));
-  let tm; const toast=t=>{ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tm); tm=setTimeout(()=>e.classList.remove('on'),1800); };
-  const put=async t=>{ try{ await navigator.clipboard.writeText(t); return true; }catch(_){ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.append(a); a.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} a.remove(); return ok; } };
-  document.addEventListener('click',async e=>{
-    const b=e.target.closest('.copy'); if(!b) return;
-    let t;
-    if(b.dataset.s){ const s=A.skills.find(x=>x.id===b.dataset.s);
-      t=(b.dataset.m==='make'?'צור לי Skill לפי ההגדרות האלה, בלי לשנות את הכללים:\n\n':'עבוד בשיחה הזאת לפי הנוהל הבא. אשר במשפט אחד, וחכה לבקשה שלי.\n\n')+full(s); }
-    else t=b.closest('.card').querySelector('pre').textContent;
-    const ok=await put(t); toast(ok?'הועתק. עכשיו מדביקים בצ׳אט':'ההעתקה נחסמה. סמנו את הטקסט והעתיקו ידנית');
-    if(!ok) return; const o=b.dataset.o||(b.dataset.o=b.textContent); b.textContent='הועתק ✓'; b.classList.add('ok');
-    setTimeout(()=>{ b.textContent=o; b.classList.remove('ok'); },1600);
-  });
-  document.addEventListener('paste',e=>{ if(!e.target.closest||!e.target.closest('mark')) return; e.preventDefault(); document.execCommand('insertText',false,(e.clipboardData.getData('text/plain')||'').replace(/\r/g,'')); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.closest&&e.target.closest('mark')){ e.preventDefault(); e.target.blur(); } });
-  const go=()=>{ const el=location.hash&&document.getElementById(location.hash.slice(1)); if(!el) return; if(el.matches('details')) el.open=true; el.scrollIntoView(); };
-  window.addEventListener('hashchange',go); go();
-})();
-</script>
+<script src="files.js?v=1"></script>
+<script src="app.js?v=3"></script>
 <script src="../assets/site.js?v=45" data-crumbs='כל ההכשרות|../'></script>
 </body>
 </html>
