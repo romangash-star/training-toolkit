@@ -70,6 +70,7 @@
     <p class="src">הנתונים הורדו ב-13.12.2026 מאתרי הממשלה, הלמ״ס, ״מפתח התקציב״ והרשויות. בכל קובץ מהאתר שלנו יש גיליון ״על הקובץ״ עם המקור ומה חסר בו. לפני שימוש רשמי, בודקים מול המקור.</p>
     <a class="fbtn" href="../#data"><span>מה עושים עם הקובץ?<small>הפרומפטים לעבודה עם נתונים</small></span></a>
   </div>
+<div data-scene="strip" data-train="1"></div>
 </main>
 
 <script>window.RP={};</script>
@@ -152,8 +153,8 @@
   function show(){
     const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>String(x[0])===h);
     $('home').hidden=!!a; $('one').hidden=!a;
-    if(!a){ cur=null; document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
-    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all';
+    if(!a){ cur=null; document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const hr0=document.querySelector('.wayfind .here'); if(hr0) hr0.textContent='קבצים לעבודה'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
+    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all'; const hr=document.querySelector('.wayfind .here'); if(hr) hr.textContent=a[1];
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
     brand(a);
     chips(a,[...a[6].map(kindOf),...(a[8]?['link']:[]),...T.map((t,i)=>a[5][i]?'xlsx':'').filter(Boolean)]);
@@ -164,5 +165,6 @@
 })();
 </script>
 <script src="../../assets/site.js?v=45" data-crumbs='כל ההכשרות|../../;העמקה בבינה מלאכותית|../'></script>
+<script src="../scene.js?v=1"></script>
 </body>
 </html>

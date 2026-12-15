@@ -74,7 +74,7 @@
   const refresh=()=>{ AU=authOf(); drawBar(); document.querySelectorAll('.au').forEach(e=>{ e.textContent=VAL[e.dataset.k](AU); }); };
   /* authorities.js and brand.js load only when needed */
   const load=src=>new Promise(r=>{ const s=document.createElement('script'); s.src=src; s.onload=s.onerror=()=>r(); document.head.append(s); });
-  const need=()=>Promise.all([window.AUTH?0:load('files/authorities.js'),window.BRAND?0:load('files/brand.js')]);
+  const need=()=>Promise.all([window.AUTH?0:load('files/authorities.js?v=5'),window.BRAND?0:load('files/brand.js?v=1')]);
   drawBar();
   if(AU.code) need().then(refresh);
   window.addEventListener('adv-auth',()=>need().then(refresh));

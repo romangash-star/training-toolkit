@@ -16,7 +16,7 @@
   const got={};
   const load=src=>got[src]||(got[src]=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.body.appendChild(s); }));
   let ready;
-  const ensure=()=>ready||(ready=Promise.all([load('files/authorities.js?v=4'),load('files/brand.js').catch(()=>{}),load('files/kinds.js').catch(()=>{})]).then(()=>{
+  const ensure=()=>ready||(ready=Promise.all([load('files/authorities.js?v=5'),load('files/brand.js?v=1').catch(()=>{}),load('files/kinds.js?v=1').catch(()=>{})]).then(()=>{
     if(!window.AUTH||!AUTH.a) throw new Error('no AUTH');
     ALL=AUTH.a.map(a=>({a,z:' '+Z(String(a[1]))}));
   }));
