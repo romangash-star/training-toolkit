@@ -15,13 +15,13 @@ open: [
 ],
 fake: [
  { id:'messages', t:'12 פניות תושבים', kind:'Word', f:'resident-messages.docx', name:'12 פניות תושבים - פיקטיבי.docx',
-   d:'תלונות, שאלות ותודה אחת. בשתי פניות יש פרטים מזהים בדויים, ומחפשים אותם.', use:['check-privacy','toshav-clear'] },
+   d:'תלונות, שאלות ותודה אחת. בשתי פניות יש פרטים מזהים בדויים, ומחפשים אותם.', use:['check-privacy','toshav-clear','wordread-4'] },
  { id:'meeting', t:'הערות מישיבת עבודה', kind:'Word', f:'meeting-notes.docx', name:'הערות מישיבת עבודה - פיקטיבי.docx',
-   d:'הערות מבולגנות על פסטיבל חורף. חלק מהדברים הוחלטו וחלק לא.', use:['summarize-meeting','build-faq'] },
+   d:'הערות מבולגנות על פסטיבל חורף. חלק מהדברים הוחלטו וחלק לא.', use:['summarize-meeting','build-faq','wordread-1'] },
  { id:'proc23', t:'נוהל פניות תושבים, גרסת 2023', kind:'Word', f:'procedure-2023.docx', name:'נוהל פניות תושבים 2023 - פיקטיבי.docx',
-   d:'הנוהל הישן. מורידים אותו יחד עם גרסת 2026.', use:['notebook-3'] },
+   d:'הנוהל הישן. מורידים אותו יחד עם גרסת 2026.', use:['notebook-3','wordread-2'] },
  { id:'proc26', t:'נוהל פניות תושבים, גרסת 2026', kind:'Word', f:'procedure-2026.docx', name:'נוהל פניות תושבים 2026 - פיקטיבי.docx',
-   d:'הנוהל החדש. טוב להשוואה, ולהפיכת נוהל לסקיל.', use:['notebook-3','improve-skill-2'] },
+   d:'הנוהל החדש. טוב להשוואה, ולהפיכת נוהל לסקיל.', use:['notebook-3','improve-skill-2','wordread-2'] },
  { id:'quotes', t:'חמש הצעות מחיר לשיפוץ גינות', rows:5, kind:'Excel', f:'price-quotes.xlsx', name:'הצעות מחיר לשיפוץ גינות - פיקטיבי.xlsx',
    d:'עם תנאי סף ומשקלות. לא כל ההצעות עומדות בתנאים.', use:['compare-quotes'] },
  { id:'summer', t:'פעילויות קיץ', rows:48, kind:'Excel', f:'summer-activities.xlsx', name:'פעילויות קיץ - פיקטיבי.xlsx',
@@ -111,6 +111,8 @@ city: [
 ],
 cityZip: { href:'../data/practice-files/files/all.zip', name:'קבצים לתרגול - נתונים פיקטיביים.zip' },
 group: { dashboard:['budget','education','summer'], deck:['budget','census','education'], text:['summer','proc26','messages'], fix:['summer','budget'],
-  formulas:['budget','renewal'], check:['renewal','budget','accidents'], analyze:['budget','accidents','census'], sheetdash:['budget','summer','accidents'], notebook:['proc23','proc26'] },
+  formulas:['budget','renewal'], check:['renewal','budget','accidents'], analyze:['budget','accidents','census'], sheetdash:['budget','summer','accidents'], notebook:['proc23','proc26'],
+  slides:['budget','census','education'], slidecraft:['proc26','budget'], pptcopilot:['proc26','meeting'], pptfree:['budget','census'],
+  wordread:['proc26','meeting','messages'], wordcheck:['proc26','proc23'] },
 skill: { 'simplify-hebrew':['proc26'], 'verify-numbers':['budget','accidents'], 'explain-budget':['budget'], 'explain-service':['proc26'], 'check-accessibility':['proc26'], 'build-faq':['proc26'] }
 };

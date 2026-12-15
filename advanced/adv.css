@@ -179,13 +179,13 @@ a{color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.bus,.truck,.cl1,.mill,.od .train{animation:none}.bus{transform:translateX(960px)}.truck{transform:translateX(420px)}.od .train{transform:translateX(640px)}}
 .jump{gap:14px;margin-top:16px}
 .jump a,.jump a.b{position:relative;display:block;min-height:0;padding:18px;border-radius:8px;background:var(--surface-card);color:var(--ink);border:1.5px solid var(--line);border-top:6px solid var(--blue);font-weight:400;box-shadow:var(--shadow-card);transition:transform .15s,border-color .15s}
-.jump a:nth-child(2){border-top-color:#3E8B63}.jump a:nth-child(3){border-top-color:#D99A2B}.jump a:nth-child(4){border-top-color:var(--brand)}
+.jump a[href="#data"]{border-top-color:#3E8B63}.jump a[href="#decks"]{border-top-color:#7A5AA6}.jump a[href="#powerpoint"]{border-top-color:#A33A5B}.jump a[href="#word"]{border-top-color:#2B579A}.jump a[href="#skills"]{border-top-color:#D99A2B}.jump a[href="#bonus"]{border-top-color:var(--brand)}
 .jump svg{width:44px;height:44px;fill:none;stroke:var(--navy);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
 .jump b{display:block;font-size:22px;line-height:1.2}.jump a small{font-size:16.5px;color:var(--ink-muted)}.jump a:hover{background:var(--blue-tint);border-color:var(--blue);transform:translateY(-2px)}
 /* prompt topics: a coloured mark by each title (the same colours as the four tiles), cards with a light shadow */
 #parts>section>h2,#skills>h2,#bonus>h2{position:relative;padding-inline-start:18px;color:var(--navy)}
 #parts>section>h2::before,#skills>h2::before,#bonus>h2::before{content:"";position:absolute;inset-inline-start:0;top:.15em;bottom:.15em;width:7px;border-radius:2px;background:var(--blue)}
-#data>h2::before{background:#3E8B63}#skills>h2::before{background:#D99A2B}#bonus>h2::before{background:var(--brand)}
+#data>h2::before{background:#3E8B63}#decks>h2::before{background:#7A5AA6}#powerpoint>h2::before{background:#A33A5B}#word>h2::before{background:#2B579A}#skills>h2::before{background:#D99A2B}#bonus>h2::before{background:var(--brand)}
 #parts>section,#skills,#bonus{margin-top:22px}
 #prompts>#parts>section:first-child{margin-top:40px}
 details.g{box-shadow:var(--shadow-card);transition:border-color .15s}
