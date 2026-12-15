@@ -42,10 +42,8 @@ R(1418, 226, 13, 124, '#FBF3E4'); R(1413, 244, 23, 6, '#DCC7A0'); P('M1417 226q7
 P('M1392 318q21 -30 42 0z', '#3E8B63'); R(1392, 318, 42, 32, '#F0DCBC'); P('M1406 350v-14q7 -10 14 0v14z', '#7A5A3C')
 for x in (1378, 1448, 1520, 1592): cypress(x, G, 36)
 
-# ---- Haifa: terraces on the Carmel, a golden dome, and the port
+# ---- Haifa: terraces on the Carmel and the port (no golden dome: Roman asked to take it out)
 for i in range(6): L(f'M{1176-i*9} {G-28-i*17}h{64+i*4}', '#B9DDB0', 4)
-P(f'M1192 {G}L1202 {G-112}h12L1226 {G}z', '#EADFC6')
-R(1180, 218, 56, 24, '#FFFDF5'); win(1182, 222, 52, 20, 6, 1, '#9AA9BE', .45, .8, '#9AA9BE'); R(1192, 202, 32, 16, '#FFFDF5'); P('M1194 202q0 -24 14 -28q14 4 14 28z', '#E2AC3A'); R(1207, 166, 2, 9, '#C99A36')
 for x, y, w, h in ((1106, 226, 26, 40), (1138, 212, 24, 44), (1252, 238, 28, 44), (1286, 262, 28, 40), (1082, 262, 28, 42), (1120, 278, 30, 40), (1268, 298, 34, 40)):
     R(x, y, w, h, random.choice(('#FBF3E4', '#E9EEF6', '#F3E3C8'))); win(x+2, y+3, w-4, h-6, 3, 4, '#7E97BC')
 for x in (1150, 1168, 1244, 1306, 1322): tree(x, G-30 if x < 1200 else G-14, 10)

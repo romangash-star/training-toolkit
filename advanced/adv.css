@@ -199,3 +199,8 @@ details.p[open]>summary{box-shadow:inset -4px 0 0 var(--blue)}
 @media(max-width:700px){.top .w{padding-top:14px}.top .scn-banner{height:52px}.od-txt{padding:16px 16px 10px}.od-view{height:190px}.od-pick{padding:14px 16px}.od-pick label{font-size:19px}.cbx{flex-basis:100%}
 .acard{padding:18px 16px 20px}.acard .scn-corner{display:none}.ac-head h3{font-size:24px}.ac-top{grid-template-columns:minmax(0,1fr)}.ac-go,.ac-sec{flex:1 1 100%}.jump a{padding:14px}.jump b{font-size:20px}}
 .ac-ic .ki{font-size:20px;line-height:1}
+
+/* 15.12: "בחירת רשות" is the main way in: a big button, not a small link */
+.od .od-all{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:4px;background:#f0b95a;color:#1e2a3f;font-size:20px;font-weight:700;text-decoration:none;white-space:nowrap}
+.od .od-all:hover{background:#f5c975;text-decoration:none}
+.od .od-all:focus-visible{outline:3px solid #fff;outline-offset:2px}

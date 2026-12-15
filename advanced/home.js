@@ -87,8 +87,7 @@
     const logo=B&&B.l?'files/'+String(B.l).replace(/^\.?\//,''):'';
     const ext=(logo.match(/\.(png|svg|jpe?g|webp|gif)$/i)||['.png'])[0];
     card.dataset.code=code;
-    card.innerHTML=`<div data-scene="corner"></div>
-      <div class="ac-head">${logo?`<img class="ac-logo" src="${E(logo)}" alt="הסמל של ${E(a[1])}" width="64" height="64">`:`<span class="ac-logo ac-ini"${cols[0]?` style="background:${cols[0]}"`:''} aria-hidden="true">${E(String(a[1]).trim()[0]||'')}</span>`}
+    card.innerHTML=`      <div class="ac-head">${logo?`<img class="ac-logo" src="${E(logo)}" alt="הסמל של ${E(a[1])}" width="64" height="64">`:`<span class="ac-logo ac-ini"${cols[0]?` style="background:${cols[0]}"`:''} aria-hidden="true">${E(String(a[1]).trim()[0]||'')}</span>`}
         <div><h3 tabindex="-1">${E(a[1])}</h3><p>${E(a[2])} · מחוז ${E(a[3])} · ${N(a[4])} תושבים</p></div></div>
       <p class="ac-n"><b>${n} קבצים</b> על ${E(a[1])}, מוכנים להורדה. למשל:</p>
       <ul class="ac-top">${pick.map(f=>{ const k=kindOf(f); return `<li><span class="ac-ic" title="${E(k.label)}">${k.icon}</span><span>${E(f.t)}</span></li>`; }).join('')}</ul>

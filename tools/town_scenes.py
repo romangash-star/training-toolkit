@@ -1,6 +1,6 @@
 """The open-data scene on /advanced/: the strip of Israeli towns from tools/israel_scene.py, plus a railway under the road
-with a small train that travels from north (right) to south (left) and loops. Writes the SVG into advanced/index.html
-between <!--scene--> and <!--/scene-->. Run from the repo root: python tools/town_scenes.py
+with a small train that travels from north (right) to south (left) and loops. Writes assets/town-scene.svg, the band that
+site.js puts at the top of every page. Run from the repo root: python tools/town_scenes.py
 (this file reuses the drawing of israel_scene.py without changing it; run this one, not that one, for the page)"""
 import re
 
@@ -40,8 +40,12 @@ train = ('<g class="train"><g transform="scale(1.35)">' + car(0, 96, True) + '<r
          + car(101, 92) + '<rect x="193" y="14" width="5" height="8" fill="#6B7A90"/>' + car(198, 92) + '</g></g>')
 x.append(f'<g transform="translate(0 425)">{train}</g>')
 
-svg = f'<svg viewBox="0 0 {W} {H}" aria-hidden="true" preserveAspectRatio="xMidYMax slice">{sky}{"".join(o)}{"".join(x)}</svg>'
-p = 'advanced/index.html'
-raw = open(p, 'rb').read().decode('utf8')
-raw, n = re.subn(r'(<!--scene-->).*?(<!--/scene-->)', lambda m: m[1] + svg + m[2], raw, flags=re.S); assert n == 1
-open(p, 'wb').write(raw.encode('utf8')); print(len(svg) // 1024, 'KB')
+STYLE = ('<style>.bus{animation:bus 34s linear infinite}.truck{animation:truck 46s linear infinite}.cl1{animation:drift 40s ease-in-out infinite alternate}'
+         '.mill{transform-origin:320px 258px;animation:mill 16s linear infinite}.train{animation:train 30s linear infinite}'
+         '@keyframes bus{from{transform:translateX(-140px)}to{transform:translateX(1640px)}}@keyframes truck{from{transform:translateX(1640px)}to{transform:translateX(-140px)}}'
+         '@keyframes train{from{transform:translateX(1640px)}to{transform:translateX(-420px)}}@keyframes drift{to{transform:translateX(70px)}}@keyframes mill{to{transform:rotate(360deg)}}'
+         '@media(prefers-reduced-motion:reduce){.bus,.truck,.cl1,.mill,.train{animation:none}.bus{transform:translateX(960px)}.truck{transform:translateX(420px)}.train{transform:translateX(640px)}}</style>')
+# the top of the sky is cut off, so the band on every page stays short
+svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 138 {W} {H-138}" preserveAspectRatio="xMidYMax slice">'
+       f'{STYLE}<rect x="0" y="138" width="{W}" height="{H-138}" fill="#E6EEF7"/>{sky}{"".join(o)}{"".join(x)}</svg>')
+open('assets/town-scene.svg', 'w', encoding='utf8', newline='\n').write(svg); print(len(svg) // 1024, 'KB')

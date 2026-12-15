@@ -206,6 +206,14 @@
     });
     document.querySelectorAll('button.mic:not([aria-label])').forEach(function(b){ b.setAttribute('aria-label','הכתבה קולית'); });
   }
+  /* the illustrated band of Israeli towns with the train (assets/town-scene.svg, built by tools/town_scenes.py), on top of every page */
+  function townBand(){
+    if(/^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page) || document.querySelector('.townband')) return;
+    var b=document.createElement('div'); b.className='townband'; b.setAttribute('aria-hidden','true');
+    b.innerHTML='<img src="'+base+'town-scene.svg?v=2" alt="" decoding="async">';
+    var after=document.querySelector('.wayfind')||document.querySelector('.topbar');
+    if(after) after.insertAdjacentElement('afterend',b); else document.body.insertBefore(b,document.body.firstChild);
+  }
   function profile(){
     if(window.RP || !me.dataset.crumbs || /^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page)) return;
     var s=document.createElement('script'); s.src=base+'profile.js?v=45'; document.head.appendChild(s);
@@ -213,7 +221,7 @@
   function init(){
     var seg=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);
     document.body.dataset.page=seg[seg.length-1]||'home';
-    topbar(); skipLink(); hero(); footer(); paintIcons(); autoHelp(); nameFields(); guide(); profile();
+    topbar(); townBand(); skipLink(); hero(); footer(); paintIcons(); autoHelp(); nameFields(); guide(); profile();
     new MutationObserver(function(){ clearTimeout(autoTimer); autoTimer=setTimeout(function(){ autoHelp(); nameFields(); },120); }).observe(document.body,{childList:true,subtree:true});
   }
   if(document.body) init(); else document.addEventListener('DOMContentLoaded',init);
