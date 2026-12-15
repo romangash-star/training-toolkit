@@ -81,6 +81,7 @@
   window.addEventListener('storage',e=>{ if(e.key==='adv_auth') need().then(refresh); });
   /* "שינוי": the page's own picker if there is one, else a small search box */
   bar.addEventListener('click',e=>{ if(!e.target.closest('#auth-change')) return;
+    if(window.AdvPick){ AdvPick.change(); return; }
     const pk=$('auth-picker'); if(pk){ pk.scrollIntoView({behavior:'smooth',block:'center'}); const f=[...pk.querySelectorAll('input,select,button,a[href]')].find(x=>x.offsetParent); if(f) f.focus({preventScroll:true}); return; }
     if($('auth-q')){ $('auth-q').focus(); return; }
     need().then(()=>{ if(!window.AUTH||!Array.isArray(AUTH.a)) return;

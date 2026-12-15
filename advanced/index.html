@@ -10,13 +10,20 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=49">
-<link rel="stylesheet" href="adv.css?v=15">
+<link rel="stylesheet" href="adv.css?v=16">
 </head>
 <body>
 <main>
 <header class="top"><div class="w">
   <nav class="toplinks" aria-label="קישורים מהירים"><a href="files/">מאגר נתונים פתוחים</a><a href="files/#practice">עוד קבצים לתרגול</a></nav>
   <h1>העמקה בבינה מלאכותית</h1>
+  <div class="mine" id="auth-picker">
+    <div class="mine-ask"><label for="auth-q">מאיזו רשות אתם?</label>
+      <div class="cbx"><input id="auth-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="auth-list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="מקלידים שם, למשל כפר סבא"><ul id="auth-list" role="listbox" aria-label="רשויות" hidden></ul></div>
+    </div>
+    <p class="mine-chip" hidden>הרשות שלי: <b id="mine-name"></b><button type="button" id="mine-change">שינוי</button></p>
+    <p id="auth-say" class="vh" role="status" aria-live="polite"></p>
+  </div>
 </div></header>
 
 <div class="w">
@@ -24,16 +31,9 @@
     <div class="od-txt">
       <h2 id="od-h">מאגר נתונים פתוחים מהרשויות בישראל</h2>
     </div>
-    <div class="od-pick" id="auth-picker">
-      <label for="auth-q" hidden>חיפוש רשות</label>
-      <div class="cbx" hidden>
-        <input id="auth-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="auth-list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="מקלידים שם, למשל כפר סבא">
-        <ul id="auth-list" role="listbox" aria-label="רשויות" hidden></ul>
-      </div>
-      <a class="od-all" href="files/">בחירת רשות</a>
-      <p id="auth-say" class="vh" role="status" aria-live="polite"></p>
+    <div class="od-pick">
+      <a class="od-all" id="od-all" href="files/">בחירת רשות</a>
     </div>
-    <div id="auth-card" class="acard" hidden></div>
   </section>
 
   <h2 class="rec">פרומפטים מומלצים</h2>
@@ -69,9 +69,9 @@
 <script>window.RP={};</script>
 <script src="bank.js?v=4"></script>
 <script src="files.js?v=3"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 <script src="role.js?v=1"></script>
-<script src="home.js?v=5"></script>
+<script src="home.js?v=6"></script>
 <script src="../assets/site.js?v=49" data-crumbs='כל ההכשרות|../'></script>
 </body>
 </html>
