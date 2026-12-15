@@ -11,6 +11,28 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css?v=45">
 <link rel="stylesheet" href="../adv.css?v=9">
+<style>
+/* the selected authority: its logo, colors and a filter by kind of file */
+#one .hd{display:flex;align-items:center;gap:16px;margin-top:6px}
+#one .hd h1{margin:0}
+#one .lg{width:72px;height:72px;object-fit:contain;flex:none}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 0;padding:10px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface-card,#fff)}
+.brand .dl{min-height:44px;padding:8px 16px;font-size:16px;gap:8px}
+.brand .sw{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--ink-muted)}
+.brand .sw span{display:inline-flex;align-items:center;gap:5px;direction:ltr;font-family:Consolas,monospace}
+.brand .sw i{display:inline-block;width:18px;height:18px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.brand .lsrc{font-size:15px;font-weight:700}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.kinds button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink,#1a2233);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.kinds button small{font-weight:400;color:var(--ink-muted);font-size:14px}
+.kinds button[aria-pressed="true"]{background:var(--brand,#1e3f78);border-color:var(--brand,#1e3f78);color:#fff}
+.kinds button[aria-pressed="true"] small{color:#fff}
+.kinds button:focus-visible{outline:3px solid #b4502f;outline-offset:2px}
+.kinds .kind{width:20px;height:20px}
+.cl .kind{flex:none;width:26px;height:26px}
+.kinds-none{margin:12px 0 0;font-size:17px}
+@media(max-width:700px){#one .lg{width:56px;height:56px}#one .hd{gap:12px}.brand{padding:10px 12px}.kinds button{padding:6px 10px;font-size:15px}.cl .kind{width:22px;height:22px}}
+</style>
 </head>
 <body>
 <main class="w">
@@ -37,8 +59,12 @@
 
   <div id="one" hidden>
     <a class="backto" href="#">בחירת רשות אחרת</a>
-    <h1 id="nm" tabindex="-1"></h1>
-    <p class="lead" id="meta"></p>
+    <div class="hd">
+      <img class="lg" id="lg" alt="" width="72" height="72" hidden>
+      <div><h1 id="nm" tabindex="-1"></h1><p class="lead" id="meta"></p></div>
+    </div>
+    <div class="brand" id="brand" hidden></div>
+    <div class="kinds" id="kinds" role="group" aria-label="סינון לפי סוג קובץ"></div>
     <div id="sets"></div>
     <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
     <p class="src">הנתונים הורדו ב-13.12.2026 מאתרי הממשלה, הלמ״ס, ״מפתח התקציב״ והרשויות. בכל קובץ מהאתר שלנו יש גיליון ״על הקובץ״ עם המקור ומה חסר בו. לפני שימוש רשמי, בודקים מול המקור.</p>
@@ -48,7 +74,9 @@
 
 <script>window.RP={};</script>
 <script src="../files.js?v=2"></script>
-<script src="authorities.js?v=4"></script>
+<script src="authorities.js?v=5"></script>
+<script src="kinds.js?v=1"></script>
+<script src="brand.js?v=1"></script>
 <script>
 (()=>{
   'use strict';
@@ -75,28 +103,61 @@
   $('q').addEventListener('keydown',e=>{ if(e.key==='Enter'&&$('q').value.trim()){ const r=find(); if(r.length) location.hash=r[0].a.hash; } });
 
   const src=l=>l?`<em>מקור: ${l.map(x=>`<a href="${E(x[1])}" target="_blank" rel="noopener noreferrer" aria-label="המקור, בחלון חדש: ${E(x[0])}">${E(x[0])}</a>`).join(' · ')}</em>`:'<em>פיקטיבי, נכתב לתרגול</em>';
-  const row=(t,d,href,name,kind,l)=>`<li><span><b>${E(t)}</b>${d?`<i>${E(d)}</i>`:''}${src(l)}</span>${kind?`<small>${kind}</small>`:''}<a class="dl" href="${href}" download="${E(name)}" aria-label="הורדה: ${E(t)}">הורדה</a></li>`;
+  /* every file gets a small icon of its kind (kinds.js); k: xlsx, csv, pdf, docx, link, map, api */
+  const K=window.KIND, ic=(k,plain)=>K?K.icon(k,plain):'';
+  const row=(t,d,href,name,kind,l,k)=>{ k=k||(K?K.of(name||href):'xlsx'); return `<li data-k="${k}">${ic(k)}<span><b>${E(t)}</b>${d?`<i>${E(d)}</i>`:''}${src(l)}</span>${kind&&!K?`<small>${kind}</small>`:''}<a class="dl" href="${href}" download="${E(name)}" aria-label="הורדה: ${E(t)}">הורדה</a></li>`; };
   $('fake').innerHTML=F.fake.map(f=>row(f.t,f.d,f.f,f.name,f.kind)).join('');
-  $('city').innerHTML=F.city.map(f=>row(f.dept,f.topic,'../'+f.href,f.name)).join('')+row('כל ה-10 יחד','קובץ ZIP','../'+F.cityZip.href,F.cityZip.name);
+  $('city').innerHTML=F.city.map(f=>row(f.dept,f.topic,'../'+f.href,f.name)).join('')+row('כל ה-10 יחד','קובץ ZIP','../'+F.cityZip.href,F.cityZip.name,'','','link');
 
-  /* files of the authority itself: our copies to download, its own site to open. A long list is cut, the rest one click away */
-  const mine=(a,x)=>/^http/.test(x[2])?`<li><span><b>${E(x[0])}</b>${src([[x[4],x[3]]])}</span><small>${x[1]}</small><a class="dl out" href="${E(x[2])}" target="_blank" rel="noopener noreferrer" aria-label="פתיחה באתר אחר, בחלון חדש: ${E(x[0])}">פתיחה</a></li>`
-    :row(x[0],'',`r/${a[0]}/${x[2]}`,`${x[0]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',[[x[4],x[3]]]);
+  /* files of the authority itself: our copies to download, its own site to open. Data first (Excel), then documents (PDF, Word), newest first; then links */
+  const kindOf=x=>K?(/^(PDF|Excel|Word|CSV)$/.test(x[1])?K.of(x[1]):K.of(x[2])):'xlsx';
+  const year=t=>Math.max(0,...(String(t).match(/20[12]\d/g)||[]).map(Number));
+  const mine=(a,x,k)=>/^http/.test(x[2])?`<li data-k="${k}">${ic(k)}<span><b>${E(x[0])}</b>${src([[x[4],x[3]]])}</span>${K?'':`<small>${x[1]}</small>`}<a class="dl out" href="${E(x[2])}" target="_blank" rel="noopener noreferrer" aria-label="פתיחה באתר אחר, בחלון חדש: ${E(x[0])}">פתיחה</a></li>`
+    :row(x[0],'',`r/${a[0]}/${x[2]}`,`${x[0]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',[[x[4],x[3]]],'xlsx');
+  const GROUP={all:()=>true,xlsx:k=>k==='xlsx'||k==='csv',pdf:k=>k==='pdf',docx:k=>k==='docx',link:k=>k==='link'||k==='map'||k==='api'};
+  const CHIPS=[['all','הכל'],['xlsx','Excel'],['pdf','PDF'],['docx','Word'],['link','קישורים']];
+  let want='all';
   function own(a){
-    const f=a[6].map(x=>mine(a,x)), web=a[8]?`<li class="web"><span><b>האתר של הרשות</b><i>${f.length?'תקציב, פרוטוקולים ודוחות נוספים':'לא מצאנו בו קובץ שאפשר להוריד ישירות. כדאי לחפש שם ״תקציב״ או ״שקיפות״'}</i></span><a class="dl out" href="${E(a[8])}" target="_blank" rel="noopener noreferrer" aria-label="האתר של הרשות, בחלון חדש">פתיחה</a></li>`:'';
-    if(!f.length&&!web) return '<h2 class="gh">מהרשות עצמה</h2><p class="none">לא מצאנו אתר פעיל של הרשות. הנתונים שלמטה הם ממשרדי הממשלה.</p>';
-    const cut=f.length>8?6:f.length, rest=f.slice(cut);
+    const O=K?K.order:[], L=a[6].map((x,i)=>({x,i,k:kindOf(x)})).filter(o=>GROUP[want](o.k));
+    const out=x=>/^http/.test(x[2])?1:0;   /* our own copies first, then the newest */
+    L.sort((p,q)=>(O.indexOf(p.k)-O.indexOf(q.k))||out(p.x)-out(q.x)||year(q.x[0])-year(p.x[0])||p.i-q.i);
+    const f=L.map(o=>mine(a,o.x,o.k)), web=a[8]&&GROUP[want]('link')?`<li class="web" data-k="link">${ic('link')}<span><b>האתר של הרשות</b><i>${a[6].length?'תקציב, פרוטוקולים ודוחות נוספים':'לא מצאנו בו קובץ שאפשר להוריד ישירות. כדאי לחפש שם ״תקציב״ או ״שקיפות״'}</i></span><a class="dl out" href="${E(a[8])}" target="_blank" rel="noopener noreferrer" aria-label="האתר של הרשות, בחלון חדש">פתיחה</a></li>`:'';
+    if(!f.length&&!web) return want==='all'?'<h2 class="gh">מהרשות עצמה</h2><p class="none">לא מצאנו אתר פעיל של הרשות. הנתונים שלמטה הם ממשרדי הממשלה.</p>':'';
+    const cut=want!=='all'?f.length:f.length>8?6:f.length, rest=f.slice(cut);
     return `<h2 class="gh">מהרשות עצמה</h2><ul class="cl bx">${f.slice(0,cut).join('')}${web}</ul>`+(rest.length?`<details class="g"><summary>עוד ${rest.length} קבצים מהרשות</summary><ul class="cl">${rest.join('')}</ul></details>`:'');
   }
+  /* the logo of the authority and its colors (brand.js), when we found one */
+  function brand(a){
+    const b=(window.BRAND||{})[String(a[0])], lg=$('lg');
+    lg.hidden=!b; $('brand').hidden=!b;
+    if(!b){ lg.removeAttribute('src'); $('brand').innerHTML=''; return; }
+    const name=`לוגו - ${a[1]}.png`.replace(/["\/\\:*?<>|]/g,'');
+    lg.src=b.l; lg.alt='הלוגו של '+a[1];
+    $('brand').innerHTML=`<a class="dl" href="${E(b.l)}" download="${E(name)}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>להורדת הלוגו של ${E(a[1])}</a>`
+      +`<span class="sw" aria-label="הצבעים שבלוגו">${b.c.map(c=>`<span><i style="background:${E(c)}"></i>${E(c)}</span>`).join('')}</span>`
+      +`<a class="lsrc" href="${E(b.s)}" target="_blank" rel="noopener noreferrer" aria-label="מקור הלוגו, בחלון חדש">מקור</a>`;
+  }
+  function chips(a,all){
+    const n=c=>all.filter(k=>GROUP[c](k)).length;
+    $('kinds').innerHTML=CHIPS.filter(([c])=>c==='all'||n(c)).map(([c,t])=>`<button type="button" data-c="${c}" aria-pressed="${c===want}">${c==='all'?'':ic(c,true)}${t}<small>${n(c)}</small></button>`).join('');
+  }
+  function sets(a){
+    const G=[...new Set(T.map(t=>t[1]))];
+    const html=own(a)+G.map(g=>{ const r=T.map((t,i)=>t[1]===g&&a[5][i]&&GROUP[want]('xlsx')?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',t[3].map(x=>[x[0],x[1].replace('{e}',a[7])]),'xlsx'):'').join(''); return r?`<h2 class="gh">${g}</h2><ul class="cl bx">${r}</ul>`:''; }).join('');
+    $('sets').innerHTML=html||'<p class="kinds-none">אין קבצים מהסוג הזה ברשות הזאת.</p>';
+  }
+  let cur=null;
+  $('kinds').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!cur) return; want=b.dataset.c; $('kinds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); sets(cur); });
 
   function show(){
     const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>String(x[0])===h);
     $('home').hidden=!!a; $('one').hidden=!a;
-    if(!a){ document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
-    document.title=a[1]+' · קבצים לעבודה';
+    if(!a){ cur=null; document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
+    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all';
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
-    const G=[...new Set(T.map(t=>t[1]))];
-    $('sets').innerHTML=own(a)+G.map(g=>`<h2 class="gh">${g}</h2><ul class="cl bx">${T.map((t,i)=>t[1]===g&&a[5][i]?row(t[2],D[t[0]],`r/${a[0]}/${t[0]}.xlsx`,`${t[2]} - ${a[1]}.xlsx`.replace(/["\/]/g,''),'',t[3].map(x=>[x[0],x[1].replace('{e}',a[7])])):'').join('')}</ul>`).join('');
+    brand(a);
+    chips(a,[...a[6].map(kindOf),...(a[8]?['link']:[]),...T.map((t,i)=>a[5][i]?'xlsx':'').filter(Boolean)]);
+    sets(a);
     scrollTo(0,0); $('nm').focus({preventScroll:true});
   }
   addEventListener('hashchange',show); show();
