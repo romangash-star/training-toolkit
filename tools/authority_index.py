@@ -1,7 +1,7 @@
 """The index of /advanced/files/ (authorities.js) and the one table that compares all authorities (r/all/compare.xlsx).
 
 python tools/authority_index.py <raw folder>      after tools/authority_files.py, which writes <raw>/built.json and r/<code>/*.xlsx
-Optional in the raw folder: own.json (tools/authority_own.py: files of the authorities themselves) and links.json (checked links to the budget book on each authority's own site, from Open Budget's table municipal_budget_files).
+Optional in the raw folder: docs.json (tools/authority_fetch/docs.py: PDF / Word / Excel documents on each authority's own site), own.json (tools/authority_own.py: files of the authorities themselves) and links.json (checked links to the budget book on each authority's own site, from Open Budget's table municipal_budget_files).
 """
 import collections, json, os, re, sys
 import openpyxl
@@ -50,10 +50,12 @@ for x in load('links.json'):
     u = x['u'] if x['ok'] else x['s'] if x.get('sok') else None
     if u: own[x['c']].append([f"תקציב {x['y']}", {'xls': 'Excel', 'xlsx': 'Excel', 'csv': 'CSV'}.get(x['fmt'], 'PDF'), u, x['p'], host(x['p'])])
 for x in load('extra.json'): own[x['c']].append([x['t'], x['fmt'], x['u'], x['p'], host(x['p'])])   # found by hand or by a looser search
+for x in load('docs.json'):                    # documents on the authority's own site (tools/authority_fetch/docs.py): financial and audit reports, budget books, work plans
+    if re.sub(r'^https?://(www\.)?', '', x['u']).lower() not in {re.sub(r'^https?://(www\.)?', '', y[2]).lower() for y in own[x['c']]}: own[x['c']].append([x['t'], x['fmt'], x['u'], x['p'], host(x['p'])])
 WEB = {int(k): v for k, v in load('web.json').items()}
 ids = [t[0] for t in B['topics']]
 A = [[a['c'], a['n'], a['t'], a['d'], a['p'], [a['f'].get(i, 0) for i in ids], own.get(a['c'], []), ENT.get(a['c'], '') if a['f'].get('lines') else '', WEB.get(a['c'], '')] for a in sorted(B['a'], key=lambda a: a['n'])]
-js = '/* Built by tools/authority_index.py. t: [file, group, title, sources: [name, url; {e} = item 7 of a]]; a: [code, name, type, district, residents, rows per file in the order of t (0: no file), files of the authority itself: [title, kind, url, or a file name in r/<code>/, source page, source name], id on Open Budget, its site] */\n'
+js = '/* Built by tools/authority_index.py. t: [file, group, title, sources: [name, url; {e} = item 7 of a]]; a: [code, name, type, district, residents, rows per file in the order of t (0: no file), files of the authority itself: [title, kind (Excel, CSV, PDF or Word), url, or a file name in r/<code>/, source page, source name], id on Open Budget, its site] */\n'
 js += 'window.AUTH={cbs:' + json.dumps(af.CBS_PAGE) + ',t:' + json.dumps([t + [SRC[t[0]]] for t in B['topics']], ensure_ascii=False) + ',a:[\n' + ',\n'.join(json.dumps(a, ensure_ascii=False, separators=(',', ':')) for a in A) + '\n]};\n'
 open(os.path.join(os.path.dirname(af.OUT), 'authorities.js'), 'w', encoding='utf8', newline='\n').write(js)
 print(len(A), 'authorities,', sum(len(v) for v in own.values()), 'links to', len(own), 'sites,', len(js) // 1024, 'KB')
