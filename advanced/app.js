@@ -23,9 +23,9 @@
     '<b>ב-Gemini, חשבון עבודה:</b> אם אין Skills, יוצרים Gem ומדביקים בו את אותן הוראות.',
     '<b>ב-Copilot:</b> עם רישיון Premium יש Skills. בלי רישיון, מדביקים את הסקיל בתחילת שיחה.'];
   const groups=[];
-  const add=(part,k,t,note,items)=>groups.push({part,k,t,note,items});
+  const add=(part,k,t,note,items,open)=>groups.push({part,k,t,note,items,open});  /* open: the group and its prompts start open (the prompt that builds prompts) */
   const plain=(k,items)=>items.map((i,n)=>({id:`${k}-${n+1}`,t:i[0],x:i[1]}));
-  A.parts.forEach(p=>p.groups.forEach(g=>add(p.k,g.k,g.t,g.note,plain(g.k,g.items))));
+  A.parts.forEach(p=>p.groups.forEach(g=>add(p.k,g.k,g.t,g.note,plain(g.k,g.items),!!g.open)));
   const skills=w=>A.skills.filter(s=>s.when===w).map(s=>({id:s.id,t:s.t,who:s.who,s}));
   add('skills','new-skill','יצירת סקיל ראשון','',[{id:'skill-builder',t:A.builder.t,x:A.builder.x}]);
   add('skills','auto','סקילים שנדלקים לבד','Gemini קורא את התיאור, ומפעיל את הסקיל כשהוא מתאים לבקשה. אם הוא לא נדלק, מפעילים עם /.',skills('auto'));
@@ -50,8 +50,8 @@
       <div class="btns">${i.s?'<button type="button" class="copy" data-m="make">העתקה ליצירת סקיל</button><button type="button" class="copy sec" data-m="chat">העתקה לשיחה רגילה</button>':'<button type="button" class="copy">העתקה</button>'}</div>
       ${dl.length?`<p class="ff">קובץ לתרגול: ${dl.map(d=>`<a href="${d[0]}" download="${E(d[1])}">${E(d[2])}</a> (${d[3]?`מקור: <a href="${E(d[3][1])}" target="_blank" rel="noopener">${E(d[3][0])}</a>`:'פיקטיבי'})`).join(' · ')}</p>`:''}`;
   }
-  const row=(g,i)=>`<details class="p" id="${i.id}"><summary><span>${E(i.t)}${i.who?` <small>${E(i.who)}</small>`:''}</span></summary><div class="pin">${inside(g,i)}</div></details>`;
-  const group=g=>{ const n=g.items.length, w=g.k==='auto'||g.k==='call'?'סקילים':'פרומפטים'; return `<details class="g" id="${g.k}"><summary>${E(g.t)}<small>${n===1?'פרומפט אחד':`${n} ${w}`}</small></summary>${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(i=>row(g,i)).join('')}</details>`; };
+  const row=(g,i)=>`<details class="p" id="${i.id}"${g.open?' open':''}><summary><span>${E(i.t)}${i.who?` <small>${E(i.who)}</small>`:''}</span></summary><div class="pin">${inside(g,i)}</div></details>`;
+  const group=g=>{ const n=g.items.length, w=g.k==='auto'||g.k==='call'?'סקילים':'פרומפטים'; return `<details class="g" id="${g.k}"${g.open?' open':''}><summary>${E(g.t)}<small>${n===1?'פרומפט אחד':`${n} ${w}`}</small></summary>${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(i=>row(g,i)).join('')}</details>`; };
   const of=k=>groups.filter(g=>g.part===k).map(group).join('');
   const tip=t=>`<details class="tip"><summary>איפה מדביקים?</summary>${t.map(x=>`<p>${x}</p>`).join('')}</details>`;
 
@@ -81,7 +81,7 @@
   window.addEventListener('storage',e=>{ if(e.key==='adv_auth') need().then(refresh); });
   /* "שינוי": the page's own picker if there is one, else a small search box */
   bar.addEventListener('click',e=>{ if(!e.target.closest('#auth-change')) return;
-    const pk=$('auth-picker'); if(pk){ pk.scrollIntoView({behavior:'smooth',block:'center'}); const f=pk.querySelector('input,select,button'); if(f) f.focus({preventScroll:true}); return; }
+    const pk=$('auth-picker'); if(pk){ pk.scrollIntoView({behavior:'smooth',block:'center'}); const f=[...pk.querySelectorAll('input,select,button,a[href]')].find(x=>x.offsetParent); if(f) f.focus({preventScroll:true}); return; }
     if($('auth-q')){ $('auth-q').focus(); return; }
     need().then(()=>{ if(!window.AUTH||!Array.isArray(AUTH.a)) return;
       const w=document.createElement('label'); w.style.cssText='flex-basis:100%';

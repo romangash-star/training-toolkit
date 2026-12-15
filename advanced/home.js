@@ -99,9 +99,8 @@
     if(moved) card.querySelector('h3').focus({preventScroll:true});
   }
 
-  /* the choice from a former visit */
-  let saved=null; try{ saved=localStorage.getItem(KEY); }catch(_){}
-  if(saved) ensure().then(()=>{ const a=AUTH.a.find(x=>String(x[0])===saved); if(a){ q.value=a[1]; show(a,false); } }).catch(()=>{});
-  /* load the list a little before the section is on screen */
-  else if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); ensure().catch(()=>{}); } },{rootMargin:'300px'}); io.observe(box); }
+  /* a choice from a former visit (or from the files page) does NOT open the authority's card here (Roman, 15.12):
+     /advanced/ stays the prompt bank; the saved authority only fills the prompts (app.js, the bar above them).
+     load the list a little before the section is on screen */
+  if('IntersectionObserver' in window){ const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ io.disconnect(); ensure().catch(()=>{}); } },{rootMargin:'300px'}); io.observe(box); }
 })();

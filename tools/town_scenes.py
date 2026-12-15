@@ -51,3 +51,41 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 138 {W} {H-138}" pre
 open('assets/town-scene.svg', 'w', encoding='utf8', newline='\n').write(svg); print(len(svg) // 1024, 'KB')
 # home page: across the whole width, lower by a third (Roman, 15.12): the same drawing, scaled to the band
 open('assets/town-scene-wide.svg', 'w', encoding='utf8', newline='\n').write(svg.replace('preserveAspectRatio="xMidYMax slice"', 'preserveAspectRatio="none"'))
+
+# inner pages: one long, low street across the whole width (Roman, 15.12: "along the whole screen, not cut off").
+# The drawing is laid side by side N times, every second copy mirrored, so each seam meets its own mirror image and
+# never shows a cut; the bus, the truck and the train are taken out of the copies and drive along the whole street
+# (a few of each, spread with negative delays, at the speed they have on the single drawing). The page shows the
+# middle of it (object-fit:cover), so a phone sees the original drawing in the centre and a wide screen sees more street.
+def take(s, cls):
+    """cut '<g transform=...><g class="cls">...</g></g>' out of s; return (s without it, the cut group)"""
+    i = s.index(f'<g class="{cls}">'); i = s.rindex('<g ', 0, i)       # the translate(...) wrapper
+    j, depth = i, 0
+    while True:
+        a, b = s.find('<g', j), s.find('</g>', j)
+        if a != -1 and a < b: depth += 1; j = a + 2
+        else:
+            depth -= 1; j = b + 4
+            if depth == 0: break
+    return s[:i] + s[j:], s[i:j]
+body = f'<rect x="0" y="138" width="{W}" height="{H-138}" fill="#E6EEF7"/>{sky}{"".join(o)}{"".join(x)}'
+body, bus = take(body, 'bus'); body, truck = take(body, 'truck'); body, trn = take(body, 'train')
+N = 9                                   # 9 x 1600 = 14400: 2560 px wide at the band's 64 px height still fits
+L = N * W
+copies = ''.join(f'<use href="#s" transform="translate({W*(k+1)} 0) scale(-1 1)"/>' if k % 2 else f'<use href="#s" transform="translate({W*k} 0)"/>'
+                 for k in range(N))
+def fleet(group, cls, n, start, end, speed):
+    dur = abs(end - start) / speed
+    # --x: where each one stands still when the reader asked for reduced motion
+    return ''.join(group.replace(f'class="{cls}"', f'class="{cls}" style="animation-delay:-{dur*k/n:.1f}s;--x:{start+(end-start)*k/n:.0f}px"') for k in range(n)), dur
+f_bus, d_bus = fleet(bus, 'bus', 7, -140, L + 140, 1780 / 34)
+f_trk, d_trk = fleet(truck, 'truck', 6, L + 140, -140, 1780 / 46)
+f_trn, d_trn = fleet(trn, 'train', 4, L + 140, -420, 2060 / 30)
+LSTYLE = ('<style>.bus{animation:bus %.0fs linear infinite}.truck{animation:truck %.0fs linear infinite}.mill{transform-origin:320px 258px;animation:mill 16s linear infinite}'
+          '.train{animation:train %.0fs linear infinite}@keyframes bus{from{transform:translateX(-140px)}to{transform:translateX(%dpx)}}'
+          '@keyframes truck{from{transform:translateX(%dpx)}to{transform:translateX(-140px)}}@keyframes train{from{transform:translateX(%dpx)}to{transform:translateX(-420px)}}'
+          '@keyframes mill{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.bus,.truck,.mill,.train{animation:none!important;transform:translateX(var(--x,0))}}</style>'
+          ) % (d_bus, d_trk, d_trn, L + 140, L + 140, L + 140)
+long = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 138 {L} {H-138}" preserveAspectRatio="xMidYMax slice">'
+        f'{LSTYLE}<defs><g id="s">{body}</g></defs>{copies}{f_trn}{f_bus}{f_trk}</svg>')
+open('assets/town-scene-long.svg', 'w', encoding='utf8', newline='\n').write(long); print(len(long) // 1024, 'KB (long)')
