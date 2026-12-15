@@ -247,8 +247,9 @@ body.adv-part #prompts>#parts>section.on,body.adv-part #prompts>section.on{margi
 .backbar a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:4px;background:var(--navy);color:#fff;font-weight:700;font-size:18px;text-decoration:none}
 .backbar a:hover{background:var(--blue)}.backbar a:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 /* the worksheet banner on the home (slide 11 sends people there) */
-.rolelink{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:22px;padding:12px 20px;min-height:52px;border-radius:4px;background:#F0B95A;color:#1e2a3f;text-decoration:none;box-shadow:var(--shadow-card)}
+.rolelink{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px;margin-top:14px;max-width:640px;padding:12px 20px;min-height:52px;border-radius:4px;background:#F0B95A;color:#1e2a3f;text-decoration:none;box-shadow:var(--shadow-card)}
 .rolelink b{font-size:21px}.rolelink span{font-size:18px;font-weight:700}
 .rolelink:hover{background:#f5c975}.rolelink:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media(max-width:700px){.rolelink{margin-top:16px;padding:10px;flex-wrap:nowrap;gap:6px;justify-content:space-between}.rolelink b{font-size:16px;white-space:nowrap}.rolelink span{font-size:14px;white-space:nowrap}}
+@media(max-width:700px){.rolelink{margin-top:12px;max-width:none;padding:10px;flex-wrap:nowrap;gap:6px;justify-content:space-between}.rolelink b{font-size:16px;white-space:nowrap}.rolelink span{font-size:14px;white-space:nowrap}}
 @media(max-width:370px){.rolelink{flex-wrap:wrap}.rolelink b,.rolelink span{white-space:normal}}
+.adv-role .rolelink{display:none}
