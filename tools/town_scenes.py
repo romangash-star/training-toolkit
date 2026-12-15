@@ -49,3 +49,5 @@ STYLE = ('<style>.bus{animation:bus 34s linear infinite}.truck{animation:truck 4
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 138 {W} {H-138}" preserveAspectRatio="xMidYMax slice">'
        f'{STYLE}<rect x="0" y="138" width="{W}" height="{H-138}" fill="#E6EEF7"/>{sky}{"".join(o)}{"".join(x)}</svg>')
 open('assets/town-scene.svg', 'w', encoding='utf8', newline='\n').write(svg); print(len(svg) // 1024, 'KB')
+# home page: across the whole width, lower by a third (Roman, 15.12): the same drawing, scaled to the band
+open('assets/town-scene-wide.svg', 'w', encoding='utf8', newline='\n').write(svg.replace('preserveAspectRatio="xMidYMax slice"', 'preserveAspectRatio="none"'))

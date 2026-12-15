@@ -210,7 +210,8 @@
   function townBand(){
     if(/^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page) || document.querySelector('.townband')) return;
     var b=document.createElement('div'); b.className='townband'; b.setAttribute('aria-hidden','true');
-    b.innerHTML='<img src="'+base+'town-scene.svg?v=2" alt="" decoding="async">';
+    var wide=document.body.classList.contains('home'); if(wide) b.className+=' wide';
+    b.innerHTML='<img src="'+base+(wide?'town-scene-wide.svg?v=1':'town-scene.svg?v=2')+'" alt="" decoding="async">';
     var after=document.querySelector('.wayfind')||document.querySelector('.topbar');
     if(after) after.insertAdjacentElement('afterend',b); else document.body.insertBefore(b,document.body.firstChild);
   }
