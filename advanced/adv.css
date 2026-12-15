@@ -204,3 +204,8 @@ details.p[open]>summary{box-shadow:inset -4px 0 0 var(--blue)}
 .od .od-all{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:4px;background:#f0b95a;color:#1e2a3f;font-size:20px;font-weight:700;text-decoration:none;white-space:nowrap}
 .od .od-all:hover{background:#f5c975;text-decoration:none}
 .od .od-all:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* 15.12 (2): the open-data part is a title and one big button; the authority is chosen on the files page */
+.od-pick{justify-content:flex-start}.od .od-all{font-size:22px;min-height:56px;padding:10px 34px}
+.top .w{position:relative}.toplinks{position:absolute;left:22px;top:22px;display:flex;gap:8px}.toplinks a{color:#1e2a3f;background:#f0b95a;border-radius:4px;padding:7px 14px;font-weight:700;font-size:16px;text-decoration:none}.toplinks a:hover{background:#f5c975}.toplinks a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:700px){.toplinks{position:static;margin-bottom:10px;flex-wrap:wrap}}

@@ -173,5 +173,5 @@ a.btn-dl{display:inline-flex;align-items:center}
 @media (max-width:640px){.wayfind .back small{font-size:13px}}
 
 /* the town band on top of every page (site.js) */
-.townband{height:clamp(86px,22.4vw,290px);background:#E6EEF7;overflow:hidden;border-bottom:1px solid var(--line)}
-.townband img{display:block;width:100%;height:100%}
+.townband{--h:clamp(54px,6.8vw,98px);height:var(--h);overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#F2F0E8 calc(var(--h)*26/358),transparent 0) 0 71.23%/calc(var(--h)*46/358) calc(var(--h)*3/358) repeat-x,linear-gradient(#E6EEF7 0 59.22%,#8FBF7F 59.22% 62.01%,#E3DCCF 62.01% 64.25%,#56606E 64.25% 77.65%,#E3DCCF 77.65% 78.77%,#9CC98A 78.77% 93.30%,#C8BBA6 93.30% 93.85%,#6B7A90 93.85% 94.83%,#C8BBA6 94.83% 97.21%,#8FBF7F 97.21%)}
+.townband img{display:block;height:100%;width:auto;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}

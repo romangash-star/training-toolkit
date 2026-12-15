@@ -7,7 +7,6 @@
   const N=n=>Number(n).toLocaleString('he-IL');
 
   /* a town strip between the topics of the prompts (the topics are drawn by app.js, before this file) */
-  document.querySelectorAll('#parts>section+section').forEach((s,i)=>{ const d=document.createElement('div'); d.dataset.scene='strip'; d.dataset.seed=String(11+i*5); s.before(d); });
 
   const box=$('auth-picker'), q=$('auth-q'), list=$('auth-list'), card=$('auth-card');
   if(!box||!q) return;
@@ -96,7 +95,7 @@
     card.hidden=false; box.classList.add('has');
     $('auth-say').textContent=moved?`נבחרה ${a[1]}`:'';
     window.AdvScene&&AdvScene.render(card);
-    $('auth-change').addEventListener('click',()=>{ q.value=''; q.focus(); });
+    $('auth-change').addEventListener('click',()=>{ location.href='files/'; });
     if(moved) card.querySelector('h3').focus({preventScroll:true});
   }
 

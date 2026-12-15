@@ -9,7 +9,7 @@
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../../assets/site.css?v=46">
+<link rel="stylesheet" href="../../assets/site.css?v=47">
 <link rel="stylesheet" href="../adv.css?v=9">
 <style>
 /* the selected authority: its logo, colors and a filter by kind of file */
@@ -32,18 +32,19 @@
 .cl .kind{flex:none;width:26px;height:26px}
 .kinds-none{margin:12px 0 0;font-size:17px}
 @media(max-width:700px){#one .lg{width:56px;height:56px}#one .hd{gap:12px}.brand{padding:10px 12px}.kinds button{padding:6px 10px;font-size:15px}.cl .kind{width:22px;height:22px}}
+.tlrow{text-align:left;margin:0 0 10px}.toplink{display:inline-block;font-weight:700;font-size:17px;color:var(--blue);background:var(--surface-card);border:1.5px solid var(--blue);border-radius:4px;padding:7px 14px;text-decoration:none}.toplink:hover{background:var(--blue);color:#fff}
+main>.duty{margin:28px 0 8px}
 </style>
 </head>
 <body>
 <main class="w">
   <div id="home">
+    <div class="tlrow"><a class="toplink" href="#practice">עוד קבצים לתרגול</a></div>
     <div class="pick">
-      <h1><label for="q">נתונים על כל רשות בישראל</label></h1>
+      <h1><label for="q">מאגר נתונים פתוחים מהרשויות בישראל</label></h1>
       <input class="q" id="q" type="text" placeholder="כתבו שם של רשות" autocomplete="off" spellcheck="false" aria-controls="abc">
       <p id="say" role="status"></p>
     </div>
-    <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
-    <p class="also">צריכים קובץ פיקטיבי או השוואה בין רשויות? <a href="#practice">עוד קבצים לתרגול</a></p>
     <div class="abc" id="abc"></div>
 
     <section id="practice">
@@ -66,10 +67,10 @@
     <div class="brand" id="brand" hidden></div>
     <div class="kinds" id="kinds" role="group" aria-label="סינון לפי סוג קובץ"></div>
     <div id="sets"></div>
-    <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
     <p class="src">הנתונים הורדו ב-13.12.2026 מאתרי הממשלה, הלמ״ס, ״מפתח התקציב״ והרשויות. בכל קובץ מהאתר שלנו יש גיליון ״על הקובץ״ עם המקור ומה חסר בו. לפני שימוש רשמי, בודקים מול המקור.</p>
     <a class="fbtn" href="../#data"><span>מה עושים עם הקובץ?<small>הפרומפטים לעבודה עם נתונים</small></span></a>
   </div>
+  <p class="duty"><b>לתשומת לבכם:</b> המידע כאן נאסף על ידי רומן גרינשטיין. אין לו אחריות על התוכן של הקישורים.</p>
 </main>
 
 <script>window.RP={};</script>
@@ -153,7 +154,7 @@
     const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>String(x[0])===h);
     $('home').hidden=!!a; $('one').hidden=!a;
     if(!a){ cur=null; document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const hr0=document.querySelector('.wayfind .here'); if(hr0) hr0.textContent='קבצים לעבודה'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
-    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all'; const hr=document.querySelector('.wayfind .here'); if(hr) hr.textContent=a[1];
+    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all'; try{ localStorage.setItem('adv_auth',String(a[0])); }catch(_){} const hr=document.querySelector('.wayfind .here'); if(hr) hr.textContent=a[1];
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
     brand(a);
     chips(a,[...a[6].map(kindOf),...(a[8]?['link']:[]),...T.map((t,i)=>a[5][i]?'xlsx':'').filter(Boolean)]);

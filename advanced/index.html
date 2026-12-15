@@ -9,23 +9,24 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/site.css?v=46">
-<link rel="stylesheet" href="adv.css?v=12">
+<link rel="stylesheet" href="../assets/site.css?v=47">
+<link rel="stylesheet" href="adv.css?v=13">
 </head>
 <body>
 <main>
 <header class="top"><div class="w">
+  <nav class="toplinks" aria-label="קישורים מהירים"><a href="files/">מאגר נתונים פתוחים</a><a href="files/#practice">עוד קבצים לתרגול</a></nav>
   <h1>העמקה בבינה מלאכותית</h1>
 </div></header>
 
 <div class="w">
   <section class="od" id="files" aria-labelledby="od-h">
     <div class="od-txt">
-      <h2 id="od-h">נתונים פתוחים מרוב הרשויות בישראל</h2>
+      <h2 id="od-h">מאגר נתונים פתוחים מהרשויות בישראל</h2>
     </div>
     <div class="od-pick" id="auth-picker">
-      <label for="auth-q">חיפוש רשות</label>
-      <div class="cbx">
+      <label for="auth-q" hidden>חיפוש רשות</label>
+      <div class="cbx" hidden>
         <input id="auth-q" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="auth-list" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="מקלידים שם, למשל כפר סבא">
         <ul id="auth-list" role="listbox" aria-label="רשויות" hidden></ul>
       </div>
@@ -68,7 +69,7 @@
 <script src="bank.js?v=3"></script>
 <script src="files.js?v=3"></script>
 <script src="app.js?v=8"></script>
-<script src="home.js?v=3"></script>
+<script src="home.js?v=4"></script>
 <script src="../assets/site.js?v=46" data-crumbs='כל ההכשרות|../'></script>
 </body>
 </html>
