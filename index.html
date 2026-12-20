@@ -3,65 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RomanAI · ההכשרות הדיגיטליות לרשויות מקומיות</title>
-<meta name="description" content="כלי העבודה להכשרות של רומן גרינשטיין לרשויות מקומיות: בינה מלאכותית, עבודה עם נתונים וקבלת החלטות.">
+<title>RomanAI · רומן גרינשטיין: הכשרות נתונים ו-AI לרשויות מקומיות</title>
+<meta name="description" content="רומן גרינשטיין: הכשרות לרשויות מקומיות בנתונים ובבינה מלאכותית, ובניית אתרים, מערכות ודשבורדים. כאן גם הכניסה לכלים למשתתפי ההכשרות.">
+<link rel="canonical" href="https://www.romanai.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.romanai.net/">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="RomanAI">
+<meta property="og:title" content="RomanAI · מלמד רשויות לעבוד עם נתונים ו-AI">
+<meta property="og:description" content="הכשרות לרשויות מקומיות, ובניית אתרים, מערכות ודשבורדים בעזרת בינה מלאכותית.">
+<meta property="og:image" content="https://www.romanai.net/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/hub.css?v=47">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=49">
-<style>.hero .wrap{position:relative}.home .hero [data-sym]{display:none}.odlink{position:absolute;left:24px;top:50%;transform:translateY(-50%);max-width:360px;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:4px;background:#f0b95a;color:#1e2a3f;font-weight:700;font-size:17px;line-height:1.35;text-decoration:none;text-align:right}.odlink:hover{background:#f5c975}.odlink:focus-visible{outline:3px solid #fff;outline-offset:2px}@media(max-width:860px){.odlink{position:static;transform:none;margin-top:14px;max-width:none;display:inline-block}}.odico{width:58px;height:47px;flex:none;background:#fffdf8;border-radius:4px;padding:3px}
-/* the whole card is the way in: no button, a clear hover and an arrow that moves */
-body.home .cardlink{cursor:pointer;grid-template-areas:"i t" "i p";padding-bottom:56px}body.home .cardlink h2{color:var(--navy)}
-body.home .cardlink::after{content:"←";position:absolute;left:18px;bottom:14px;width:38px;height:38px;border-radius:50%;background:var(--blue-tint);display:grid;place-items:center;font-size:22px;font-weight:700;color:var(--blue);transition:transform .2s,background .2s}body.home .cardlink:hover::after{background:var(--blue);color:#fff}
-body.home .cardlink:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(30,63,120,.16)}body.home .cardlink:hover::after{transform:translateX(-6px)}
-body.home .cardlink:hover h2{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:860px){body.home .cardlink{grid-template-areas:"i" "t" "p"}}
+<style>
+:root{--blue:#2f5da8;--navy:#1e3f78;--rust:#b4502f;--gold:#f0b95a;--cream:#faf5ec;--card:#fffdf8;--ink:#1e2a3f;--mut:#5d5046;--line:#e3d8c6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font-family:Alef,Arial,sans-serif;font-size:18px;line-height:1.5}
+a:focus-visible{outline:3px solid #d99a2b;outline-offset:3px}
+.skip{position:fixed;top:-70px;right:12px;z-index:5;background:var(--ink);color:#fff;padding:11px 18px;border-radius:4px}.skip:focus{top:10px}
+.town{display:block;width:100%;height:clamp(64px,13vw,190px);background:#e6eef7}
+header{background:var(--navy);color:#fff;padding:26px 24px 30px;text-align:center}
+.mark{font-weight:700;font-size:22px;direction:ltr;margin:0 0 8px}.mark span{color:var(--gold)}
+h1{margin:0;font-size:clamp(26px,4vw,42px);line-height:1.2}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:34px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}
+.door{position:relative;display:flex;flex-direction:column;gap:8px;min-height:250px;padding:28px 28px 78px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.door svg{width:76px;height:62px;margin-bottom:6px}
+.door h2{margin:0;font-size:clamp(24px,3vw,31px);line-height:1.2;color:var(--navy)}
+.door p{margin:0;font-size:19px}
+.door small{font-size:16px;color:var(--mut)}.door bdi{font-weight:700}
+.door::after{content:"←";position:absolute;left:24px;bottom:20px;width:46px;height:46px;border-radius:50%;background:#e4ebf7;color:var(--blue);display:grid;place-items:center;font-size:26px;font-weight:700;transition:transform .2s}
+.door:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(30,63,120,.18)}.door:hover::after{transform:translateX(-6px)}
+.door.in{background:var(--blue);border-color:var(--blue);color:#fff}.door.in h2,.door.in small{color:#fff}.door.in::after{background:var(--gold);color:var(--ink)}
+.door.in:hover{background:var(--navy);border-color:var(--navy)}
+footer{border-top:1px solid var(--line);padding:16px 24px 22px;display:flex;justify-content:center;gap:6px 20px;flex-wrap:wrap;font-size:16px;color:var(--mut)}
+footer a{color:var(--navy)}
+@media(max-width:720px){header{padding:16px 18px 18px}main{grid-template-columns:1fr;gap:14px;padding:18px 18px 26px}.door{min-height:0;padding:18px 18px 18px 78px;gap:4px}.door svg{width:54px;height:44px;margin-bottom:2px}.door p{font-size:17px}.door::after{left:16px;bottom:50%;margin-bottom:-23px}}
+@media(prefers-reduced-motion:reduce){.door,.door::after{transition:none}}
 </style>
 </head>
-<body class="home">
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">כלי סדנה לרשויות מקומיות</p>
-      <h1>ההכשרות הדיגיטליות</h1>
-      <p class="lead">באיזו הכשרה אתם היום? בחרו, והכלים יחכו לכם בפנים.</p>
-      <a class="odlink" href="advanced/files/"><svg class="odico" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 48h56" stroke="#1e2a3f" stroke-width="2.5"/><rect x="8" y="22" width="16" height="26" fill="#fffdf8" stroke="#1e2a3f" stroke-width="2"/><path d="M12 28h3M17 28h3M12 34h3M17 34h3M12 40h3M17 40h3" stroke="#2f5da8" stroke-width="2.4"/><path d="M27 48V16l9-7 9 7v32" fill="#fffdf8" stroke="#1e2a3f" stroke-width="2"/><path d="M33 48v-9h6v9" fill="#b4502f"/><circle cx="36" cy="22" r="3.2" fill="#2f5da8"/><rect x="48" y="30" width="5" height="18" fill="#2f5da8"/><rect x="55" y="24" width="5" height="24" fill="#b4502f"/><path d="M36 9V3l6 2-6 2" fill="#2f5da8" stroke="#1e2a3f" stroke-width="1.2"/></svg><span>מאגר נתונים פתוחים של הרשויות המקומיות בישראל <span aria-hidden="true">←</span></span></a>
-    </div>
-    <div data-sym="dark"></div>
-  </header>
-
-  <main>
-    <div class="wrap">
-      <div class="cards">
-        <a class="cardlink blink" href="data/">
-          <div class="ico" data-ico="bars"></div>
-          <h2>קבלת החלטות מבוססת נתונים</h2>
-          <p>שלושה ימים: שאלה, תובנה, החלטה.</p>
-        </a>
-        <a class="cardlink quiet" href="maazim/">
-          <div class="ico" data-ico="line"></div>
-          <h2>מאיצים דיגיטליים</h2>
-          <p>שלושה ימים: אתגר, דאטה <span style="white-space:nowrap">ו-AI</span>, סיפור ופיץ'.</p>
-        </a>
-        <a class="cardlink quiet" href="ai/">
-          <div class="ico" data-ico="scatter"></div>
-          <h2>הכשרת בינה מלאכותית</h2>
-          <p>מיפוי התפקיד ובניית פרומפטים שעובדים.</p>
-        </a>
-        <a class="cardlink quiet" href="data-ai/">
-          <div class="ico" data-ico="table"></div>
-          <h2>עבודה עם נתונים בעזרת בינה מלאכותית</h2>
-          <p>יום אחד עם קובץ אחד: נוסחאות, דשבורד, ניתוח בגיליון ושאלות על כמה קבצים.</p>
-        </a>
-        <a class="cardlink quiet wide" href="advanced/">
-          <div class="ico" data-ico="line"></div>
-          <h2>העמקה בבינה מלאכותית</h2>
-          <p><b>מאגר פרומפטים רחב</b> לעבודה ברשות: אתר, מצגת, נתונים, מסמכים וסקילים, וקבצים לתרגול.</p>
-        </a>
-      </div>
-    </div>
-  </main>
-<script src="assets/site.js?v=49"></script>
+<body>
+<a class="skip" href="#main">דלג לתוכן העיקרי</a>
+<img class="town" src="assets/town-scene-wide.svg?v=1" alt="">
+<header>
+  <p class="mark">Roman<span>AI</span></p>
+  <h1>נתונים ובינה מלאכותית לרשויות מקומיות</h1>
+</header>
+<main id="main">
+  <a class="door in" href="go/">
+    <svg viewBox="0 0 76 62" fill="none" aria-hidden="true"><rect x="13" y="6" width="50" height="36" rx="3" fill="#fffdf8" stroke="#1e2a3f" stroke-width="2.5"/><path d="M4 49h68l-5 7H9z" fill="#f0b95a" stroke="#1e2a3f" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 34v-8M31 34V20M40 34v-5M49 34V15" stroke="#2f5da8" stroke-width="5"/></svg>
+    <h2>אני בהכשרה</h2>
+    <p>הכלים, הקבצים והפרומפטים של ההכשרה.</p>
+    <small>אפשר להיכנס גם ישר: <bdi dir="ltr">romanai.net/go</bdi></small>
+  </a>
+  <a class="door" href="new/">
+    <svg viewBox="0 0 76 62" fill="none" aria-hidden="true"><path d="M3 57h70" stroke="#1e2a3f" stroke-width="2.5"/><rect x="28" y="7" width="43" height="29" rx="2" fill="#e4ebf7" stroke="#1e2a3f" stroke-width="2.5"/><path d="M36 28l8-7 7 4 11-11" stroke="#b4502f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="20" r="7" fill="#f0b95a" stroke="#1e2a3f" stroke-width="2.5"/><path d="M5 57V40c0-6 4-9 10-9 4 0 6 1 8 3l9-6 3 4-10 10v15z" fill="#2f5da8" stroke="#1e2a3f" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    <h2>רוצה לשמוע עוד</h2>
+    <p>מי זה רומן גרינשטיין, אילו הכשרות יש, ומה אפשר לבנות יחד: אתרים, מערכות ודשבורדים.</p>
+  </a>
+</main>
+<footer><a href="nagishut/">הצהרת נגישות</a><a href="pratiyut/">מדיניות פרטיות</a><a href="tnaim/">תנאי שימוש</a></footer>
 </body>
 </html>
