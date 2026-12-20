@@ -159,7 +159,7 @@ html.nomotion .plink b{animation:none}
 .kinds span{font-family:Rubik,sans-serif;font-weight:800;font-size:16px}
 .kinds span+span::before{content:"·";margin-inline:10px;color:var(--mut)}
 
-.field .ph2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.field .ph2{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .field .ph2 img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:4px}
 
 .about{background:linear-gradient(rgba(47,93,168,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(47,93,168,.075) 1px,transparent 1px),linear-gradient(rgba(30,42,63,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(30,42,63,.035) 1px,transparent 1px),var(--bg2);background-size:40px 40px,40px 40px,8px 8px,8px 8px}
@@ -225,8 +225,9 @@ footer{padding:26px 22px;text-align:center;color:var(--mut);font-size:15px}
   .data .steps>div{min-height:30svh;justify-content:flex-start;padding-top:18px}
   .about .wrap{flex-direction:column;align-items:flex-start;gap:22px}
   .me .ph{width:120px;height:120px}
-  .field .ph2{gap:10px;margin-top:10px}
+  .field .ph2{grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .field .ph2 img{aspect-ratio:4/3;border-radius:4px}
+  .field .ph2 img:nth-child(3){grid-column:1/-1;aspect-ratio:2/1}
 }
 @media(max-width:560px){.nav .hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){
@@ -470,8 +471,9 @@ html.nomotion .shots li{transform:none!important}html.nomotion .shots.rv li{opac
     <li>"הכשרה מוצלחת ביותר!"</li><li>"קורס מעשיר, יעיל, פרקטי ומהנה"</li><li>"ההכשרה הייתה מעניינת ומקצועית"</li><li>"השתלמות מצוינת ומועילה מאוד"</li>
   </ul>
   <div class="ph2">
-    <img class="rv" src="../assets/field/f1.webp" srcset="../assets/field/f1-600.webp 600w, ../assets/field/f1.webp 1200w" sizes="(max-width:900px) 50vw, 550px" alt="קבוצת משתתפים עם תעודות סיום" loading="lazy" decoding="async" width="1200" height="608">
-    <img class="rv" style="--t:.1s" src="../assets/field/f2.webp" srcset="../assets/field/f2-600.webp 600w, ../assets/field/f2.webp 1200w" sizes="(max-width:900px) 50vw, 550px" alt="קבוצה נוספת של משתתפים עם תעודות סיום" loading="lazy" decoding="async" width="1200" height="564">
+    <img class="rv" src="../assets/field/f1.webp" srcset="../assets/field/f1-600.webp 600w, ../assets/field/f1.webp 1200w" sizes="(max-width:900px) 50vw, 370px" alt="קבוצת משתתפים עם תעודות סיום" loading="lazy" decoding="async" width="1200" height="608">
+    <img class="rv" style="--t:.1s" src="../assets/field/f2.webp" srcset="../assets/field/f2-600.webp 600w, ../assets/field/f2.webp 1200w" sizes="(max-width:900px) 50vw, 370px" alt="קבוצה נוספת של משתתפים עם תעודות סיום" loading="lazy" decoding="async" width="1200" height="564">
+    <img class="rv" style="--t:.2s" src="../assets/field/f3.webp" srcset="../assets/field/f3-600.webp 600w, ../assets/field/f3.webp 1200w" sizes="(max-width:900px) 100vw, 370px" alt="משתתפי הכשרת קבלת החלטות מבוססת נתונים עם תעודות סיום" loading="lazy" decoding="async" width="1200" height="600">
   </div>
 </div></section>
 
