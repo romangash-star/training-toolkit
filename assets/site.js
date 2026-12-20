@@ -60,7 +60,7 @@
     var HOUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8.5a1.5 1.5 0 01-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 014 19.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
     var band=document.createElement('nav'); band.className='topbar'; band.setAttribute('aria-label','RomanAI');
     band.innerHTML='<a class="mark" href="'+home+'" title="לדף הבית">Roman<span>AI</span></a>'+
-      (pairs.length?'<a class="home" href="'+home+'">'+HOUSE+'<span>'+pairs[0].t+'</span></a>':'');
+      (pairs.length?'<a class="home" href="'+home+'" aria-label="'+pairs[0].t+'">'+HOUSE+'<span>'+pairs[0].t+'</span></a>':'');
     document.body.insertBefore(band,document.body.firstChild);
     if(pairs.length){
       var up=pairs[pairs.length-1], here=me.dataset.here||document.title.split(/[—·]/)[0].trim();
@@ -182,6 +182,7 @@
       '[tabindex="-1"]:focus{outline:none}';
     document.head.appendChild(st);
     if(document.querySelector('a.skip, a.skiplink')) return;
+    if(!document.querySelector('main,[role=main]')){ var mm=document.querySelector('.hub,.app,body>.wrap'); if(mm) mm.setAttribute('role','main'); }
     var target=document.querySelector('main')||document.querySelector('.hub, .wrap, .cover, h1');
     if(!target) return;
     if(!target.id) target.id='main';

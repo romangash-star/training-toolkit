@@ -19,51 +19,39 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-:root{--blue:#2f5da8;--navy:#1e3f78;--rust:#b4502f;--gold:#f0b95a;--cream:#faf5ec;--card:#fffdf8;--ink:#1e2a3f;--mut:#5d5046;--line:#e3d8c6}
+:root{--blue:#2f5da8;--navy:#1e3f78;--rust:#b4502f;--cream:#faf5ec;--card:#fffdf8;--ink:#1e2a3f;--mut:#5d5046;--line:#e3d8c6}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font-family:Alef,Arial,sans-serif;font-size:18px;line-height:1.5}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font-family:Alef,Arial,sans-serif;font-size:16px;line-height:1.5}
 a:focus-visible{outline:3px solid #d99a2b;outline-offset:3px}
 .skip{position:fixed;top:-70px;right:12px;z-index:5;background:var(--ink);color:#fff;padding:11px 18px;border-radius:4px}.skip:focus{top:10px}
-.town{display:block;width:100%;height:clamp(64px,13vw,190px);background:#e6eef7}
-header{background:var(--navy);color:#fff;padding:26px 24px 30px;text-align:center}
-.mark{font-weight:700;font-size:22px;direction:ltr;margin:0 0 8px}.mark span{color:var(--gold)}
-h1{margin:0;font-size:clamp(26px,4vw,42px);line-height:1.2}
-main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:34px 24px 40px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-content:start}
-.door{position:relative;display:flex;flex-direction:column;gap:8px;min-height:250px;padding:28px 28px 78px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
-.door svg{width:76px;height:62px;margin-bottom:6px}
-.door h2{margin:0;font-size:clamp(24px,3vw,31px);line-height:1.2;color:var(--navy)}
-.door p{margin:0;font-size:19px}
-.door small{font-size:16px;color:var(--mut)}.door bdi{font-weight:700}
-.door::after{content:"←";position:absolute;left:24px;bottom:20px;width:46px;height:46px;border-radius:50%;background:#e4ebf7;color:var(--blue);display:grid;place-items:center;font-size:26px;font-weight:700;transition:transform .2s}
-.door:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(30,63,120,.18)}.door:hover::after{transform:translateX(-6px)}
-.door.in{background:var(--blue);border-color:var(--blue);color:#fff}.door.in h2,.door.in small{color:#fff}.door.in::after{background:var(--gold);color:var(--ink)}
-.door.in:hover{background:var(--navy);border-color:var(--navy)}
-footer{border-top:1px solid var(--line);padding:16px 24px 22px;display:flex;justify-content:center;gap:6px 20px;flex-wrap:wrap;font-size:16px;color:var(--mut)}
-footer a{color:var(--navy)}
-@media(max-width:720px){header{padding:16px 18px 18px}main{grid-template-columns:1fr;gap:14px;padding:18px 18px 26px}.door{min-height:0;padding:18px 18px 18px 78px;gap:4px}.door svg{width:54px;height:44px;margin-bottom:2px}.door p{font-size:17px}.door::after{left:16px;bottom:50%;margin-bottom:-23px}}
+.town{display:block;width:100%;height:clamp(48px,5.4vw,78px);object-fit:cover;object-position:50% 100%;background:#e6eef7}
+main{flex:1;width:100%;max-width:680px;margin:0 auto;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.mark{font-weight:700;font-size:20px;direction:ltr;text-align:center;color:var(--navy);margin:0}.mark span{color:var(--rust)}
+h1{margin:2px 0 24px;font-size:clamp(20px,2.4vw,25px);line-height:1.3;text-align:center;color:var(--navy)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.door{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:18px 20px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.door h2{margin:0;font-size:20px;line-height:1.3;color:var(--navy)}
+.door p{margin:0;grid-column:1;color:var(--mut)}
+.door::after{content:"←";grid-column:2;grid-row:1/3;font-size:22px;color:var(--blue);transition:transform .2s}
+.door.in{border-color:var(--blue)}
+.door:hover{border-color:var(--blue);box-shadow:0 6px 18px rgba(30,63,120,.14)}.door:hover::after{transform:translateX(-5px)}
+footer{padding:12px 20px 16px;display:flex;justify-content:center;gap:4px 18px;flex-wrap:wrap;font-size:14px}
+footer a{color:var(--mut);padding:4px 0}
+@media(max-width:560px){.doors{grid-template-columns:1fr;gap:12px}.door{padding:16px 18px}}
 @media(prefers-reduced-motion:reduce){.door,.door::after{transition:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">דלג לתוכן העיקרי</a>
-<img class="town" src="assets/town-scene-wide.svg?v=1" alt="">
-<header>
+<img class="town" src="assets/town-scene-long.svg?v=1" alt="">
+<main id="main">
   <p class="mark">Roman<span>AI</span></p>
   <h1>נתונים ובינה מלאכותית לרשויות מקומיות</h1>
-</header>
-<main id="main">
-  <a class="door in" href="go/">
-    <svg viewBox="0 0 76 62" fill="none" aria-hidden="true"><rect x="13" y="6" width="50" height="36" rx="3" fill="#fffdf8" stroke="#1e2a3f" stroke-width="2.5"/><path d="M4 49h68l-5 7H9z" fill="#f0b95a" stroke="#1e2a3f" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 34v-8M31 34V20M40 34v-5M49 34V15" stroke="#2f5da8" stroke-width="5"/></svg>
-    <h2>אני בהכשרה</h2>
-    <p>הכלים, הקבצים והפרומפטים של ההכשרה.</p>
-    <small>אפשר להיכנס גם ישר: <bdi dir="ltr">romanai.net/go</bdi></small>
-  </a>
-  <a class="door" href="new/">
-    <svg viewBox="0 0 76 62" fill="none" aria-hidden="true"><path d="M3 57h70" stroke="#1e2a3f" stroke-width="2.5"/><rect x="28" y="7" width="43" height="29" rx="2" fill="#e4ebf7" stroke="#1e2a3f" stroke-width="2.5"/><path d="M36 28l8-7 7 4 11-11" stroke="#b4502f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="20" r="7" fill="#f0b95a" stroke="#1e2a3f" stroke-width="2.5"/><path d="M5 57V40c0-6 4-9 10-9 4 0 6 1 8 3l9-6 3 4-10 10v15z" fill="#2f5da8" stroke="#1e2a3f" stroke-width="2.5" stroke-linejoin="round"/></svg>
-    <h2>רוצה לשמוע עוד</h2>
-    <p>מי זה רומן גרינשטיין, אילו הכשרות יש, ומה אפשר לבנות יחד: אתרים, מערכות ודשבורדים.</p>
-  </a>
+  <div class="doors">
+    <a class="door in" href="go/"><h2>אני בהכשרה</h2><p>הכלים, הקבצים והפרומפטים</p></a>
+    <a class="door" href="new/"><h2>רוצה לשמוע עוד</h2><p>על רומן, ההכשרות והפיתוח</p></a>
+  </div>
 </main>
 <footer><a href="nagishut/">הצהרת נגישות</a><a href="pratiyut/">מדיניות פרטיות</a><a href="tnaim/">תנאי שימוש</a></footer>
 </body>

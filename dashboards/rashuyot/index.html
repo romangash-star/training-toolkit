@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="ניתוח נתוני הרשויות המקומיות בישראל: נתוני הלמ&quot;ס וקצבאות הביטוח הלאומי, עם מפה וזיהוי חריגות.">
 <title>מצפה הרשויות</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;800;900&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
 
 <style>
 /* :root:root so the site-wide tokens (assets/site.css, loaded later) do not repaint this dashboard */
@@ -35,9 +33,9 @@
   --m1:#8fb8d8; --m2:#5a92be; --m3:#2e6ea3; --m4:#1a4e7a; --m5:#0e3252;
   --sea:#dfe6e2; --land:#eaeee9; --coast:#aab6ae;
 
-  --font-display:"Heebo","Arial Black",sans-serif;
-  --font-ui:"IBM Plex Sans Hebrew","Segoe UI",Arial,sans-serif;
-  --font-num:"Heebo","Segoe UI",Arial,sans-serif;
+  --font-display:Alef,Arial,sans-serif;
+  --font-ui:Alef,Arial,sans-serif;
+  --font-num:Alef,Arial,sans-serif;
   --sh-sm:0 1px 2px rgba(21,32,43,.05);
   --sh:0 2px 6px rgba(21,32,43,.07);
   --sh-lg:0 8px 24px -8px rgba(21,32,43,.22);
@@ -193,7 +191,7 @@ li.find:hover{border-color:var(--rule-2); box-shadow:var(--sh)}
 .f-auth{font-weight:600; font-size:15.5px}
 .f-chip{font-size:12.5px; font-weight:700; letter-spacing:.02em; padding:3px 10px; border-radius:7px;
   border:1px solid var(--rule-2); color:var(--ink-2); background:var(--surface-2)}
-.f-chip.tp{color:#fff;box-shadow:inset 0 0 0 99px rgba(0,0,0,.16)}
+.f-chip.tp{color:#fff;box-shadow:inset 0 0 0 99px rgba(0,0,0,.36)}
 .f-chip.good{color:#fff; background:var(--good)}
 .f-body{font-size:13.5px; color:var(--ink-2); margin-top:4px; font-weight:300}
 .f-body b{color:var(--ink); font-weight:600}
@@ -2552,6 +2550,6 @@ renderAll();
 // אחרי שהגופנים נטענו, כדי שהמדידה תשקף את רוחב הלשוניות האמיתי
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(revealActiveTab);
 </script>
-<script src="../../assets/site.js?v=49" data-crumbs='כל ההכשרות|../../go/;מאיצים דיגיטליים|../../maazim/'></script>
+<script src="../../assets/site.js?v=50" data-crumbs='כל ההכשרות|../../go/;מאיצים דיגיטליים|../../maazim/'></script>
 </body>
 </html>
