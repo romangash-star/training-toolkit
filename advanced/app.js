@@ -21,13 +21,14 @@
   /* every prompt and skill, with its address and the topic it belongs to */
   const SKILL_TIP=['<b>ב-Gemini, חשבון פרטי (18+):</b> בתפריט הצד Customize, ואז Skills ו-Create. ממלאים שם, תיאור והוראות. בשיחה מקלידים / ובוחרים את הסקיל.',
     '<b>ב-Gemini, חשבון עבודה:</b> אם אין Skills, יוצרים Gem ומדביקים בו את אותן הוראות.',
-    '<b>ב-Copilot:</b> עם רישיון Premium יש Skills. בלי רישיון, מדביקים את הסקיל בתחילת שיחה.'];
+    '<b>ב-Copilot:</b> עם רישיון Premium יש Skills. בלי רישיון, בונים סוכן: New agent, ואז Configure, ומדביקים בשדה Instructions. אם אין New agent, מדביקים בתחילת שיחה.'];
   const groups=[];
   const add=(part,k,t,note,items,open)=>groups.push({part,k,t,note,items,open});  /* open: the group and its prompts start open (the prompt that builds prompts) */
   const plain=(k,items)=>items.map((i,n)=>({id:`${k}-${n+1}`,t:i[0],x:i[1]}));
   A.parts.forEach(p=>p.groups.forEach(g=>add(p.k,g.k,g.t,g.note,plain(g.k,g.items),!!g.open)));
   const skills=w=>A.skills.filter(s=>s.when===w).map(s=>({id:s.id,t:s.t,who:s.who,s}));
   add('skills','new-skill','יצירת סקיל ראשון','',[{id:'skill-builder',t:A.builder.t,x:A.builder.x}]);
+  add('skills','copilot-agent','הוראות לסוכן ב-Copilot','ב-Copilot בוחרים New agent, ואז Configure, ומדביקים בשדה Instructions. מחליפים את מה שמסומן לפי המשימה שלכם, ובודקים ב-Try it.',plain('copilot-agent',A.agent));
   add('skills','auto','סקילים שנדלקים לבד','Gemini קורא את התיאור, ומפעיל את הסקיל כשהוא מתאים לבקשה. אם הוא לא נדלק, מפעילים עם /.',skills('auto'));
   add('skills','call','סקילים שמפעילים כשצריך','מקלידים / ואת השם, ומצרפים את החומר.',skills('call'));
   add('skills','improve-skill','לשפר, להמיר ולבדוק סקיל','',plain('improve-skill',A.improve));
