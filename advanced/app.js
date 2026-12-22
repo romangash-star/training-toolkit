@@ -28,10 +28,10 @@
   const plain=(k,items)=>items.map((i,n)=>({id:`${k}-${n+1}`,t:i[0],x:i[1]}));
   A.parts.forEach(p=>p.groups.forEach(g=>add(p.k,g.k,g.t,g.note,plain(g.k,g.items),!!g.open)));
   const skills=w=>A.skills.filter(s=>s.when===w).map(s=>({id:s.id,t:s.t,who:s.who,s}));
+  add('skills','call','סקילים שימושיים','מקלידים / ואת השם, ומצרפים את החומר.',skills('call'));  /* first and gently blinking (adv.css), so people see it opens */
   add('skills','new-skill','יצירת סקיל ראשון','',[{id:'skill-builder',t:A.builder.t,x:A.builder.x}]);
   add('skills','copilot-agent','הוראות לסוכן ב-Copilot','ב-Copilot בוחרים New agent, ואז Configure, ומדביקים בשדה Instructions. מחליפים את מה שמסומן לפי המשימה שלכם, ובודקים ב-Try it.',plain('copilot-agent',A.agent));
   add('skills','auto','סקילים שנדלקים לבד','Gemini קורא את התיאור, ומפעיל את הסקיל כשהוא מתאים לבקשה. אם הוא לא נדלק, מפעילים עם /.',skills('auto'));
-  add('skills','call','סקילים שמפעילים כשצריך','מקלידים / ואת השם, ומצרפים את החומר.',skills('call'));
   add('skills','improve-skill','לשפר, להמיר ולבדוק סקיל','',plain('improve-skill',A.improve));
   A.bonus.forEach(g=>add('bonus',g.k,g.t,'',plain(g.k,g.items)));
   const files=[...F.open,...F.fake];

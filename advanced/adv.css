@@ -264,3 +264,9 @@ details.cop>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:1
 .copy.mini{min-width:86px;min-height:44px;padding:6px 12px;font-size:15px}
 .cop .copy.all{width:100%;margin-top:6px;min-height:50px;font-size:17px}
 @media(max-width:700px){.cf{grid-template-columns:minmax(0,1fr) auto}.cf-l{grid-column:1/-1;padding-top:0}.cf-v{padding-top:0}}
+
+/* "סקילים שימושיים": a soft blink while closed, so people see they should open it */
+@keyframes callblink{0%,100%{box-shadow:var(--shadow-card),0 0 0 0 rgba(47,93,168,0)}50%{box-shadow:var(--shadow-card),0 0 0 6px rgba(47,93,168,.28);border-color:var(--blue)}}
+details.g#call:not([open]){animation:callblink 2.4s ease-in-out infinite}
+details.g#call:not([open])>summary{background:linear-gradient(90deg,#FFFDF8,var(--blue-tint))}
+@media(prefers-reduced-motion:reduce){details.g#call:not([open]){animation:none;border-color:var(--blue)}}
