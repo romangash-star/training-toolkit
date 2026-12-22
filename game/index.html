@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>משחק: התושב הכועס · RomanAI</title>
+<meta name="description" content="משחק תפקידים ב-Copilot: תושב שקיבל דוח חניה מתקשר למוקד, ואתם עונים לו.">
+<!-- unlisted page: reached from the Kfar Saba deck. Not in the sitemap, not linked from the site. -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css?v=49">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;line-height:1.5}
+  .w{max-width:880px;margin:0 auto;padding:32px 20px 48px}
+  h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:0}
+  .lead{font-size:20px;color:var(--ink-muted);margin:8px 0 0}
+  .go{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:12px 30px;border:0;border-radius:4px;background:var(--brand);color:#fff;font:700 24px/1.2 var(--font-sans);cursor:pointer;text-decoration:none}
+  .btn:hover{background:#963f24}
+  .btn2{min-height:48px;padding:8px 18px;border:2px solid var(--blue);border-radius:4px;background:var(--surface-card);color:var(--blue);font:700 18px/1.2 var(--font-sans);cursor:pointer}
+  .btn2:hover{background:var(--blue);color:#fff}
+  .ok{font-size:19px;font-weight:700;color:var(--success);min-height:28px;margin:14px 0 0}
+  .then{margin:22px 0 0;padding:16px 20px;background:var(--blue-tint);border-radius:8px;font-size:19px}
+  .then ol{margin:6px 0 0;padding-inline-start:22px}
+  kbd{font:700 17px/1 var(--font-sans);direction:ltr;display:inline-block;padding:3px 8px;border:1.5px solid var(--blue-line);border-radius:4px;background:#fff}
+  h2{font-size:22px;margin:34px 0 10px}
+  .prompt{white-space:pre-wrap;margin:0;padding:18px 22px;border:3px solid var(--blue);border-radius:8px;background:var(--surface-card);font-size:18px;line-height:1.6}
+  .note{font-size:16px;color:var(--ink-muted);margin-top:14px}
+</style>
+</head>
+<body>
+<main class="w">
+  <h1>משחק: התושב הכועס</h1>
+  <p class="lead">אבי קיבל דוח חניה, והוא מתקשר למוקד. אתם המוקד.</p>
+
+  <div class="go">
+    <button class="btn" id="go" type="button">העתקה ופתיחת Copilot</button>
+  </div>
+  <p class="ok" id="ok" role="status" aria-live="polite"></p>
+
+  <div class="then">
+    <b>ב-Copilot:</b>
+    <ol>
+      <li>לוחצים בתיבת הכתיבה</li>
+      <li><kbd>Ctrl</kbd> + <kbd>V</kbd>, ואז <kbd>Enter</kbd></li>
+      <li>עונים לאבי. כשמסיימים כותבים: <b>סוף</b></li>
+    </ol>
+  </div>
+
+  <h2>הפרומפט</h2>
+  <p class="prompt" id="p">אתה אבי, תושב כפר סבא בן 52. הבוקר קיבלת דוח חניה של 250 ש״ח, כי חנית שתי דקות ליד אבן שפה אדומה-לבנה, מול המאפייה. אתה בטוח שאתה צודק: רק קפצת לקנות לחם, לא היה שום מקום אחר, ואתה משלם ארנונה כבר 20 שנה.
+
+אני נציג המוקד העירוני ואני עונה לך. דבר בכעס אבל בלי קללות, הודעה קצרה של משפט או שניים בכל פעם, וחכה לתשובה שלי.
+
+אם אני מקשיב, מבין אותך ומסביר איך מגישים ערעור, תירגע לאט. אם אני עונה בשפה יבשה, מצטט תקנות או מאשים אותך, תתעצבן יותר ותבקש לדבר עם מנהל.
+
+אל תצא מהתפקיד עד שאכתוב: סוף. אז צא מהדמות ותן לי ציון מ-1 עד 10, שלושה דברים שעשיתי טוב, שני דברים לשפר, ותשובה טובה יותר להודעה הכי קשה שלך.
+
+התחל עכשיו: שלח לי את ההודעה הראשונה שלך, כועסת.</p>
+  <div class="go"><button class="btn2" id="copy" type="button">העתקה בלבד</button></div>
+  <p class="note">הדמות והפרטים מומצאים. עובדים עם החשבון הארגוני, עם המגן הירוק.</p>
+</main>
+<script>
+(function(){
+  var COPILOT='https://m365copilot.com';
+  var text=document.getElementById('p').textContent;
+  var ok=document.getElementById('ok');
+  function copy(){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text);}
+    return new Promise(function(res,rej){
+      var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';
+      document.body.appendChild(t);t.select();
+      try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}finally{t.remove();}
+    });
+  }
+  document.getElementById('go').addEventListener('click',function(){
+    copy().then(function(){ok.textContent='הפרומפט הועתק. עכשיו ב-Copilot: Ctrl + V ואז Enter';},
+                function(){ok.textContent='ההעתקה לא עבדה. סמנו את הפרומפט למטה והעתיקו ידנית';})
+          .then(function(){window.open(COPILOT,'_blank','noopener');});
+  });
+  document.getElementById('copy').addEventListener('click',function(){
+    copy().then(function(){ok.textContent='הפרומפט הועתק';},function(){ok.textContent='ההעתקה לא עבדה. סמנו והעתיקו ידנית';});
+  });
+})();
+</script>
+</body>
+</html>
