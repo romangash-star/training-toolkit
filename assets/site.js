@@ -48,8 +48,8 @@
   function dataBack(){
     var here=rel(location.pathname); if(/^data\//.test(here)) return '';
     var K='from_data:'+here, r='', same=false;
-    try{ var u=new URL(document.referrer); if(u.host===location.host){ var p=rel(u.pathname); if(/^data\//.test(p)) r=p; else if(p===here) same=true; } }catch(e){}
-    try{ if(r) sessionStorage.setItem(K,r); else if(same||!document.referrer) r=sessionStorage.getItem(K)||''; }catch(e){}
+    try{ var u=new URL(document.referrer); if(u.host===location.host){ var p=rel(u.pathname); if(/^data\//.test(p)) r=(p==='data/'+here?'data/':p); else if(p===here) same=true;   /* data/insight/ only forwards to insight/: back goes to the data hub */ } }catch(e){}
+    try{ if(r) sessionStorage.setItem(K,r); else if(same) r=sessionStorage.getItem(K)||''; }catch(e){}
     if(!r && new URLSearchParams(location.search).get('from')==='data') r='data/';
     return r;
   }

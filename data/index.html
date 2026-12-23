@@ -89,164 +89,22 @@
   <main>
     <div class="wrap">
       <section data-rp-picker="compact" aria-label="התאמה לרשות שלכם"></section>
-      <div id="idZone"></div>
 
       <nav class="days" aria-label="באיזה יום הכשרה אתם?">
-        <a href="#day1" data-day="day1"><small>יום הכשרה 1</small><b>הגדרת האתגר</b><span>התפקיד, האתגר ומקורות המידע</span></a>
-        <a href="#day2" data-day="day2"><small>יום הכשרה 2</small><b>עבודה עם נתונים</b><span>קבצים, פרומפטים לאקסל וסרטונים</span></a>
-        <a href="#day3" data-day="day3"><small>יום הכשרה 3</small><b>פתרון ומצגות</b><span>מפתחים את הפתרון ומציגים אותו</span></a>
+        <a href="day1/"><small>יום הכשרה 1</small><b>הגדרת האתגר</b><span>התפקיד, האתגר ומקורות המידע</span></a>
+        <a href="day2/"><small>יום הכשרה 2</small><b>עבודה עם נתונים</b><span>קבצים, פרומפטים לאקסל וסרטונים</span></a>
+        <a href="day3/"><small>יום הכשרה 3</small><b>פתרון ומצגות</b><span>מפתחים את הפתרון ומציגים אותו</span></a>
       </nav>
 
-      <section class="day" id="day1">
-        <div class="day-h"><h2>יום הכשרה 1 · הגדרת האתגר</h2></div>
-        <div class="cards c2">
-          <a class="cardlink" href="role-worksheet/">
-            <span class="n">1</span>
-            <h2>מה אני עושה ברשות?</h2>
-            <p>התפקיד שלי, המשימות הגדולות והיומיומיות.</p>
-            <span class="go">מתחילים כאן ←</span>
-          </a>
-          <a class="cardlink" href="question/">
-            <span class="n">2</span>
-            <h2>בונה האתגר משולחן העבודה <small class="dbn">(מבוסס נתונים)</small></h2>
-            <p>הכאב, ניסוח האתגר, חמש בדיקות, חמש פעמים "למה", ואיך נדע שהצלחנו.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="sources/">
-            <span class="n">3</span>
-            <h2>מיפוי מקורות המידע</h2>
-            <p>משימה לבית: מה יש ברשות, מה יש באתרים ציבוריים, ומה חסר.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="ai-prompt/">
-            <span class="n">4</span>
-            <h2>מתייעצים עם ה-AI</h2>
-            <p>פרומפט מוכן ממה שכתבתם. ה-AI שואל עד שהאתגר ברור.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="anonymize/">
-            <span class="n">5</span>
-            <h2>התממת קובץ לפני AI</h2>
-            <p>מסירים שמות, ת״ז וטלפונים מקובץ אקסל. הקובץ לא יוצא מהמחשב.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-        </div>
-        <a class="practice" href="security/"><span class="pt">הנחיות בטיחות לעבודה עם AI</span><span class="pd">מה מותר להעלות, מה אסור, ואיך מתממים</span><span class="pg">להנחיות ←</span></a>
-      </section>
 
-      <section class="day" id="day2">
-        <div class="day-h"><h2>יום הכשרה 2 · עבודה עם נתונים</h2></div>
-        <div class="pair">
-          <a class="practice" href="../advanced/files/?from=data" data-auth-files><span class="pt">כל קובצי העבודה</span><span class="pd">מאגר הנתונים הפתוח: הקבצים של <span data-p="full">הרשות</span> ושל כל רשות בישראל</span><span class="pg">לקבצים ←</span></a>
-          <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם <span data-p="units">שכונות</span>, נתונים בדויים</span><span class="pg">לקבצים ←</span></a>
-        </div>
-        <div class="cards c2">
-          <a class="cardlink" href="excel-prompts/">
-            <span class="n">1</span>
-            <h2>בנק פרומפטים לאקסל</h2>
-            <p>צ׳אט עם קובץ, פעולות ונוסחאות, מותאמים לכלי שבחרתם (<bdi data-p="tool">Copilot Chat</bdi>). לוחצים ומעתיקים.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="prompt/">
-            <span class="n">2</span>
-            <h2>פרומפט לניתוח נתונים</h2>
-            <p>בונים פרומפט לניתוח קובץ נתונים עם AI, עם אפשרויות מוכנות לבחירה.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="videos/">
-            <span class="n">3</span>
-            <h2>סרטוני הדרכה</h2>
-            <p>רואים איך זה נראה: דשבורד ב-Gemini, Copilot בתוך אקסל, ונוסחה מהצ׳אט.</p>
-            <span class="go">צפייה ←</span>
-          </a>
-        </div>
-      </section>
 
-      <section class="day" id="day3">
-        <div class="day-h"><h2>יום הכשרה 3 · פתרון ומצגות</h2></div>
-        <div class="cards c2">
-          <a class="cardlink" href="prototype/">
-            <span class="n">1</span>
-            <h2>מפתחים את הפתרון</h2>
-            <p>דף עבודה, גם כשעדיין אין פתרון.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-          <a class="cardlink" href="pitch/">
-            <span class="n">2</span>
-            <h2>בונים מצגת לפתרון</h2>
-            <p>פרומפט שבונה את טיוטת המצגת ב-<span data-p="tool">Copilot Chat</span>.</p>
-            <span class="go">פתיחה ←</span>
-          </a>
-        </div>
-        <a class="practice" href="upload/"><span class="pt">מעלים את המצגת</span><span class="pd">בסוף היום: גוררים את המצגת מהמחשב, והיא נשלחת לרומן</span><span class="pg">להעלאה ←</span></a>
-      </section>
-      <div class="wipe">
-        <button type="button" id="wipeAll">מחיקת כל מה שמילאתי במחשב הזה</button>
-        <button type="button" class="help" aria-label="הסבר" data-help="כל מה שממלאים באתר נשמר רק בדפדפן של המחשב הזה. אם זה <b>מחשב משותף</b> (כיתה, ספרייה, עמדה במשרד), מי שיישב אחריכם יראה את מה שכתבתם. ייצאו קודם את מה שחשוב לכם, ואז מחקו.">?</button>
-      </div>
     </div>
   </main>
 
 <script>
-(function(){
-  var K='toolkit_identity';
-  function get(){ try{ return JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){ return {}; } }
-  /* the authority is chosen once, in the picker above (assets/profile.js) */
-  function org(){ return window.RP&&RP.get().name.trim()?RP.term('full'):(get().org||''); }
-  if(window.RP) RP.onChange(function(){ var d=get(); if(d.name){ d.org=org(); try{ localStorage.setItem(K,JSON.stringify(d)); }catch(e){} render(false); } });
-  function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  function render(edit){
-    var d=get(), zone=document.getElementById('idZone');
-    if(d.name && !edit){
-      zone.innerHTML='<div class="idbar"><span class="who">'+esc([d.name,org(),d.dept,d.role].filter(Boolean).join(' · '))+'</span><button id="idEdit">שינוי</button></div>';
-      document.getElementById('idEdit').onclick=function(){ render(true); };
-      return;
-    }
-    zone.innerHTML='<div class="idcard">'+
-      '<h2 class="idh">מי אתם? <button type="button" class="help" aria-label="הסבר" data-help="השם, והרשות שבחרתם למעלה, יופיעו על המסמכים והתמונות שתייצאו, כדי שיהיה ברור מי הגיש. <b>הפרטים נשמרים רק במחשב שלכם</b> ולא נשלחים לשום מקום.">?</button></h2>'+
-      '<div class="fields">'+
-        '<input class="full" id="idName" placeholder="שם מלא" aria-label="שם מלא" value="'+esc(d.name||'')+'">'+
-        '<input id="idDept" placeholder="אגף / מחלקה" aria-label="אגף או מחלקה" value="'+esc(d.dept||'')+'">'+
-        '<input id="idRole" placeholder="תפקיד" aria-label="תפקיד" value="'+esc(d.role||'')+'">'+
-      '</div>'+
-      '<button class="save" id="idSave">שמירה ←</button>'+
-    '</div>';
-    document.getElementById('idSave').onclick=function(){
-      var v={name:(document.getElementById('idName').value||'').trim(),
-             org:org(),
-             dept:(document.getElementById('idDept').value||'').trim(),
-             role:(document.getElementById('idRole').value||'').trim()};
-      if(!v.name){ document.getElementById('idName').focus(); return; }
-      try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){}
-      render(false);
-    };
-  }
-  render(false);
-  /* which training day: #day1..#day3, else the last one chosen on this computer, else day 1 */
-  var DK='dd_day', DAYS=['day1','day2','day3'];
-  function showDay(d,save){
-    if(DAYS.indexOf(d)<0) d='day1';
-    DAYS.forEach(function(x){ document.getElementById(x).hidden=x!==d; });
-    document.querySelectorAll('.days a').forEach(function(a){ if(a.dataset.day===d) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
-    if(save){ try{ localStorage.setItem(DK,d); }catch(e){} }
-  }
-  document.querySelector('.days').addEventListener('click',function(e){
-    var a=e.target.closest('a[data-day]'); if(!a) return; e.preventDefault();
-    showDay(a.dataset.day,true); history.replaceState(null,'','#'+a.dataset.day);
-  });
-  window.addEventListener('hashchange',function(){ var h=location.hash.slice(1); if(DAYS.indexOf(h)>=0) showDay(h,true); });
-  (function(){ var h=location.hash.slice(1), d=''; try{ d=localStorage.getItem(DK)||''; }catch(e){}
-    showDay(DAYS.indexOf(h)>=0?h:d,DAYS.indexOf(h)>=0); if(DAYS.indexOf(h)>=0) scrollTo(0,0); })();
-  document.getElementById('wipeAll').onclick=function(){
-    if(!confirm('למחוק מהמחשב הזה את כל מה שמילאתם בכלים של ההכשרה, כולל השם והרשות? אי אפשר לשחזר.')) return;
-    try{
-      Object.keys(localStorage).filter(function(k){ return /^dd_/.test(k)||k==='toolkit_identity'||k==='site_progress'||k==='romanai_profile'; })
-        .forEach(function(k){ localStorage.removeItem(k); });
-    }catch(e){}
-    location.reload();
-  };
-})();
+/* the days now have their own pages: old links to #day1..#day3 go there */
+(function(){ function go(){ var h=location.hash.slice(1); if(/^day[123]$/.test(h)) location.replace(h+'/'); } go(); window.addEventListener('hashchange',go); })();
 </script>
-<script src="../assets/site.js?v=51" data-crumbs='כל ההכשרות|../go/'></script>
+<script src="../assets/site.js?v=52" data-crumbs='כל ההכשרות|../go/'></script>
 </body>
 </html>
