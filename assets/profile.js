@@ -9,6 +9,7 @@
      data-tool-only="gemini copilot-paid ..."      shown only for those tools
      data-tool-open="העתקה ופתיחה ב-{tool}"        <a>: href = the tool's address; any element: label from the template
      data-rp-picker                                the full picker goes here (hubs)
+     data-rp-picker="compact"                      one line ("מותאם ל... · שינוי"); the picker opens under it, and is open while no authority is chosen
    JS API: window.RP = {get(), set(o), term(key), tool(), open(), onChange(fn), apply(root)}
    On tool pages a one-line bar under the header shows the choice, with "שינוי" that opens the picker inline. */
 (function(){
@@ -166,6 +167,19 @@
     if(withHead){ host.setAttribute('aria-labelledby',host.querySelector('.rp-h').id); }
     wire(host);
   }
+  function compact(host){
+    var id='rpC'+(++uid);
+    host.classList.add('rp-compact');
+    host.innerHTML='<div class="rp-cline"><span class="rp-now"></span><button type="button" class="rp-change" aria-expanded="false" aria-controls="'+id+'">שינוי</button></div><div class="rp-cpanel" id="'+id+'" hidden></div>';
+    var btn=host.querySelector('.rp-change'), panel=host.querySelector('.rp-cpanel');
+    function show(on){
+      if(on && !panel.firstChild) makePicker(panel,false);
+      panel.hidden=!on; btn.setAttribute('aria-expanded',String(on)); btn.textContent=on?'סגירה':'שינוי';
+    }
+    btn.addEventListener('click',function(){ show(panel.hidden); if(!panel.hidden){ var f=panel.querySelector('.rp-name-in'); if(f) f.focus(); } });
+    host.addEventListener('keydown',function(e){ if(e.key==='Escape' && !panel.hidden){ show(false); btn.focus(); } });
+    if(!get().name.trim()) show(true);
+  }
   function bar(){
     var box=document.createElement('div'); box.className='rp-bar';
     var id='rpPanel'+(++uid);
@@ -208,13 +222,16 @@
     '.rp-change{font:inherit;font-weight:700;color:var(--teal,#2f5da8);background:none;border:1px solid transparent;border-radius:4px;padding:2px 8px;cursor:pointer;text-decoration:underline;min-height:32px}'+
     '.rp-change:hover{background:var(--teal-tint,#e4ebf7)}'+
     '.rp-panel{max-width:1120px;margin:0 auto;padding:0 24px 12px}.rp-panel .rp-picker{margin:0}.rp-panel.rp-picker{background:none;border:0;padding:0 24px 12px}'+
+    '.rp-compact{border:1.5px solid var(--line,#e3d8c6);border-radius:4px;background:var(--surface-card,#fffdf8);font-family:var(--font-sans,Arial);direction:rtl;margin:0 0 14px}'+
+    '.rp-cline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 14px;font-size:15.5px}'+
+    '.rp-cpanel{padding:4px 14px 12px;border-top:1px solid var(--line,#e3d8c6)}.rp-cpanel.rp-picker{background:none;border:0;border-top:1px solid var(--line,#e3d8c6);border-radius:0;margin:0;padding:12px 14px}'+
     '[data-tool-only][hidden],[data-kind-only][hidden]{display:none!important}'+
     '@media (max-width:700px){.rp-grid,.rp-tools{grid-template-columns:1fr}.rp-line{padding:6px 16px}.rp-panel.rp-picker{padding:0 16px 12px}}';
 
   function start(){
     if(!document.getElementById('rp-css')){ var s=document.createElement('style'); s.id='rp-css'; s.textContent=CSS; document.head.appendChild(s); }
     var hosts=document.querySelectorAll('[data-rp-picker]');
-    hosts.forEach(function(h){ makePicker(h,true); });
+    hosts.forEach(function(h){ if(h.getAttribute('data-rp-picker')==='compact') compact(h); else makePicker(h,true); });
     adopt();
     var tag=document.querySelector('script[src*="site.js"]');
     var isTool=tag && tag.dataset.crumbs && !hosts.length && !document.body.hasAttribute('data-rp-off');

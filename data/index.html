@@ -50,12 +50,34 @@
   body.hubd .idcard .save{width:auto;margin:0;padding:9px 18px;font-size:14.5px}
   @media (max-width:860px){body.hubd .idcard .fields{grid-template-columns:1fr 1fr;flex-basis:100%}body.hubd .idcard .save{flex:1}}
   body.hubd .wipe{margin-top:24px}
+  /* day picker: one day at a time */
+  body.hubd .hero{padding:6px 0 8px}
+  body.hubd main{padding:14px 0 28px}
+  body.hubd .idbar,body.hubd .idcard{margin-bottom:14px}
+  body.hubd .idbar{max-width:none;justify-content:flex-start;border-radius:4px;padding:4px 14px;font-size:15px}
+  body.hubd .idcard{padding:8px 14px}
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+  .days a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:2px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);text-decoration:none;border-top:6px solid var(--line)}
+  .days a small{font-size:14px;font-weight:700;color:var(--ink-soft)}
+  .days a b{font-size:22px;line-height:1.25;color:var(--navy,#1e3f78)}
+  .days a span{font-size:14.5px;color:var(--ink-soft)}
+  .days a:hover{border-color:var(--teal)}
+  .days a[aria-current="true"]{background:var(--navy,#1e3f78);border-color:var(--navy,#1e3f78);border-top-color:#f0b95a}
+  .days a[aria-current="true"] small,.days a[aria-current="true"] span{color:#dfe7f5}
+  .days a[aria-current="true"] b{color:#fff}
+  .days a:focus-visible{outline:3px solid #b4502f;outline-offset:2px}
+  body.hubd .day{margin-top:0}
+  body.hubd .day[hidden]{display:none}
+  body.hubd .practice .pt{white-space:nowrap}
+  body.hubd .cardlink,body.hubd .practice,body.hubd .practice .pg,body.hubd .cardlink .n,body.hubd .idcard,body.hubd .idcard input,body.hubd .idcard .save{border-radius:4px}
+  body.hubd .day-h{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:700px){.days{grid-template-columns:1fr;gap:6px}.days a{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:10px;padding:10px 12px;border-top-width:2px;border-inline-start:6px solid var(--line)}.days a b{font-size:19px}.days a span{flex-basis:100%;font-size:13.5px}.days a[aria-current="true"]{border-inline-start-color:#f0b95a}}
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=49">
-<script src="../assets/profile.js?v=47"></script>
+<script src="../assets/profile.js?v=48"></script>
 </head>
 <body class="hubd">
   <header class="hero">
@@ -66,11 +88,17 @@
 
   <main>
     <div class="wrap">
-      <section data-rp-picker></section>
+      <section data-rp-picker="compact" aria-label="התאמה לרשות שלכם"></section>
       <div id="idZone"></div>
 
+      <nav class="days" aria-label="באיזה יום הכשרה אתם?">
+        <a href="#day1" data-day="day1"><small>יום הכשרה 1</small><b>הגדרת האתגר</b><span>התפקיד, האתגר ומקורות המידע</span></a>
+        <a href="#day2" data-day="day2"><small>יום הכשרה 2</small><b>עבודה עם נתונים</b><span>קבצים, פרומפטים לאקסל וסרטונים</span></a>
+        <a href="#day3" data-day="day3"><small>יום הכשרה 3</small><b>פתרון ומצגות</b><span>מפתחים את הפתרון ומציגים אותו</span></a>
+      </nav>
+
       <section class="day" id="day1">
-        <div class="day-h"><h2>יום הכשרה 1</h2></div>
+        <div class="day-h"><h2>יום הכשרה 1 · הגדרת האתגר</h2></div>
         <div class="cards c2">
           <a class="cardlink" href="role-worksheet/">
             <span class="n">1</span>
@@ -107,7 +135,7 @@
       </section>
 
       <section class="day" id="day2">
-        <div class="day-h"><h2>יום הכשרה 2</h2></div>
+        <div class="day-h"><h2>יום הכשרה 2 · עבודה עם נתונים</h2></div>
         <div class="pair">
           <a class="practice" href="../advanced/files/?from=data" data-auth-files><span class="pt">כל קובצי העבודה</span><span class="pd">מאגר הנתונים הפתוח: הקבצים של <span data-p="full">הרשות</span> ושל כל רשות בישראל</span><span class="pg">לקבצים ←</span></a>
           <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם <span data-p="units">שכונות</span>, נתונים בדויים</span><span class="pg">לקבצים ←</span></a>
@@ -135,7 +163,7 @@
       </section>
 
       <section class="day" id="day3">
-        <div class="day-h"><h2>יום הכשרה 3</h2></div>
+        <div class="day-h"><h2>יום הכשרה 3 · פתרון ומצגות</h2></div>
         <div class="cards c2">
           <a class="cardlink" href="prototype/">
             <span class="n">1</span>
@@ -194,6 +222,21 @@
     };
   }
   render(false);
+  /* which training day: #day1..#day3, else the last one chosen on this computer, else day 1 */
+  var DK='dd_day', DAYS=['day1','day2','day3'];
+  function showDay(d,save){
+    if(DAYS.indexOf(d)<0) d='day1';
+    DAYS.forEach(function(x){ document.getElementById(x).hidden=x!==d; });
+    document.querySelectorAll('.days a').forEach(function(a){ if(a.dataset.day===d) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if(save){ try{ localStorage.setItem(DK,d); }catch(e){} }
+  }
+  document.querySelector('.days').addEventListener('click',function(e){
+    var a=e.target.closest('a[data-day]'); if(!a) return; e.preventDefault();
+    showDay(a.dataset.day,true); history.replaceState(null,'','#'+a.dataset.day);
+  });
+  window.addEventListener('hashchange',function(){ var h=location.hash.slice(1); if(DAYS.indexOf(h)>=0) showDay(h,true); });
+  (function(){ var h=location.hash.slice(1), d=''; try{ d=localStorage.getItem(DK)||''; }catch(e){}
+    showDay(DAYS.indexOf(h)>=0?h:d,DAYS.indexOf(h)>=0); if(DAYS.indexOf(h)>=0) scrollTo(0,0); })();
   document.getElementById('wipeAll').onclick=function(){
     if(!confirm('למחוק מהמחשב הזה את כל מה שמילאתם בכלים של ההכשרה, כולל השם והרשות? אי אפשר לשחזר.')) return;
     try{

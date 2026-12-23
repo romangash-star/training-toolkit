@@ -237,7 +237,7 @@
   }
   function profile(){
     if(window.RP || !me.dataset.crumbs || /^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page)) return;
-    var s=document.createElement('script'); s.src=base+'profile.js?v=47'; document.head.appendChild(s);
+    var s=document.createElement('script'); s.src=base+'profile.js?v=48'; document.head.appendChild(s);
   }
   function init(){
     var seg=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);
