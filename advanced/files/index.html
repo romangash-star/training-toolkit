@@ -125,8 +125,8 @@ main>.duty{margin:28px 0 8px}
     L.sort((p,q)=>(O.indexOf(p.k)-O.indexOf(q.k))||out(p.x)-out(q.x)||year(q.x[0])-year(p.x[0])||p.i-q.i);
     const f=L.map(o=>mine(a,o.x,o.k)), web=a[8]&&GROUP[want]('link')?`<li class="web" data-k="link">${ic('link')}<span><b>האתר של הרשות</b><i>${a[6].length?'תקציב, פרוטוקולים ודוחות נוספים':'לא מצאנו בו קובץ שאפשר להוריד ישירות. כדאי לחפש שם ״תקציב״ או ״שקיפות״'}</i></span><a class="dl out" href="${E(a[8])}" target="_blank" rel="noopener noreferrer" aria-label="האתר של הרשות, בחלון חדש">פתיחה</a></li>`:'';
     if(!f.length&&!web) return want==='all'?'<h2 class="gh">מהרשות עצמה</h2><p class="none">לא מצאנו אתר פעיל של הרשות. הנתונים שלמטה הם ממשרדי הממשלה.</p>':'';
-    const cut=want!=='all'?f.length:f.length>8?6:f.length, rest=f.slice(cut);
-    return `<h2 class="gh">מהרשות עצמה</h2><ul class="cl bx">${f.slice(0,cut).join('')}${web}</ul>`+(rest.length?`<details class="g"><summary>עוד ${rest.length} קבצים מהרשות</summary><ul class="cl">${rest.join('')}</ul></details>`:'');
+    /* all of the authority's files, open: no "more files" fold */
+    return `<h2 class="gh">מהרשות עצמה</h2><ul class="cl bx">${f.join('')}${web}</ul>`;
   }
   /* the logo of the authority and its colors (brand.js), when we found one */
   function brand(a){
@@ -149,13 +149,23 @@ main>.duty{margin:28px 0 8px}
     $('sets').innerHTML=html||'<p class="kinds-none">אין קבצים מהסוג הזה ברשות הזאת.</p>';
   }
   let cur=null;
+  /* the same choice in the training profile (assets/profile.js, localStorage romanai_profile), so the training pages follow it */
+  function toProfile(a){
+    try{ const K='romanai_profile', p=JSON.parse(localStorage.getItem(K)||'{}')||{};
+      if(String(p.code)===String(a[0])) return;
+      p.name=a[1]; p.code=a[0]; p.kind=a[2]==='מועצה אזורית'?'council':'city'; p.local=a[2]==='מועצה מקומית';
+      localStorage.setItem(K,JSON.stringify(p)); }catch(_){}
+  }
+  /* opened from the data-decisions training: "what to do with the file" goes to its prompt bank */
+  const fromData=new URLSearchParams(location.search).get('from')==='data'||(()=>{ try{ const r=new URL(document.referrer); return r.host===location.host&&/\/data\//.test(r.pathname)&&!/\/data-ai\//.test(r.pathname); }catch(_){ return false; } })();
+  if(fromData){ const fb=document.querySelector('#one .fbtn'); if(fb){ fb.href='../../data/excel-prompts/'; fb.querySelector('small').textContent='בנק הפרומפטים לאקסל'; } }
   $('kinds').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b||!cur) return; want=b.dataset.c; $('kinds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); sets(cur); });
 
   function show(){
     const h=decodeURIComponent(location.hash.slice(1)), a=A.find(x=>String(x[0])===h);
     $('home').hidden=!!a; $('one').hidden=!a;
     if(!a){ cur=null; document.title='קבצים לעבודה · נתונים על כל רשות בישראל'; const hr0=document.querySelector('.wayfind .here'); if(hr0) hr0.textContent='קבצים לעבודה'; const d=h&&document.getElementById(h); if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView(); } return; }
-    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all'; try{ localStorage.setItem('adv_auth',String(a[0])); }catch(_){} const hr=document.querySelector('.wayfind .here'); if(hr) hr.textContent=a[1];
+    document.title=a[1]+' · קבצים לעבודה'; cur=a; want='all'; try{ localStorage.setItem('adv_auth',String(a[0])); }catch(_){} toProfile(a); const hr=document.querySelector('.wayfind .here'); if(hr) hr.textContent=a[1];
     $('nm').textContent=a[1]; $('meta').textContent=`${a[2]} · ${N(a[4])} תושבים`;
     brand(a);
     chips(a,[...a[6].map(kindOf),...(a[8]?['link']:[]),...T.map((t,i)=>a[5][i]?'xlsx':'').filter(Boolean)]);
@@ -165,6 +175,6 @@ main>.duty{margin:28px 0 8px}
   addEventListener('hashchange',show); show();
 })();
 </script>
-<script src="../../assets/site.js?v=50" data-crumbs='כל ההכשרות|../../go/;העמקה בבינה מלאכותית|../'></script>
+<script src="../../assets/site.js?v=51" data-crumbs='כל ההכשרות|../../go/;העמקה בבינה מלאכותית|../'></script>
 </body>
 </html>

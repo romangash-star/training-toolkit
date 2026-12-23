@@ -35,11 +35,23 @@
   }
 
   /* which course a shared page was opened from: ?from=..., else the address it was reached from (same site) */
+  var ROOT=new URL('..',base).pathname;   // "/" on romanai.net, "/toolkit/" on the backup address
+  function rel(path){ return path.indexOf(ROOT)===0?path.slice(ROOT.length):path.replace(/^\//,''); }
   function course(){
     var ok=/^(maazim|ai|data|data-ai)$/, f=new URLSearchParams(location.search).get('from');
     if(ok.test(f||'')) return f;
-    try{ var r=new URL(document.referrer); if(r.host===location.host){ var s=r.pathname.split('/').filter(Boolean)[0]; if(ok.test(s||'')) return s; } }catch(e){}
+    try{ var r=new URL(document.referrer); if(r.host===location.host){ var s=rel(r.pathname).split('/')[0]; if(ok.test(s||'')) return s; } }catch(e){}
     return '';
+  }
+  /* a shared page (open data, prompts...) opened from the data-decisions training: "back" returns to the page it came from.
+     Kept for this page in sessionStorage, so a reload or a change of #hash keeps it. */
+  function dataBack(){
+    var here=rel(location.pathname); if(/^data\//.test(here)) return '';
+    var K='from_data:'+here, r='', same=false;
+    try{ var u=new URL(document.referrer); if(u.host===location.host){ var p=rel(u.pathname); if(/^data\//.test(p)) r=p; else if(p===here) same=true; } }catch(e){}
+    try{ if(r) sessionStorage.setItem(K,r); else if(same||!document.referrer) r=sessionStorage.getItem(K)||''; }catch(e){}
+    if(!r && new URLSearchParams(location.search).get('from')==='data') r='data/';
+    return r;
   }
   window.SiteCourse=function(){ return course(); };
 
@@ -53,6 +65,12 @@
       var c=course(); if(!c) return false;
       p.t=COURSE[c]; p.h='../'+c+'/'; return true;
     });
+    var db=dataBack();
+    if(db){
+      var DD='קבלת החלטות מבוססת נתונים', NAMES={'data/excel-prompts/':'בנק הפרומפטים לאקסל','data/practice-files/':'קבצים לתרגול','data/videos/':'סרטוני הדרכה','data/prompt/':'פרומפט לניתוח נתונים'};
+      pairs=[{t:'כל ההכשרות',h:ROOT+'go/'},{t:DD,h:ROOT+'data/'}];
+      if(db!=='data/') pairs.push({t:NAMES[db]||DD,h:ROOT+db});
+    }
     if(pairs.length) home=pairs[0].h;
     /* two layers: the brand band, then a sticky way-finding row with one big "back" and the path */
     var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -219,7 +237,7 @@
   }
   function profile(){
     if(window.RP || !me.dataset.crumbs || /^(nagishut|pratiyut|tnaim)$/.test(document.body.dataset.page)) return;
-    var s=document.createElement('script'); s.src=base+'profile.js?v=45'; document.head.appendChild(s);
+    var s=document.createElement('script'); s.src=base+'profile.js?v=47'; document.head.appendChild(s);
   }
   function init(){
     var seg=location.pathname.replace(/index\.html$/,'').split('/').filter(Boolean);

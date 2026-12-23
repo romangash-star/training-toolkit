@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>בנק פרומפטים לאקסל ול-Copilot — קבלת החלטות מבוססת נתונים</title>
-<meta name="description" content="בנק פרומפטים מוכנים לאקסל: נוסחאות, פעולות, צ'אט עם קובץ ו-Copilot בתוך אקסל. לוחצים ומעתיקים.">
+<title>בנק פרומפטים לאקסל — קבלת החלטות מבוססת נתונים</title>
+<meta name="description" content="בנק פרומפטים מוכנים לאקסל, מותאמים ל-Copilot או ל-Gemini: נוסחאות, פעולות וצ'אט עם קובץ. לוחצים ומעתיקים.">
 <link rel="stylesheet" href="../../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/dd.css?v=45">
 <style>
@@ -30,7 +30,16 @@
   .card pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--sans);font-size:14.5px;line-height:1.65;margin:8px 0 0}
   .card mark{cursor:text;outline-offset:1px}
   .card mark:focus{outline:2px solid var(--root);background:#fff}
+  .sec,.card,.card .copy,.sec>summary .no{border-radius:4px}
+  .toolpick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:#FFFDF8}
+  .toolpick b{font-size:16px;margin-inline-end:4px}
+  .toolpick button{min-height:44px;padding:6px 16px;border:1.5px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-weight:700;font-size:16px;color:var(--ink);cursor:pointer}
+  .toolpick button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#FFFDF8}
+  .toolpick button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .toolnote{margin:8px 0 0;padding:8px 12px;border-inline-start:4px solid var(--c);background:#F6F1E7;font-size:15px}
+  .sec>summary .paid{font-size:13px;font-weight:700;color:#8a5300;background:#FFF3D6;border:1px solid #E8C77A;border-radius:4px;padding:1px 8px}
 </style>
+<script src="../../assets/profile.js?v=47"></script>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
@@ -38,15 +47,20 @@
 </head>
 <body>
   <header class="bar">
-    <div class="brand">בנק פרומפטים לאקסל ול-Copilot</div>
+    <div class="brand">בנק פרומפטים לאקסל</div>
     <span class="daytag">יום 2</span>
     <a class="hublink" href="../">‹ כל הכלים</a>
   </header>
 
   <main class="wrap">
     <div class="head">
-      <h1>בנק פרומפטים לאקסל ול-Copilot</h1>
-      <p><span id="total"></span> פרומפטים מוכנים. בוחרים, מעתיקים ומדביקים.</p>
+      <h1>בנק פרומפטים לאקסל</h1>
+      <p><span id="total"></span> פרומפטים מוכנים, מותאמים לכלי שבחרתם: <bdi id="toolName">Copilot Chat</bdi>. בוחרים, מעתיקים ומדביקים.</p>
+    </div>
+    <div class="toolpick" role="group" aria-label="הכלי שעובדים איתו"><b>הכלי שלכם:</b>
+      <button type="button" data-tool="copilot-free">Copilot Chat</button>
+      <button type="button" data-tool="copilot-paid">Copilot בתשלום</button>
+      <button type="button" data-tool="gemini">Gemini</button>
     </div>
     <p class="how">מה ש<mark>מסומן</mark> מחליפים בפרטים שלכם, ואז מעתיקים.</p>
     <div id="list"></div>
@@ -56,20 +70,53 @@
   <div class="toast" id="toast"></div>
 
 <script src="../assets/dd.js?v=45"></script>
-<script src="bank.js?v=45"></script>
+<script src="bank.js?v=46"></script>
 <script>
 (()=>{
   'use strict';
   const B=window.XL_BANK, E=DD.esc, $=id=>document.getElementById(id);
   /* an item's third value says whether the section's tail is left out */
   B.forEach(s=>{ s.n=0; s.groups.forEach(g=>g.items=g.items.map(i=>{ s.n++; return {t:i[0], x:i[1]+(i[2]?'':s.tail)}; })); });
-  $('total').textContent=B.reduce((a,s)=>a+s.n,0);
+  /* the chosen tool (assets/profile.js): its name in the titles and the prompts, and which sections fit it */
+  const tool=()=>window.RP?RP.get().tool:'copilot-free';
+  const NAME={'copilot-free':'Copilot Chat','copilot-paid':'Copilot','gemini':'Gemini'};
+  const UPLOAD={'copilot-free':'ב-Copilot Chat: לוחצים על + ומעלים את הקובץ, או מדביקים טבלה קטנה.',
+    'copilot-paid':'ב-Copilot: מעלים את הקובץ עם +, או פותחים אותו באקסל ועובדים עם הכפתור Copilot (הפרומפטים בקטגוריה ״Copilot בתוך אקסל״).',
+    'gemini':'ב-Gemini: לוחצים על + ואז ״העלאת קבצים״, או מדביקים טבלה קטנה.'};
+  /* "Copilot" in a lead or a prompt becomes the chosen tool; the section of the Copilot button in Excel stays as it is */
+  const swap=(x,k,t)=>k==='builtin'?x:x.replace(/Copilot Chat|Copilot/g,NAME[t]);
+  /* Latin names inside a Hebrew line are isolated, so "Copilot" never jumps to the wrong side of a line */
+  const bidi=x=>String(x).split(/([A-Za-z][A-Za-z0-9+.]*(?: [A-Za-z0-9+.]+)*)/).map((p,i)=>i%2?`<bdi>${E(p)}</bdi>`:E(p)).join('');
   const html=x=>E(x).replace(/\{\{([\s\S]*?)\}\}/g,(_,v)=>`<mark contenteditable="true" role="textbox" spellcheck="false" aria-label="להחלפה">${v}</mark>`);
-  $('list').innerHTML=B.map((s,n)=>`<details class="sec" name="bank" id="${s.k}" style="--c:${s.c}"><summary><span class="no">${n+1}</span>${E(s.t)}<small>${s.n} פרומפטים</small></summary><div class="in"><p>${E(s.lead)}</p>${s.groups.map(g=>`<h3 class="g">${E(g.t)}</h3><div class="cardsgrid">${g.items.map(i=>`<article class="card"><div class="t"><h4>${E(i.t)}</h4><button type="button" class="copy" aria-label="העתקה: ${E(i.t)}">העתקה</button></div><pre>${html(i.x)}</pre></article>`).join('')}</div>`).join('')}</div></details>`).join('');
-  /* opening a category closes the one before it: bring the opened title back into view */
-  $('list').querySelectorAll('.sec').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open&&d.getBoundingClientRect().top<70) window.scrollBy(0,d.getBoundingClientRect().top-80); }));
+  function title(s,t){
+    if(s.k==='chat') return `<bdi>${NAME[t]}</bdi> עם קובץ או טבלה`;
+    if(s.k==='builtin') return `<bdi>Copilot</bdi> בתוך אקסל`+(t==='copilot-paid'?'':' <span class="paid">בתשלום</span>');
+    return bidi(swap(s.t,s.k,t));
+  }
+  function prompt(s,i,t){
+    let x=swap(i.x,s.k,t);
+    /* Gemini knows Google Sheets as well: the Excel steps say which program */
+    if(t==='gemini'&&s.k==='actions') x='אני עובד באקסל (Excel), לא ב-Google Sheets.\n'+x;
+    return x;
+  }
+  function render(){
+    const t=tool(), open=[...document.querySelectorAll('.sec[open]')].map(d=>d.id);
+    /* Copilot in Excel: first for the paid licence, last (marked) for the free chat, not shown for Gemini */
+    const L=B.filter(s=>s.k!=='builtin'||t!=='gemini').slice();
+    if(t==='copilot-paid'){ const i=L.findIndex(s=>s.k==='builtin'); L.unshift(L.splice(i,1)[0]); }
+    else { const i=L.findIndex(s=>s.k==='builtin'); if(i>=0) L.push(L.splice(i,1)[0]); }
+    $('total').textContent=L.reduce((a,s)=>a+s.n,0);
+    $('toolName').textContent=NAME[t]==='Copilot'?'Copilot בתשלום':NAME[t];
+    document.querySelectorAll('.toolpick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tool===t)));
+    $('list').innerHTML=L.map((s,n)=>`<details class="sec" name="bank" id="${s.k}" style="--c:${s.c}"${open.includes(s.k)?' open':''}><summary><span class="no">${n+1}</span><span>${title(s,t)}</span><small>${s.n} פרומפטים</small></summary><div class="in"><p>${bidi(swap(s.lead,s.k,t))}</p>${s.k==='chat'?`<p class="toolnote">${bidi(UPLOAD[t])}</p>`:''}${s.groups.map(g=>`<h3 class="g">${bidi(g.t)}</h3><div class="cardsgrid">${g.items.map(i=>`<article class="card"><div class="t"><h4>${bidi(swap(i.t,s.k,t))}</h4><button type="button" class="copy" aria-label="העתקה: ${E(swap(i.t,s.k,t))}">העתקה</button></div><pre>${html(prompt(s,i,t))}</pre></article>`).join('')}</div>`).join('')}</div></details>`).join('');
+    $('list').querySelectorAll('.sec').forEach(d=>d.addEventListener('toggle',()=>{ if(d.open&&d.getBoundingClientRect().top<70) window.scrollBy(0,d.getBoundingClientRect().top-80); }));
+  }
+  render();
+  if(window.RP) RP.onChange(render);
+  document.querySelector('.toolpick').addEventListener('click',e=>{ const b=e.target.closest('[data-tool]'); if(b&&window.RP) RP.set({tool:b.dataset.tool}); });
+  /* opening a category closes the one before it: render() brings the opened title back into view */
   /* a link with #category opens it */
-  const openHash=()=>{ const k=location.hash.slice(1); if(B.some(s=>s.k===k)){ $(k).open=true; $(k).scrollIntoView(); } };
+  const openHash=()=>{ const k=location.hash.slice(1); if($(k)&&B.some(s=>s.k===k)){ $(k).open=true; $(k).scrollIntoView(); } };
   window.addEventListener('hashchange',openHash); openHash();
   $('list').addEventListener('click',e=>{
     const b=e.target.closest('.copy'); if(!b) return;
@@ -82,6 +129,6 @@
   $('list').addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.closest('mark')){ e.preventDefault(); e.target.blur(); } });
 })();
 </script>
-<script src="../../assets/site.js?v=50" data-crumbs='כל ההכשרות|../../go/;קבלת החלטות מבוססת נתונים|../'></script>
+<script src="../../assets/site.js?v=51" data-crumbs='כל ההכשרות|../../go/;קבלת החלטות מבוססת נתונים|../'></script>
 </body>
 </html>

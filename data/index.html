@@ -44,7 +44,7 @@
   /* "who are you": one slim row instead of a big form */
   body.hubd .idcard{max-width:none;padding:12px 16px;box-shadow:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-radius:var(--radius-md)}
   body.hubd .idcard h3,body.hubd .idcard .idh{font-size:16px;white-space:nowrap;margin:0}
-  body.hubd .idcard .fields{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;min-width:0}
+  body.hubd .idcard .fields{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;min-width:0}
   body.hubd .idcard input{padding:8px 11px;font-size:14.5px}
   body.hubd .idcard input.full{grid-column:auto}
   body.hubd .idcard .save{width:auto;margin:0;padding:9px 18px;font-size:14.5px}
@@ -55,7 +55,7 @@
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=49">
-<script src="../assets/profile.js?v=45"></script>
+<script src="../assets/profile.js?v=47"></script>
 </head>
 <body class="hubd">
   <header class="hero">
@@ -66,8 +66,8 @@
 
   <main>
     <div class="wrap">
-      <div id="idZone"></div>
       <section data-rp-picker></section>
+      <div id="idZone"></div>
 
       <section class="day" id="day1">
         <div class="day-h"><h2>יום הכשרה 1</h2></div>
@@ -109,14 +109,14 @@
       <section class="day" id="day2">
         <div class="day-h"><h2>יום הכשרה 2</h2></div>
         <div class="pair">
-          <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם <span data-p="units">שכונות</span>, לפי סוג הרשות</span><span class="pg">לקבצים ←</span></a>
-          <a class="practice" href="council-files/"><span class="pt">דוגמה: קבצים של מועצה</span><span class="pd">מידע פתוח אמיתי של מועצה אזורית עמק יזרעאל</span><span class="pg">לקבצים ←</span></a>
+          <a class="practice" href="../advanced/files/?from=data" data-auth-files><span class="pt">כל קובצי העבודה</span><span class="pd">מאגר הנתונים הפתוח: הקבצים של <span data-p="full">הרשות</span> ושל כל רשות בישראל</span><span class="pg">לקבצים ←</span></a>
+          <a class="practice" href="practice-files/"><span class="pt">קבצים פיקטיביים לתרגול</span><span class="pd">10 קבצי Excel עם <span data-p="units">שכונות</span>, נתונים בדויים</span><span class="pg">לקבצים ←</span></a>
         </div>
         <div class="cards c2">
           <a class="cardlink" href="excel-prompts/">
             <span class="n">1</span>
-            <h2>בנק פרומפטים לאקסל ול-Copilot</h2>
-            <p>פרומפטים לכל סוג קובץ: צ׳אט, פעולות, נוסחאות ו-Copilot בתוך אקסל. לוחצים ומעתיקים.</p>
+            <h2>בנק פרומפטים לאקסל</h2>
+            <p>צ׳אט עם קובץ, פעולות ונוסחאות, מותאמים לכלי שבחרתם (<bdi data-p="tool">Copilot Chat</bdi>). לוחצים ומעתיקים.</p>
             <span class="go">פתיחה ←</span>
           </a>
           <a class="cardlink" href="prompt/">
@@ -124,6 +124,12 @@
             <h2>פרומפט לניתוח נתונים</h2>
             <p>בונים פרומפט לניתוח קובץ נתונים עם AI, עם אפשרויות מוכנות לבחירה.</p>
             <span class="go">פתיחה ←</span>
+          </a>
+          <a class="cardlink" href="videos/">
+            <span class="n">3</span>
+            <h2>סרטוני הדרכה</h2>
+            <p>רואים איך זה נראה: דשבורד ב-Gemini, Copilot בתוך אקסל, ונוסחה מהצ׳אט.</p>
+            <span class="go">צפייה ←</span>
           </a>
         </div>
       </section>
@@ -157,19 +163,21 @@
 (function(){
   var K='toolkit_identity';
   function get(){ try{ return JSON.parse(localStorage.getItem(K)||'{}'); }catch(e){ return {}; } }
+  /* the authority is chosen once, in the picker above (assets/profile.js) */
+  function org(){ return window.RP&&RP.get().name.trim()?RP.term('full'):(get().org||''); }
+  if(window.RP) RP.onChange(function(){ var d=get(); if(d.name){ d.org=org(); try{ localStorage.setItem(K,JSON.stringify(d)); }catch(e){} render(false); } });
   function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function render(edit){
     var d=get(), zone=document.getElementById('idZone');
     if(d.name && !edit){
-      zone.innerHTML='<div class="idbar"><span class="who">'+esc([d.name,d.org,d.dept,d.role].filter(Boolean).join(' · '))+'</span><button id="idEdit">שינוי</button></div>';
+      zone.innerHTML='<div class="idbar"><span class="who">'+esc([d.name,org(),d.dept,d.role].filter(Boolean).join(' · '))+'</span><button id="idEdit">שינוי</button></div>';
       document.getElementById('idEdit').onclick=function(){ render(true); };
       return;
     }
     zone.innerHTML='<div class="idcard">'+
-      '<h2 class="idh">מי אתם? <button type="button" class="help" aria-label="הסבר" data-help="השם ושם הרשות יופיעו על המסמכים והתמונות שתייצאו, כדי שיהיה ברור מי הגיש. <b>הפרטים נשמרים רק במחשב שלכם</b> ולא נשלחים לשום מקום.">?</button></h2>'+
+      '<h2 class="idh">מי אתם? <button type="button" class="help" aria-label="הסבר" data-help="השם, והרשות שבחרתם למעלה, יופיעו על המסמכים והתמונות שתייצאו, כדי שיהיה ברור מי הגיש. <b>הפרטים נשמרים רק במחשב שלכם</b> ולא נשלחים לשום מקום.">?</button></h2>'+
       '<div class="fields">'+
         '<input class="full" id="idName" placeholder="שם מלא" aria-label="שם מלא" value="'+esc(d.name||'')+'">'+
-        '<input class="full" id="idOrg" placeholder="שם הרשות (עירייה / מועצה)" aria-label="שם הרשות" value="'+esc(d.org||'')+'">'+
         '<input id="idDept" placeholder="אגף / מחלקה" aria-label="אגף או מחלקה" value="'+esc(d.dept||'')+'">'+
         '<input id="idRole" placeholder="תפקיד" aria-label="תפקיד" value="'+esc(d.role||'')+'">'+
       '</div>'+
@@ -177,11 +185,10 @@
     '</div>';
     document.getElementById('idSave').onclick=function(){
       var v={name:(document.getElementById('idName').value||'').trim(),
-             org:(document.getElementById('idOrg').value||'').trim(),
+             org:org(),
              dept:(document.getElementById('idDept').value||'').trim(),
              role:(document.getElementById('idRole').value||'').trim()};
       if(!v.name){ document.getElementById('idName').focus(); return; }
-      if(!v.org){ document.getElementById('idOrg').focus(); return; }
       try{ localStorage.setItem(K,JSON.stringify(v)); }catch(e){}
       render(false);
     };
@@ -197,6 +204,6 @@
   };
 })();
 </script>
-<script src="../assets/site.js?v=50" data-crumbs='כל ההכשרות|../go/'></script>
+<script src="../assets/site.js?v=51" data-crumbs='כל ההכשרות|../go/'></script>
 </body>
 </html>
