@@ -19,7 +19,7 @@ body.home .cardlink::after{content:"←";position:absolute;left:18px;bottom:14px
 body.home .cardlink:hover{border-color:var(--blue);box-shadow:0 10px 26px rgba(30,63,120,.16)}body.home .cardlink:hover::after{transform:translateX(-6px)}
 body.home .cardlink:hover h2{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:860px){body.home .cardlink{grid-template-areas:"i" "t" "p"}}
-/* today's training: one wide button above the cards, only on the day itself (assets/today.js) */
+/* today's training: one wide button above the cards, from 16:00 the day before (assets/today.js) */
 .todaybtn{display:flex;align-items:center;gap:18px;margin:0 0 18px;padding:16px 22px;border-radius:8px;background:#f0b95a;color:#1e2a3f;text-decoration:none;border:2px solid #d99a2b}
 .todaybtn+.todaybtn{margin-top:-6px}
 .todaybtn img{width:52px;height:60px;object-fit:contain;background:#fffdf8;border-radius:4px;padding:4px;flex:none}
@@ -72,7 +72,7 @@ body.home .cardlink:hover h2{text-decoration:underline;text-underline-offset:4px
       </div>
     </div>
   </main>
-<script src="../assets/today.js?v=1"></script>
+<script src="../assets/today.js?v=2"></script>
 <script src="../assets/site.js?v=52" data-home="../"></script>
 </body>
 </html>
