@@ -1,4 +1,4 @@
-/* "היום בהכשרה": the button on /go/ and the page /today/.
+/* The training button ("בהכשרת יבנה? לחצו כאן", without "היום"/"מחר": Roman, 30.12): the button on /go/ and the page /today/.
    One entry per training day. An entry shows from 16:00 on the day before (Israel time), when that day's training is over,
    until midnight at the end of its own day, or until 16:00 if there is another training the next day.
    To prepare a training: add an entry below. Nothing else has to change.
@@ -32,7 +32,6 @@
   function next(d){ var x=new Date(d+'T12:00:00Z'); x.setUTCDate(x.getUTCDate()+1); return x.toISOString().slice(0,10); }
   var n=now(), on=function(d){ return DAYS.filter(function(x){ return x.date===d; }); };
   var list=n.h>=FROM?on(next(n.d)):[]; if(!list.length) list=on(n.d);
-  var WHEN=list.length&&list[0].date!==n.d?'מחר':'היום';
   function E(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function logo(t){ return t.logo?'<img src="'+ROOT+'assets/places/'+E(t.logo)+'" alt="">':''; }
   var qs=ask?'?day='+ask:'';
@@ -41,7 +40,7 @@
   var spot=document.querySelector('[data-today]');
   if(spot&&list.length){
     spot.innerHTML=list.map(function(t){ return '<a class="todaybtn" href="'+ROOT+'today/'+qs+'#'+t.code+'">'+logo(t)+
-      '<span><b>'+WHEN+' בהכשרת '+E(t.short)+'? לחצו כאן</b><small>'+E(t.title)+'</small></span><i aria-hidden="true">←</i></a>'; }).join('');
+      '<span><b>בהכשרת '+E(t.short)+'? לחצו כאן</b><small>'+E(t.title)+'</small></span><i aria-hidden="true">←</i></a>'; }).join('');
     spot.hidden=false;
   }
 
@@ -56,8 +55,8 @@
       localStorage.setItem('romanai_profile',JSON.stringify(p)); localStorage.setItem('adv_auth',String(t.code));
     }catch(e){}
     document.getElementById('t-logo').innerHTML=logo(t);
-    document.title=WHEN+' בהכשרה · RomanAI';
-    document.getElementById('t-h').textContent=WHEN+' בהכשרה: '+t.place;
+    document.title='הכשרת '+t.short+' · RomanAI';
+    document.getElementById('t-h').textContent='הכשרת '+t.place;
     document.getElementById('t-p').textContent=t.title;
     page.innerHTML=t.links.map(function(l,i){ return '<a class="cardlink tcard" href="'+ROOT+E(l[0])+'"><span class="tn">'+(i+1)+'</span><h2>'+E(l[1])+'</h2><p>'+E(l[2])+'</p></a>'; }).join('');
   }
