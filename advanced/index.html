@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>העמקה בבינה מלאכותית · קבצים ופרומפטים</title>
-<meta property="og:type" content="website"><meta property="og:site_name" content="RomanAI"><meta property="og:title" content="העמקה בבינה מלאכותית · קבצים ופרומפטים"><meta property="og:description" content="קבצים לתרגול ופרומפטים מוכנים לעובדי רשויות: נתונים פתוחים, קבצים פיקטיביים, Gemini Canvas, Copilot, Sheets, Excel וסקילים לרשות מקומית."><meta property="og:image" content="https://www.romanai.net/assets/og.jpg">
-<meta name="description" content="קבצים לתרגול ופרומפטים מוכנים לעובדי רשויות: נתונים פתוחים, קבצים פיקטיביים, Gemini Canvas, Copilot, Sheets, Excel וסקילים לרשות מקומית.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RomanAI"><meta property="og:title" content="העמקה בבינה מלאכותית · קבצים ופרומפטים"><meta property="og:description" content="קבצים לתרגול ופרומפטים מוכנים לעובדי רשויות: נתונים פתוחים, קבצים פיקטיביים, Gemini Canvas, Copilot, Sheets, Excel וסוכנים ל-Copilot לרשות מקומית."><meta property="og:image" content="https://www.romanai.net/assets/og.jpg">
+<meta name="description" content="קבצים לתרגול ופרומפטים מוכנים לעובדי רשויות: נתונים פתוחים, קבצים פיקטיביים, Gemini Canvas, Copilot, Sheets, Excel וסוכנים ל-Copilot לרשות מקומית.">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css?v=49">
-<link rel="stylesheet" href="adv.css?v=21">
+<link rel="stylesheet" href="adv.css?v=22">
 </head>
 <body>
 <main>
@@ -46,7 +46,7 @@
     <a href="#decks"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 7h38v26H5zM24 33v6M15 43l9-4 9 4"/><path d="M12 26l7-8 6 5 9-10"/></svg><b>בניית מצגות</b><small>כל צ׳אט</small></a>
     <a href="#powerpoint"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h22l10 10v26H8zM30 6v10h10"/><path d="M17 36V20h7a5 5 0 0 1 0 10h-7"/></svg><b>PowerPoint</b><small>Copilot ב-PowerPoint</small></a>
     <a href="#word"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 6h22l10 10v26H8zM30 6v10h10"/><path d="M15 22l4 14 5-10 5 10 4-14"/></svg><b>ניתוח מסמכים</b><small>Word</small></a>
-    <a href="#skills"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h19l8 8v30H11zM30 5v8h8"/><path d="M17 22l3 3 5-6M17 33l3 3 5-6M29 23h4M29 34h4"/></svg><b>סקילים</b><small>העוזר האישי שלכם</small></a>
+    <a href="#skills"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 5h19l8 8v30H11zM30 5v8h8"/><path d="M17 22l3 3 5-6M17 33l3 3 5-6M29 23h4M29 34h4"/></svg><b>סוכנים</b><small>Copilot</small></a>
     <a href="#bonus"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V10l22-5v26"/><circle cx="12" cy="36" r="6"/><circle cx="34" cy="31" r="6"/></svg><b>בונוס</b><small>מחקר, NotebookLM, שיר</small></a>
   </nav>
   <p class="sl">פותחים נושא, לוחצים על פרומפט, מחליפים את מה ש<mark>מסומן</mark> ומעתיקים. עובדים רק עם קבצים בלי פרטים מזהים.</p>
@@ -54,10 +54,10 @@
   <section id="prompts">
     <div id="parts"></div>
     <section id="skills">
-      <h2>סקילים: העוזר האישי שלכם</h2>
-      <p class="sl">סקיל הוא דף נהלים קצר. כותבים אותו פעם אחת, וה-AI עובד לפיו בכל פעם.</p>
+      <h2>סוכנים ל-Copilot</h2>
+      <p class="sl">סוכן הוא עוזר עם שם ותפקיד. כותבים לו הוראות פעם אחת, והוא עובד לפיהן בכל שיחה.</p>
       <div id="skillsl"></div>
-      <p class="src">חלק מהסקילים הם עיבוד לעברית ולרשויות בישראל של רעיונות מתוך <a href="https://github.com/BrianPillmore/MayorGPT" target="_blank" rel="noopener">MayorGPT</a> ו-<a href="https://github.com/Maryland-State-Innovation-Team/Maryland-Agent-Skills" target="_blank" rel="noopener">Maryland Agent Skills</a>, שניהם ברישיון MIT. לפני שימוש קבוע, בודקים את הסקיל מול הנהלים של הרשות.</p>
+      <p class="src">חלק מהסוכנים הם עיבוד לעברית ולרשויות בישראל של רעיונות מתוך <a href="https://github.com/BrianPillmore/MayorGPT" target="_blank" rel="noopener">MayorGPT</a> ו-<a href="https://github.com/Maryland-State-Innovation-Team/Maryland-Agent-Skills" target="_blank" rel="noopener">Maryland Agent Skills</a>, שניהם ברישיון MIT. לפני שימוש קבוע, בודקים את הסוכן מול הנהלים של הרשות.</p>
     </section>
     <section id="bonus">
       <h2>בונוס</h2>
@@ -69,9 +69,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.RP={};</script>
-<script src="bank.js?v=6"></script>
-<script src="files.js?v=3"></script>
-<script src="app.js?v=13"></script>
+<script src="bank.js?v=7"></script>
+<script src="files.js?v=4"></script>
+<script src="app.js?v=14"></script>
 <script src="role.js?v=1"></script>
 <script src="home.js?v=6"></script>
 <script src="views.js?v=1"></script>

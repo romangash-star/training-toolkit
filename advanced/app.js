@@ -18,35 +18,32 @@
     'לוגו':a=>a.logo?`הקובץ בכתובת ${a.logo}`:a.row?`הלוגו הרשמי של ${a.full}, מהאתר של הרשות`:'הלוגו של הרשות'};
   const H=x=>E(x).replace(/\{\{([\s\S]*?)\}\}/g,(_,v)=>VAL[v]?`<span class="au" data-k="${v}">${E(VAL[v](AU))}</span>`:`<mark contenteditable="true" role="textbox" spellcheck="false" aria-label="להחלפה">${v}</mark>`);
 
-  /* every prompt and skill, with its address and the topic it belongs to */
-  const SKILL_TIP=['<b>ב-Gemini, חשבון פרטי (18+):</b> בתפריט הצד Customize, ואז Skills ו-Create. ממלאים שם, תיאור והוראות. בשיחה מקלידים / ובוחרים את הסקיל.',
-    '<b>ב-Gemini, חשבון עבודה:</b> אם אין Skills, יוצרים Gem ומדביקים בו את אותן הוראות.',
-    '<b>ב-Copilot (גם בגרסה החינמית, בחשבון העבודה):</b> בתפריט הצד Agents, ואז Create agent (או New agent), ואז Configure. מתחת לכל סקיל יש שדה אחר שדה: Name, Description, Instructions, אתרים ל-Knowledge (עד 4) ו-Starter prompts. מעתיקים כל שדה בכפתור שלו, ובודקים בצד ימין לפני Create.',
-    '<b>ב-Gemini, Gem:</b> Explore Gems, ואז New Gem. מעתיקים את Name ואת Instructions.'];
+  /* every prompt and agent, with its address and the topic it belongs to */
+  const SKILL_TIP=['<b>פותחים:</b> ב-<a href="https://m365copilot.com" target="_blank" rel="noopener">Copilot</a>, בחשבון העבודה, לוחצים בתפריט הצד על סוכנים (Agents), ואז על יצירת סוכן (Create agent או New agent).',
+    '<b>ממלאים:</b> עוברים ללשונית Configure, ומעתיקים מכאן כל שדה בכפתור שלו.',
+    '<b>בודקים:</b> כותבים בחלונית הניסיון דוגמה מומצאת, מתקנים את ההוראות, ולוחצים Create.',
+    '<b>אין אצלכם יצירת סוכן?</b> לוחצים כאן על ״העתקה לשיחה רגילה״, ומדביקים בשיחה חדשה ב-Copilot.'];
   const groups=[];
   const add=(part,k,t,note,items,open)=>groups.push({part,k,t,note,items,open});  /* open: the group and its prompts start open (the prompt that builds prompts) */
   const plain=(k,items)=>items.map((i,n)=>({id:`${k}-${n+1}`,t:i[0],x:i[1]}));
   A.parts.forEach(p=>p.groups.forEach(g=>add(p.k,g.k,g.t,g.note,plain(g.k,g.items),!!g.open)));
   const skills=w=>A.skills.filter(s=>s.when===w).map(s=>({id:s.id,t:s.t,who:s.who,s}));
-  add('skills','call','סקילים שימושיים','מקלידים / ואת השם, ומצרפים את החומר.',skills('call'));  /* first and gently blinking (adv.css), so people see it opens */
-  add('skills','new-skill','יצירת סקיל ראשון','',[{id:'skill-builder',t:A.builder.t,x:A.builder.x}]);
-  add('skills','copilot-agent','הוראות לסוכן ב-Copilot','ב-Copilot בוחרים New agent, ואז Configure, ומדביקים בשדה Instructions. מחליפים את מה שמסומן לפי המשימה שלכם, ובודקים ב-Try it.',plain('copilot-agent',A.agent));
-  add('skills','auto','סקילים שנדלקים לבד','Gemini קורא את התיאור, ומפעיל את הסקיל כשהוא מתאים לבקשה. אם הוא לא נדלק, מפעילים עם /.',skills('auto'));
-  add('skills','improve-skill','לשפר, להמיר ולבדוק סקיל','',plain('improve-skill',A.improve));
+  add('skills','call','סוכנים מוכנים','מעתיקים כל שדה למסך יצירת הסוכן ב-Copilot. אחר כך פותחים את הסוכן ומדביקים חומר.',skills('call'));  /* first and gently blinking (adv.css), so people see it opens */
+  add('skills','auto','סוכנים לניסוח ולבדיקה','מתאימים לכל מחלקה: תשובה לתושב, פרטיות, מספרים ועברית פשוטה.',skills('auto'));
+  add('skills','new-skill','לבנות סוכן משלכם','',[{id:'skill-builder',t:A.builder.t,x:A.builder.x}]);
+  add('skills','copilot-agent','הוראות קצרות לסוכן ראשון','מדביקים בשדה Instructions, מחליפים את מה שמסומן, ובודקים בחלונית הניסיון.',plain('copilot-agent',A.agent));
+  add('skills','improve-skill','לשפר, להמיר ולבדוק סוכן','',plain('improve-skill',A.improve));
   A.bonus.forEach(g=>add('bonus',g.k,g.t,'',plain(g.k,g.items)));
   const files=[...F.open,...F.fake];
   AU=authOf();
 
-  /* the skill box: name, description, and the instructions in their own span, so the Copilot fields below can copy just them */
-  const full=s=>`${H(`שם: ${s.id}\nתיאור: ${s.desc}\n\nהוראות:\n`)}<span class="ins">${H(s.body)}</span>`;
-  /* the fields of a Copilot agent (Microsoft calls it an agent, the training calls it a skill), each with its own copy button */
-  const cf=(f,lab,v,note)=>`<div class="cf"><span class="cf-l" dir="ltr">${lab}</span><div class="cf-v">${v}${note?`<small>${note}</small>`:''}</div><button type="button" class="copy sec mini" data-f="${f}" aria-label="העתקת ${lab}">העתקה</button></div>`;
-  const cop=s=>!s.k&&!s.sp?'':`<details class="cop"><summary>שדה אחר שדה ל-Copilot ול-Gemini</summary><div class="cop-in">`
-    +cf('name','Name',`<span class="cf-name">${E(s.t)}</span>`)+cf('desc','Description',`<span class="cf-desc">${E(s.desc)}</span>`)
-    +cf('ins','Instructions','ההוראות מהתיבה שלמעלה','בלי השורות ״שם״ ו״תיאור״')
-    +(s.k?cf('k','Knowledge',`<ul class="cf-k">${s.k.map(u=>`<li dir="auto">${H(u)}</li>`).join('')}</ul>`,'אתרים ציבוריים. ב-Copilot מוסיפים כל כתובת בנפרד, עד 4. במקום המסומן כותבים את כתובת האתר של הרשות.'):'')
-    +(s.sp?cf('sp','Starter prompts',`<ol class="cf-sp">${s.sp.map(x=>`<li>${H(x)}</li>`).join('')}</ol>`,'כל שורה בשדה משלה.'):'')
-    +`<button type="button" class="copy all" data-f="all">העתקת כל הסקיל, עם כל השדות</button></div></details>`;
+  /* an agent, field by field as in Copilot's Configure screen, each with its own copy button; the instructions sit in <pre> */
+  const cf=(f,he,en,v,note,wide)=>`<div class="cf${wide?' wide':''}"><span class="cf-l">${he}<bdi>${en}</bdi></span><div class="cf-v">${v}${note?`<small>${note}</small>`:''}</div><button type="button" class="copy sec mini" data-f="${f}" aria-label="העתקת ${he}">העתקה</button></div>`;
+  const cop=s=>`<div class="cop">`
+    +cf('name','שם','Name',`<span class="cf-name">${E(s.t)}</span>`)+cf('desc','תיאור','Description',`<span class="cf-desc">${E(s.desc)}</span>`)
+    +cf('ins','הוראות','Instructions',`<div class="box"><pre>${H(s.body)}</pre></div>`,'',1)
+    +(s.k?cf('k','אתרים','Knowledge',`<ul class="cf-k">${s.k.map(u=>`<li dir="auto">${H(u)}</li>`).join('')}</ul>`,'לא חובה. מוסיפים כל כתובת בנפרד, עד 4. במקום המסומן כותבים את אתר הרשות.'):'')
+    +(s.sp?cf('sp','פתיחים לשיחה','Starter prompts',`<ol class="cf-sp">${s.sp.map(x=>`<li>${H(x)}</li>`).join('')}</ol>`,'כל שורה בשדה משלה.'):'')+'</div>';
 
   /* which demo files fit a prompt: the ones that name it, else the ones of its topic */
   function filesOf(g,i){
@@ -57,13 +54,12 @@
   }
   function inside(g,i){
     const dl=filesOf(g,i);
-    return `<div class="box"><pre>${i.s?full(i.s):H(i.x)}</pre></div>
-      <div class="btns">${i.s?'<button type="button" class="copy" data-m="make">העתקה ליצירת סקיל</button><button type="button" class="copy sec" data-m="chat">העתקה לשיחה רגילה</button>':'<button type="button" class="copy">העתקה</button>'}</div>
-      ${i.s?cop(i.s):''}
+    return `${i.s?cop(i.s):`<div class="box"><pre>${H(i.x)}</pre></div>`}
+      <div class="btns">${i.s?'<button type="button" class="copy" data-f="ins">העתקת ההוראות</button><button type="button" class="copy sec" data-m="chat">העתקה לשיחה רגילה</button>':'<button type="button" class="copy">העתקה</button>'}</div>
       ${dl.length?`<p class="ff">קובץ לתרגול: ${dl.map(d=>`<a href="${d[0]}" download="${E(d[1])}">${E(d[2])}</a> (${d[3]?`מקור: <a href="${E(d[3][1])}" target="_blank" rel="noopener">${E(d[3][0])}</a>`:'פיקטיבי'})`).join(' · ')}</p>`:''}`;
   }
   const row=(g,i)=>`<details class="p" id="${i.id}"${g.open?' open':''}><summary><span>${E(i.t)}${i.who?` <small>${E(i.who)}</small>`:''}</span></summary><div class="pin">${inside(g,i)}</div></details>`;
-  const group=g=>{ const n=g.items.length, w=g.k==='auto'||g.k==='call'?'סקילים':'פרומפטים'; return `<details class="g" id="${g.k}"${g.open?' open':''}><summary>${E(g.t)}<small>${n===1?'פרומפט אחד':`${n} ${w}`}</small></summary>${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(i=>row(g,i)).join('')}</details>`; };
+  const group=g=>{ const n=g.items.length, w=g.k==='auto'||g.k==='call'?'סוכנים':'פרומפטים'; return `<details class="g" id="${g.k}"${g.open?' open':''}><summary>${E(g.t)}<small>${n===1?'פרומפט אחד':`${n} ${w}`}</small></summary>${g.note?`<p class="note">${E(g.note)}</p>`:''}${g.items.map(i=>row(g,i)).join('')}</details>`; };
   const of=k=>groups.filter(g=>g.part===k).map(group).join('');
   const tip=t=>`<details class="tip"><summary>איפה מדביקים?</summary>${t.map(x=>`<p>${x}</p>`).join('')}</details>`;
 
@@ -113,14 +109,14 @@
 
   let tm; const toast=t=>{ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(tm); tm=setTimeout(()=>e.classList.remove('on'),1800); };
   const put=async t=>{ try{ await navigator.clipboard.writeText(t); return true; }catch(_){ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.append(a); a.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} a.remove(); return ok; } };
-  /* one Copilot field, or all of them as one labelled text */
+  /* one field of the agent */
   const field=b=>{ const pin=b.closest('.pin'), q=x=>{ const e=pin.querySelector(x); return e?e.textContent.trim():''; }, li=x=>[...pin.querySelectorAll(x+' li')].map(l=>l.textContent.trim());
-    const v={name:q('.cf-name'),desc:q('.cf-desc'),ins:q('pre .ins'),k:li('.cf-k').join('\n'),sp:li('.cf-sp').join('\n')};
-    return v[b.dataset.f]!==undefined?v[b.dataset.f]:`Name:\n${v.name}\n\nDescription:\n${v.desc}\n\nInstructions:\n${v.ins}\n\nKnowledge:\n${v.k}\n\nStarter prompts:\n${v.sp}`; };
+    const v={name:q('.cf-name'),desc:q('.cf-desc'),ins:q('pre'),k:li('.cf-k').join('\n'),sp:li('.cf-sp').join('\n')};
+    return v[b.dataset.f]||''; };
   document.addEventListener('click',async e=>{
     const b=e.target.closest('.copy'); if(!b) return;
-    const t=b.dataset.f?field(b):(b.dataset.m==='make'?'צור לי Skill לפי ההגדרות האלה, בלי לשנות את הכללים:\n\n':b.dataset.m==='chat'?'עבוד בשיחה הזאת לפי הנוהל הבא. אשר במשפט אחד, וחכה לבקשה שלי.\n\n':'')+b.closest('.pin').querySelector('pre').textContent;
-    const ok=await put(t); toast(ok?(b.dataset.f&&b.dataset.f!=='all'?'הועתק. עכשיו מדביקים בשדה המתאים':'הועתק. עכשיו מדביקים בצ׳אט'):'ההעתקה נחסמה. סמנו את הטקסט והעתיקו ידנית');
+    const t=b.dataset.f?field(b):(b.dataset.m==='chat'?'עבוד בשיחה הזאת לפי ההוראות הבאות. אשר במשפט אחד, וחכה לבקשה שלי.\n\n':'')+b.closest('.pin').querySelector('pre').textContent;
+    const ok=await put(t); toast(ok?(b.dataset.f?'הועתק. עכשיו מדביקים בשדה המתאים':'הועתק. עכשיו מדביקים בצ׳אט'):'ההעתקה נחסמה. סמנו את הטקסט והעתיקו ידנית');
     if(!ok) return; const o=b.dataset.o||(b.dataset.o=b.textContent); b.textContent='הועתק ✓'; b.classList.add('ok');
     setTimeout(()=>{ b.textContent=o; b.classList.remove('ok'); },1600);
   });

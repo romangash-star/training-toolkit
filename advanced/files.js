@@ -21,7 +21,7 @@ fake: [
  { id:'proc23', t:'נוהל פניות תושבים, גרסת 2023', kind:'Word', f:'procedure-2023.docx', name:'נוהל פניות תושבים 2023 - פיקטיבי.docx',
    d:'הנוהל הישן. מורידים אותו יחד עם גרסת 2026.', use:['notebook-3','wordread-2'] },
  { id:'proc26', t:'נוהל פניות תושבים, גרסת 2026', kind:'Word', f:'procedure-2026.docx', name:'נוהל פניות תושבים 2026 - פיקטיבי.docx',
-   d:'הנוהל החדש. טוב להשוואה, ולהפיכת נוהל לסקיל.', use:['notebook-3','improve-skill-2','wordread-2'] },
+   d:'הנוהל החדש. טוב להשוואה, ולהפיכת נוהל לסוכן.', use:['notebook-3','improve-skill-2','wordread-2'] },
  { id:'quotes', t:'חמש הצעות מחיר לשיפוץ גינות', rows:5, kind:'Excel', f:'price-quotes.xlsx', name:'הצעות מחיר לשיפוץ גינות - פיקטיבי.xlsx',
    d:'עם תנאי סף ומשקלות. לא כל ההצעות עומדות בתנאים.', use:['compare-quotes'] },
  { id:'summer', t:'פעילויות קיץ', rows:48, kind:'Excel', f:'summer-activities.xlsx', name:'פעילויות קיץ - פיקטיבי.xlsx',
